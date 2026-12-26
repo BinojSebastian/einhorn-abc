@@ -1,14 +1,14 @@
 # Einhorn-ABC – Prüfung der Lerninhalte
 
-Stand: 26. Dezember 2026 (Version 6) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
+Stand: 26. Dezember 2026 (Version 6.1) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
 
 ## Kurzfazit
 
 - **Lautieren statt Buchstabennamen, Anlaute hören, Silben**: Das passt zu dem, was Vorschulprogramme in Deutschland trainieren. Die App bleibt dabei.
-- **Einfach** ist jetzt konsequent vorschulgerecht: nur Buchstaben mit ihrem Klang, und zwar Selbstlaute und „Dauerlaute“ (M L S N R F), die man dehnen und gut heraushören kann. Silben kommen erst ab Mittel. Das entspricht dem Vorschul-Programm *Hören, lauschen, lernen 2* und den Empfehlungen der hessischen Lehrkräftefortbildung.
-- **Mittel** entspricht dem letzten Kita-Jahr bzw. Schulstart, **Schwer** ist Stoff der 1. Klasse (Fibel-Reihenfolge „Einsterns Schwester“). Schwer ist ein Angebot für neugierige Kinder, kein Muss.
+- **Einfach** übt seit Version 6.1 auf Wunsch der Familie das ganze ABC. Bei den lang ziehbaren Lauten (A E I U M L S N R F) hört das Kind den Laut, bei allen anderen den Anlaut im Wort („Womit fängt Tiger an?“). So muss niemand Stopp-Laute wie „t“ einzeln vorsprechen.
+- **Mittel** übt erste Laute (Ei, Au, Eu, Sch, St, Sp, Pf, Ch) und schwierige Buchstaben. **Schwer** ist Stoff der 1. Klasse: Silben und Laute selbst sprechen. Beides sind Angebote, kein Muss.
 - **English** setzt jetzt auf Alltagswortschatz (Essen und Trinken, Zuhause, Anziehen, Familie) und kurze Alltagssätze („I am hungry.“, „Water, please!“) ab Mittel. Das Hören steht im Vordergrund.
-- **Spielzeit**: Zwei Runden (Vorgabe der Schlafenszeit) dauern zusammen rund fünf Minuten. Das liegt gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
+- **Spielzeit**: Drei Runden (Vorgabe der Schlafenszeit) dauern zusammen rund acht Minuten. Das liegt gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
 
 ## 1. Was Vorschulkinder lernen sollen
 
@@ -26,13 +26,13 @@ Stand: 26. Dezember 2026 (Version 6) · geprüft für Kinder von 4 bis 6 Jahren 
 
 | Stufe | Buchstaben | Laute und Silben |
 |---|---|---|
-| **Einfach** | A E I O U · M L S N R F (11), 10 pro Runde | keine – Einfach übt nur Buchstaben mit ihrem Klang |
-| **Mittel** | T D P K B G H W Z (9) | EI, AU · Silben aus Dauerlaut + Selbstlaut (ma, lo, su, ra, fi …) und mit Stopp-Lauten (ta, do, pi, ku, ba …) · Silben mit Selbstlaut vorne wie auf den Leseblättern (am, an, in, es, os) · zweisilbige Wörter (Ma·ma, O·pa, Na·se, Ho·se …) |
-| **Schwer** | C J Q V X Y Ä Ö Ü (9) | EU, ÄU, IE, SCH, CH, ST, SP, PF, NG, NK, CK · dreisilbige Wörter (Ra·ke·te, To·ma·te, Ba·na·ne …) und Ta·xi |
+| **Einfach** | A bis Z (26), 10 pro Runde | keine |
+| **Mittel** | Ä Ö Ü ß C J Q V X Y (10) | EI, AU, EU, SCH, ST, SP, PF, CH (8) |
+| **Schwer** | keine | Silben (ma, lo, te …), Silben im Wort (Te·le·fon, Ra·ke·te), dazu ÄU, IE, NG, NK, CK und die Laute von Mittel, alles zum Sprechen |
 
-Insgesamt 29 Buchstaben und 101 Laut-Karten.
+Insgesamt 30 Buchstaben und 99 Laut-Karten.
 
-**Abweichung von meinem Fibel-Vorschlag (Frage 1):** Ich hatte vorgeschlagen, Einfach genau nach der Fibel zu bauen (A L O M I S T E N D U P). Die Vorschul-Quellen sprechen dagegen, D, P und T schon bei Einfach zu bringen. Stopp-Laute lassen sich nicht dehnen und schwer heraushören, und die Computerstimme kann sie nicht einzeln vorsprechen. Deshalb: Einfach nach Vorschul-Forschung, Mittel und Schwer nach der Fibel-Reihenfolge.
+**Frühere Abweichung vom Fibel-Vorschlag (bis Version 6.0):** Ich hatte vorgeschlagen, Einfach genau nach der Fibel zu bauen (A L O M I S T E N D U P). Die Vorschul-Quellen sprechen dagegen, D, P und T schon bei Einfach zu bringen. Stopp-Laute lassen sich nicht dehnen und schwer heraushören, und die Computerstimme kann sie nicht einzeln vorsprechen. Deshalb: Einfach nach Vorschul-Forschung, Mittel und Schwer nach der Fibel-Reihenfolge.
 
 ## 3. Ausgetauschte Bildwörter
 
@@ -59,8 +59,8 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
 
 ## 4. Vorlesen und Hilfe
 
-- Auf **Einfach** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Jeder Buchstabe hat ein festes Bildwort, das mit genau diesem Laut beginnt. Ente, Engel oder Insel kommen dort deshalb nicht vor.
-- Auf **Mittel** und **Schwer** sagt der Hilfe-Knopf das Bildwort.
+- Auf **Einfach** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Jeder Buchstabe hat ein festes Bildwort. Ente, Engel oder Insel kommen dort nicht vor, weil sie anders klingen.
+- Auf **Schwer** sagt der Hilfe-Knopf das ganze Bildwort, nie die Silbe allein.
 - Auf Mittel und Schwer spielt die App bei „falsch“ das Bildwort bzw. im Spiel English das Wort oder den Satz einmal vor. Erst dann fliegt die Karte ins Körbchen. Es gibt keinen Fehlerton.
 - Steht der Laut nicht am Wortanfang (Drache, Maus, Taxi, Käfer), zeigt die Karte das Bildwort groß und gegliedert: „Dra-ch-e“, „M-au-s“. So verwechselt das Kind das Bild nicht mit einem Anlaut.
 - Lob („Super!“, „Toll gemacht!“) und Begrüßungen werden standardmäßig nicht vorgelesen. Einschalten unter **Elternmenü › Spiel**.

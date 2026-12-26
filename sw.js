@@ -10,13 +10,13 @@
    - Seit Version 5: Kommt eine neue App-Version an, lädt sich die App von
      selbst neu (sobald das Kind wieder im Hauptmenü ist).
    CACHE_VERSION nur bei einer neuen App-Version erhöhen. */
-const CACHE_VERSION = 8;
+const CACHE_VERSION = 9;
 const CACHE_NAME = "einhorn-abc-v" + CACHE_VERSION;
 const STIMMEN_CACHE = "einhorn-abc-stimmen";   // Stimmenpakete (bleiben über Versionen erhalten)
 const DATEIEN = ["./", "./index.html", "./einstellungen.js", "./inhalte-abc.js", "./inhalte-english.js",
   "./stimmen.json", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png",
   "./assets/images/bg-meadow.webp", "./assets/images/icon-basket.webp", "./assets/images/icon-home.webp",
-  "./assets/images/icon-settings.webp", "./assets/images/icon-trophy.webp", "./assets/images/unicorn-jump.webp", "./assets/images/unicorn-listen.webp", "./assets/images/unicorn-smile.webp", "./assets/images/unicorn-wave.webp"];
+  "./assets/images/icon-settings.webp", "./assets/images/icon-trophy.webp", "./assets/images/motiv-vogel.svg", "./assets/images/motiv-xylofon.svg", "./assets/images/unicorn-jump.webp", "./assets/images/unicorn-listen.webp", "./assets/images/unicorn-smile.webp", "./assets/images/unicorn-wave.webp"];
 const NETZ_ZUERST = /(\/|\.html|\.js|\.json|\.webmanifest)$/;
 const NETZ_WARTEN_MS = 4000;
 

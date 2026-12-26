@@ -17,7 +17,7 @@
    typ     "wort" oder "satz"
    text    britisches Englisch – das liest die App vor
    de      deutsche Bedeutung (klein unter dem Bild)
-   bild    Emoji
+   bild    Emoji oder Bilddatei ("assets/images/….svg")
    stufe   "E" = Einfach (braucht thema, aufgabe, nachsprechen), "M" = Mittel,
            "S" = Schwer
    varianten   weitere Schreibweisen, die die Spracherkennung gelten lässt (optional)
@@ -80,7 +80,7 @@ var INHALTE_ENGLISH = [
   { id: "en-cat",     teil: "en", typ: "wort", text: "cat",     de: "Katze",   bild: "🐱", stufe: "E", thema: "tiere", aufgabe: "Touch the cat!", nachsprechen: "It's a cat!" },
   { id: "en-dog",     teil: "en", typ: "wort", text: "dog",     de: "Hund",    bild: "🐶", stufe: "E", thema: "tiere", aufgabe: "Touch the dog!", nachsprechen: "It's a dog!" },
   { id: "en-fish",    teil: "en", typ: "wort", text: "fish",    de: "Fisch",   bild: "🐟", stufe: "E", thema: "tiere", aufgabe: "Touch the fish!", nachsprechen: "It's a fish!" },
-  { id: "en-bird",    teil: "en", typ: "wort", text: "bird",    de: "Vogel",   bild: "🐦", stufe: "M" },
+  { id: "en-bird",    teil: "en", typ: "wort", text: "bird",    de: "Vogel",   bild: "assets/images/motiv-vogel.svg", stufe: "M" },
   { id: "en-horse",   teil: "en", typ: "wort", text: "horse",   de: "Pferd",   bild: "🐴", stufe: "E", thema: "tiere", aufgabe: "Touch the horse!", nachsprechen: "It's a horse!" },
   { id: "en-cow",     teil: "en", typ: "wort", text: "cow",     de: "Kuh",     bild: "🐮", stufe: "M" },
   { id: "en-pig",     teil: "en", typ: "wort", text: "pig",     de: "Schwein", bild: "🐷", stufe: "M" },

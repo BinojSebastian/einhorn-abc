@@ -1,6 +1,6 @@
 # Einhorn-ABC – Entscheidungen
 
-Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Stand: Version 6.0).
+Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Stand: Version 6.1).
 
 ## Aus den Rückfragen (Antwort: „Alles okay“)
 
@@ -113,6 +113,18 @@ Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Sta
 | Eigene Karten | Nur noch für Mittel und Schwer. Bestehende eigene Karten der Stufe Einfach stehen jetzt bei Mittel. |
 | Bewusst nicht dabei | Lernweg mit drei Buchstaben, Sperre vor dem Elternmenü, Umstieg auf die Home-Bildschirm-App. |
 | Kommt noch | Gemalte Bilder, Schlafpose, App-Symbol und Sticker-Album, danach die Bergbilder. Die Treffer für Sticker zählt die App schon mit. |
+
+## Aus dem ersten Spielen (Version 6.1)
+
+| Thema | Entscheidung |
+|---|---|
+| ABC-Stufen | Einfach übt das ganze ABC. Mittel übt erste Laute und schwierige Buchstaben, auch zum Antippen. Auf Schwer sagt das Kind den Laut selbst, zum Beispiel „le“ in Te-le-fon. |
+| Buchstaben ohne langen Laut | T, K oder B lassen sich nicht dehnen. Dort fragt das Einhorn nach dem Wort: „Womit fängt Tiger an?“ Das gilt auch für O. |
+| Auswahl der Karten | Am seltensten geübte zuerst. Nach drei Runden war jeder Buchstabe einmal dran. |
+| Schlafenszeit | Drei statt zwei Runden. Der Wecker-Knopf sagt und zeigt, wie ein Erwachsener das Einhorn weckt. |
+| Suchauftrag | Das Kind tippt eins von drei Dingen an, die App prüft die Antwort. Der Pfeil zum Weitergehen ist immer zu sehen. |
+| Vogel | Eigenes Bild mit Körper statt Emoji, im Wald und auf den Karten. |
+| Entfernt | Rose, Limo und Angel (Stimme spricht sie englisch aus) und Öl (Bild unklar). |
 
 ## Für später vorgemerkt
 

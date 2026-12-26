@@ -20,7 +20,8 @@ var CONFIG = {
   // Karten pro Runde (ohne Wiederholungen)
   kartenProRunde: 10,
 
-  // ---------- Stufe Einfach: Das Kind spielt allein und tippt die Antwort an ----------
+  // ---------- Das Kind spielt allein und tippt die Antwort an ----------
+  // (ABC auf Einfach und Mittel, English auf Einfach)
   einfach: {
     // Medaille nach Treffern beim ERSTEN Tipp (von 10). "ab" = so viele Treffer braucht es.
     medaillen: [
@@ -32,28 +33,56 @@ var CONFIG = {
     // So oft muss ein Bild beim ersten Tipp gefunden sein, bis es ein Sticker wird
     // (gezählt wird schon jetzt, das Album folgt mit den gemalten Bildern).
     stickerTreffer: 3,
+    // Laute, die sich lang ziehen lassen. Nur hier heißt es „Mmmm wie Maus!“. Bei allen anderen
+    // Buchstaben fragt das Einhorn nach dem Wort: „Womit fängt Tiger an?“
+    dehnbar: ["A", "E", "I", "U", "M", "L", "S", "N", "R", "F"],
     // Diese Buchstaben stehen nie zusammen zur Wahl (sehen ähnlich aus oder klingen ähnlich).
-    nieZusammen: ["MN", "EF", "IL", "OU", "FS"],
-    // Zu diesen Buchstaben gibt es keinen Suchauftrag für zu Hause.
-    ohneSuche: ["E", "I"],
+    // Zusammengehörende Zeichen mit Leerzeichen trennen.
+    nieZusammen: ["M N", "M W", "E F", "I L J Y", "O U", "O Q", "O C G", "F S", "S Z", "C K Q", "C Z", "G K",
+      "B P R", "B D", "D T", "V W F", "V U Y", "K X"],
+    // Dasselbe für die Laute und schwierigen Buchstaben auf Mittel
+    nieZusammenMittel: ["Sch St Sp Ch", "Ei Eu", "Ö Ü", "Ä Eu", "J Y", "C Q X", "V Pf", "Au Eu"],
     // So lange hört das Einhorn beim Nachsprechen höchstens zu (Millisekunden).
     nachsprechenMs: 4000,
     // Pause nach einer gelösten Aufgabe (Millisekunden).
     pauseMs: 700
   },
-  // Suchauftrag nach der letzten Runde English, je Thema
+  // ---------- Suchauftrag nach der letzten Runde des Tages ----------
+  // English, je Thema: Das erste Bild ist richtig, die anderen beiden sind falsch.
   suchauftraege: {
-    tiere:    { satz: "Can you find a toy animal?",     bild: "🧸" },
-    essen:    { satz: "Can you find the milk?",         bild: "🥛" },
-    familie:  { satz: "Can you give someone a hug?",    bild: "🤗" },
-    anziehen: { satz: "Can you find your shoes?",       bild: "👟" }
+    tiere:    { satz: "Can you find a toy animal?",  bilder: [["teddy", "🧸"], ["cup", "☕"], ["book", "📖"]] },
+    essen:    { satz: "Can you find the milk?",      bilder: [["milk", "🥛"], ["ball", "⚽"], ["socks", "🧦"]] },
+    familie:  { satz: "Can you give someone a hug?", bilder: [["", "🤗"], ["spoon", "🥄"], ["car", "🚗"]] },
+    anziehen: { satz: "Can you find your shoes?",    bilder: [["shoes", "👟"], ["apple", "🍎"], ["bed", "🛏️"]] }
+  },
+  // ABC: Dinge, die es zu Hause gibt, nach Anfangsbuchstaben. Eins davon ist richtig,
+  // die falschen Bilder kommen von anderen Buchstaben.
+  zuhause: {
+    A: [["Apfel", "🍎"], ["Ananas", "🍍"]],
+    B: [["Buch", "📖"], ["Ball", "🏀"], ["Bett", "🛏️"], ["Banane", "🍌"]],
+    D: [["Dusche", "🚿"], ["Dose", "🥫"]],
+    F: [["Fenster", "🪟"], ["Feder", "🪶"]],
+    G: [["Gabel", "🍴"], ["Gurke", "🥒"]],
+    H: [["Hose", "👖"], ["Hut", "👒"], ["Handschuhe", "🧤"]],
+    J: [["Jacke", "🧥"]],
+    K: [["Käse", "🧀"], ["Kuchen", "🍰"], ["Keks", "🍪"], ["Kleid", "👗"]],
+    L: [["Löffel", "🥄"], ["Lolli", "🍭"], ["Lupe", "🔍"], ["Lineal", "📏"]],
+    M: [["Milch", "🥛"], ["Möhre", "🥕"], ["Melone", "🍉"]],
+    N: [["Nudeln", "🍝"], ["Nuss", "🥜"], ["Nadel", "🪡"]],
+    P: [["Pizza", "🍕"], ["Paket", "📦"]],
+    R: [["Rucksack", "🎒"], ["Ring", "💍"], ["Radio", "📻"]],
+    S: [["Sofa", "🛋️"], ["Socke", "🧦"], ["Salat", "🥗"]],
+    T: [["Tomate", "🍅"], ["Tasse", "☕"], ["Teddy", "🧸"], ["Telefon", "☎️"]],
+    U: [["Uhr", "⌚"], ["Unterhose", "🩲"]],
+    W: [["Wasser", "💧"], ["Würfel", "🎲"], ["Wolle", "🧶"]],
+    Z: [["Zahnbürste", "🪥"], ["Zitrone", "🍋"]]
   },
 
   // Schlafenszeit: Nach so vielen Runden am Tag schläft das Einhorn (0 = nie).
   // Das ist nur die Vorgabe – im Elternmenü unter „Spiel“ lässt sie sich ändern.
-  rundenBisSchlafenszeit: 2,
+  rundenBisSchlafenszeit: 3,
 
-  // ---------- Stufen Mittel und Schwer (mit Haken und X) ----------
+  // ---------- Mit Haken und X: ABC auf Schwer, English auf Mittel und Schwer ----------
   // Bewertung nach Anzahl der Versuche (gezeigte Karten inkl. Wiederholungen).
   // "bis" = höchste Versuchszahl für diesen Platz.
   bewertung: [
@@ -76,15 +105,13 @@ var CONFIG = {
   // Punkte über dem Ziel werden in die nächste Bergtour mitgenommen.
   ueberschussMitnehmen: true,
 
-  // Mischverhältnisse pro Runde für Mittel (M) und Schwer (S)
+  // Mischung pro Runde (zusammen 10)
   mischung: {
-    abc: { M: { buchstaben: 5, laute: 5 }, S: { buchstaben: 3, laute: 7 } },
+    abc: { S: { silbenwoerter: 4, silben: 4, laute: 2 } },
     en:  { M: { woerter: 5, saetze: 5 },   S: { woerter: 0, saetze: 10 } }
   },
   // Feinregeln für die Auswahl
   auswahl: {
-    abcSchwerLauteAusS: 5,   // bei Schwer: so viele Laute nur aus Stufe S …
-    abcSchwerLauteAusM: 2,   // … und so viele aus Stufe M
     enSchwerSaetzeAusS: 6,   // bei English Schwer: Sätze aus S …
     enSchwerSaetzeAusM: 4    // … und aus M
   },
@@ -146,6 +173,8 @@ var CONFIG = {
   // Schlafenszeit
   muedeSatz: "Uaah, ich bin müde. Schlaf gut, bis bald!",
   schlaeftSatz: "Psst, ich schlafe.",
+  weckenSatz: "Ein Erwachsener kann das Einhorn wecken.",
+  sprechenSatz: "Wie klingt das?",   // erste Karte auf Schwer
   aufhoerenSatz: "Wirklich aufhören?",
   // Ganz oben am Berg
   kroneSatz: "Hurra! Wir sind über den Wolken! {einhorn} bekommt eine Krone!",

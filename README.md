@@ -2,17 +2,19 @@
 
 Lern-Web-App für Vorschulkinder ab 4 Jahren mit zwei Spielen: **ABC** und **English**. Ein Einhorn begleitet das Kind und steigt mit jeder Runde einen Berg hinauf.
 
-**Stand: Version 6.0**
+**Stand: Version 6.1**
 
-- **Einfach spielt das Kind allein.** ABC: „Mmmm wie Maus! Wo ist das Mmmm?“, dann einen von drei Buchstaben antippen. English: „Touch the cat!“, Bild antippen, „It's a cat!“ nachsprechen und sich selbst hören.
+| Stufe | ABC | English |
+|---|---|---|
+| ★ Einfach | Das ganze ABC von A bis Z. „Mmmm wie Maus! Wo ist das Mmmm?“ oder „Womit fängt Tiger an?“, dann einen von drei Buchstaben antippen | „Touch the cat!“, Bild antippen, „It's a cat!“ nachsprechen |
+| ★★ Mittel | Erste Laute (Ei, Au, Eu, Sch, St, Sp, Pf, Ch) und schwierige Buchstaben (Ä, Ö, Ü, ß, C, J, Q, V, X, Y) antippen | Wörter und Sätze, Bewertung mit Haken und X |
+| ★★★ Schwer | Den Laut selbst sagen, zum Beispiel „le“ in Te-le-fon, Bewertung mit Haken und X | Längere Sätze, Bewertung mit Haken und X |
+
 - **Sanfte Hilfe:** Falsche Antworten werden blass, beim zweiten Mal leuchtet die richtige. Ein Tipp aufs Einhorn wiederholt die Aufgabe.
 - **Direkt ins Spiel:** Ein Tipp auf die Kachel startet, die drei Sterne darunter ändern die Stufe, das Körbchen startet das Training.
-- **Schlafenszeit:** Nach zwei Runden gibt es einen Suchauftrag für zu Hause, dann schläft das Einhorn bis zum nächsten Tag.
+- **Schlafenszeit:** Nach drei Runden sucht das Kind zum Abschluss ein Ding von zu Hause aus drei Bildern aus. Dann schläft das Einhorn bis zum nächsten Tag. Der Wecker-Knopf erklärt, wie ein Erwachsener es weckt.
 - **Elternmenü** mit der Seite „Was kann sie schon?“.
-- **Neue Stimmen** von ElevenLabs, je eine für Deutsch und britisches Englisch. Die iPad-Stimme gibt es nicht mehr.
-- Die Einhorn-Bilder aus 4.4 und die Funktionen aus 5.0 (feste Namen, Schlösser am Berg, automatische Updates) sind zusammengeführt.
-
-**Mittel und Schwer** spielt ihr weiter gemeinsam mit Haken und X.
+- **Stimmen** von ElevenLabs, je eine für Deutsch und britisches Englisch.
 
 ## Dateien
 
@@ -76,8 +78,8 @@ Einmal auf den Bildschirm tippen, damit Ton und Sprache freigeschaltet werden.
 
 Das Zahnrad öffnet die Übersicht:
 
-- **Was kann sie schon?**: Stand für 11 Buchstaben und 24 englische Wörter, Runden heute und in den letzten sieben Tagen, die schwersten Karten.
-- **Spiel**: Schlafenszeit (1 bis 5 Runden oder aus), Einhorn wecken, Nachsprechen aufnehmen, Namen, Lob vorlesen, Spracherkennung für Mittel und Schwer.
+- **Was kann sie schon?**: Stand für das ganze ABC, 18 Laute und schwierige Buchstaben und 24 englische Wörter, Runden heute und in den letzten sieben Tagen, die schwersten Karten.
+- **Spiel**: Schlafenszeit (1 bis 5 Runden oder aus), Einhorn wecken, Nachsprechen aufnehmen, Namen, Lob vorlesen, Spracherkennung (ABC Schwer, English Mittel und Schwer).
 - **Töne & Stimmen**: fehlende Aufnahmen selbst einsprechen, Töne und Musik.
 - **Bibliothek**: alle Karten (ausblenden, eigene Fotos, anhören, einsprechen) und neue Karten für Mittel und Schwer.
 - **Fortschritt**: Berg, Einhorntraining, Trophäen zurücksetzen.
@@ -86,7 +88,7 @@ Das Zahnrad öffnet die Übersicht:
 ## Stimmen und Mikrofon
 
 - Je eine Stimme für Deutsch und britisches Englisch, aufgenommen mit ElevenLabs. 745 Aufnahmen, alle offline.
-- **Noch ohne brauchbare Aufnahme:** der Laut O (vier Texte) sowie Rose, Limo und Angel. Bis der Laut O eingesprochen ist, kommt O auf Einfach nicht vor.
+- **Noch nicht aufgenommen:** Fragen wie „Womit fängt Tiger an?“. Bis dahin sagt das Einhorn stattdessen nur das Wort. Auch „Ein Erwachsener kann das Einhorn wecken.“ fehlt noch und lässt sich im Elternmenü einsprechen.
 - Selbst Eingesprochenes bleibt auf dem Gerät und geht in die Sicherung.
 - Beim Nachsprechen im Spiel English nimmt die App höchstens vier Sekunden auf, spielt sie einmal ab und löscht sie. Nichts davon wird bewertet, gespeichert oder verschickt. Ohne Mikrofon wartet das Einhorn vier Sekunden.
 - Damit Safari nicht jedes Mal nach dem Mikrofon fragt: in der Adresszeile das Seitenmenü öffnen, dann **Website-Einstellungen › Mikrofon › Erlauben**.
@@ -94,7 +96,7 @@ Das Zahnrad öffnet die Übersicht:
 
 ## Spracherkennung
 
-- Standard: aus. Gilt nur für Mittel und Schwer. Einschalten unter **Elternmenü › Spiel › Spracherkennung**. Dort zeigt die App auch, ob sie auf diesem Gerät funktioniert, und bietet einen **Mikrofon-Test**.
+- Standard: aus. Gilt nur, wo mit Haken und X bewertet wird. Einschalten unter **Elternmenü › Spiel › Spracherkennung**. Dort zeigt die App auch, ob sie auf diesem Gerät funktioniert, und bietet einen **Mikrofon-Test**.
 - Funktioniert nur im **Safari-Tab** (siehe oben), mit Internet und eingeschalteter Diktierfunktion (iPad-Einstellungen › Allgemein › Tastatur › Diktierfunktion).
 - Safari schickt dabei Sprachaufnahmen zur Auswertung an Apple. Alle anderen Daten bleiben auf dem Gerät.
 
