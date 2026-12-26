@@ -1,6 +1,6 @@
 # Einhorn-ABC – Entscheidungen
 
-Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Stand: Version 5.0).
+Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Stand: Version 6.0).
 
 ## Aus den Rückfragen (Antwort: „Alles okay“)
 
@@ -97,7 +97,23 @@ Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Sta
 | Updates | Neue Versionen laden sich von selbst: Die App sucht beim Zurückkehren nach Updates und lädt neu, sobald das Kind im Hauptmenü ist (nie mitten in einer Runde). |
 | Version | 5.0 mit genau diesen Punkten. Anlaut-Detektiv und Memory kommen später. |
 
+## Aus der Council-Bewertung (Version 6.0)
+
+| Thema | Entscheidung |
+|---|---|
+| Grundlage | Version 5.0 und die Bilder aus 4.4 zusammengeführt. |
+| ABC Einfach | „Mmmm wie Maus!“, dann „Wo ist das Mmmm?“ mit drei Buchstaben. Ein festes Bild je Buchstabe (`anker`). Damit ist auch der Anlaut-Detektiv umgesetzt. |
+| English Einfach | Hören, antippen, nachsprechen. Vier Themen zu je sechs Wörtern, keine Schrift auf dem Bildschirm. |
+| Hilfe | Erster Fehler: wackeln und blass, Laut noch einmal. Zweiter Fehler: die richtige Antwort leuchtet. Verpasste Karten kommen am Ende genau einmal wieder. |
+| Medaillen | Auf Einfach zählen Treffer beim ersten Tipp: 9 bis 10 Gold, 7 bis 8 Silber, 5 bis 6 Bronze, sonst Wiesenblume. Mittel und Schwer wie bisher. |
+| Bedienung | Stufe an der Kachel, keine Zwischenseite. Aufhören mit Haus und Pfeil statt Haken und X. |
+| Schlafenszeit | Zwei Runden am Tag, einstellbar. Danach Suchauftrag, dann schläft das Einhorn. |
+| Stimmen | ElevenLabs, eine deutsche und eine britische Stimme. Die iPad-Stimme entfällt, fehlende Texte sprechen die Eltern ein. |
+| Einhorntraining | Auf Einfach nur Karten, die das Kind allein spielen kann. Offene Karten von Mittel und Schwer erscheinen, sobald diese Stufe gewählt ist. |
+| Eigene Karten | Nur noch für Mittel und Schwer. Bestehende eigene Karten der Stufe Einfach stehen jetzt bei Mittel. |
+| Bewusst nicht dabei | Lernweg mit drei Buchstaben, Sperre vor dem Elternmenü, Umstieg auf die Home-Bildschirm-App. |
+| Kommt noch | Gemalte Bilder, Schlafpose, App-Symbol und Sticker-Album, danach die Bergbilder. Die Treffer für Sticker zählt die App schon mit. |
+
 ## Für später vorgemerkt
 
-- **Anlaut-Detektiv:** Wort hören, aus 3 Buchstaben den Anfangsbuchstaben antippen – das Kind kann allein spielen.
 - **Memory:** Bild und Buchstabe bzw. Bild und englisches Wort als Paare finden.

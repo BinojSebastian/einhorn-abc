@@ -1,21 +1,17 @@
-Einhorn-ABC – aufgenommene Stimmen (Version 5)
+Einhorn-ABC – aufgenommene Stimmen (Version 6)
 ==============================================
 
-Die Dateien stimme-….bin enthalten Aufnahmen, die mit freien Sprachmodellen
-offline erzeugt wurden (Werkzeug: sherpa-onnx). Sie sind für die private,
-nicht-kommerzielle Nutzung in dieser Lern-App gedacht.
+Die Dateien stimme-de-….bin und stimme-en-….bin enthalten Sprachaufnahmen, die
+am 26. Dezember 2026 mit ElevenLabs erzeugt wurden (https://elevenlabs.io,
+Modell eleven_v4).
 
-Sophie, Marie, Lena (Deutsch, weiblich) und Sophie (Englisch, weiblich)
-  Modell: Supertonic 3 von Supertone Inc. (Stimmen F5, F3, F1),
-          int8-Fassung aus dem sherpa-onnx-Projekt
-  Quelle: https://github.com/supertone-oss-archive/supertonic
-  Lizenz: Modell unter OpenRAIL-M (mit Nutzungsbeschränkungen gegen
-          schädliche Verwendung), Beispielcode unter MIT-Lizenz
+  Deutsch            Voice-ID DEZHhPbmb8LVZmWufkCh
+  Englisch, britisch Voice-ID AFpJHw6AxGC0nx0fpvpi (Dorothy)
 
-Isabella und Emma (Englisch, britisch, weiblich)
-  Modell: Kokoro-82M, Stimmen bf_isabella und bf_emma
-  Quelle: https://github.com/hexgrad/kokoro
-  Lizenz: Apache License 2.0
+Die Rechte an den Aufnahmen richten sich nach dem Tarif, mit dem sie erzeugt
+wurden. Bezahlte Tarife enthalten eine kommerzielle Lizenz. Im kostenlosen Tarif
+ist nur private Nutzung erlaubt, und ElevenLabs muss genannt werden.
+Bedingungen: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform.md
 
-Die Namen Sophie, Marie und Lena sind frei gewählt; die Stimmen gehören zu
-keiner echten Person.
+Aufnahmen, die ihr selbst in der App einsprecht, bleiben auf eurem Gerät und sind
+in diesen Dateien nicht enthalten.

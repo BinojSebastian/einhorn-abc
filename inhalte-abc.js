@@ -9,7 +9,7 @@
    - Danach die App auf dem iPad einmal ganz schließen und mit Internet neu
      öffnen. CACHE_VERSION in sw.js muss dafür NICHT erhöht werden.
    - Steckt ein Tippfehler in der Datei, spielt die App mit der letzten
-     funktionierenden Fassung weiter und zeigt unter Einstellungen ›
+     funktionierenden Fassung weiter und zeigt im Elternmenü ›
      Bibliothek an, in welcher Datei und Zeile der Fehler steckt.
 
    AUFBAU EINER KARTE
@@ -24,6 +24,12 @@
            grenze, z. B. "Ma|ma"), art ("verbindung", "silbe", "silbenwort"),
            erkennung (optional, für die Spracherkennung)
    woerter Liste aus ["Bildwort", "Emoji"]. Das Bildwort liest die App vor.
+   anker   nur bei den Buchstaben der Stufe Einfach: das feste Bildwort, mit dem
+           das Kind den Laut lernt („Mmmm wie Maus!“). Es muss in woerter stehen
+           und mit dem gesprochenen Laut beginnen (also Esel, nicht Ente).
+           Buchstaben ohne anker kommen auf Einfach nicht vor. Nach einer
+           Änderung fehlt die Aufnahme – im Elternmenü unter „Töne & Stimmen“
+           könnt ihr sie selbst einsprechen.
    extra   weitere akzeptierte Antworten (optional)
 
    BEISPIEL – neues Bildwort zu M hinzufügen:
@@ -38,27 +44,27 @@
 var INHALTE_ABC = [
 
   /* ---------- ABC: Buchstaben – Einfach (Selbstlaute und Dauerlaute) ---------- */
-  { id: "b-a", teil: "de", typ: "buchstabe", zeichen: "A", stufe: "E", laut: "a", name: "a",
+  { id: "b-a", teil: "de", typ: "buchstabe", zeichen: "A", stufe: "E", laut: "a", name: "a", anker: "Ameise",
     woerter: [["Affe", "🐒"], ["Ameise", "🐜"], ["Ananas", "🍍"], ["Apfel", "🍎"]] },
-  { id: "b-e", teil: "de", typ: "buchstabe", zeichen: "E", stufe: "E", laut: "e", name: "e",
+  { id: "b-e", teil: "de", typ: "buchstabe", zeichen: "E", stufe: "E", laut: "e", name: "e", anker: "Esel",
     woerter: [["Esel", "🫏"], ["Ente", "🦆"], ["Elefant", "🐘"], ["Engel", "👼"]] },
-  { id: "b-i", teil: "de", typ: "buchstabe", zeichen: "I", stufe: "E", laut: "i", name: "i",
+  { id: "b-i", teil: "de", typ: "buchstabe", zeichen: "I", stufe: "E", laut: "i", name: "i", anker: "Igel",
     woerter: [["Igel", "🦔"], ["Insel", "🏝️"]] },
-  { id: "b-o", teil: "de", typ: "buchstabe", zeichen: "O", stufe: "E", laut: "o", name: "o",
+  { id: "b-o", teil: "de", typ: "buchstabe", zeichen: "O", stufe: "E", laut: "o", name: "o", anker: "Oma",
     woerter: [["Ohr", "👂"], ["Oma", "👵"], ["Opa", "👴"]] },
-  { id: "b-u", teil: "de", typ: "buchstabe", zeichen: "U", stufe: "E", laut: "u", name: "u",
+  { id: "b-u", teil: "de", typ: "buchstabe", zeichen: "U", stufe: "E", laut: "u", name: "u", anker: "Ufo",
     woerter: [["Uhr", "⌚"], ["Ufo", "🛸"], ["Unterhose", "🩲"]] },
-  { id: "b-m", teil: "de", typ: "buchstabe", zeichen: "M", stufe: "E", laut: "m", name: "em",
+  { id: "b-m", teil: "de", typ: "buchstabe", zeichen: "M", stufe: "E", laut: "m", name: "em", anker: "Maus",
     woerter: [["Maus", "🐭"], ["Mond", "🌙"], ["Milch", "🥛"], ["Mund", "👄"]] },
-  { id: "b-l", teil: "de", typ: "buchstabe", zeichen: "L", stufe: "E", laut: "l", name: "el",
+  { id: "b-l", teil: "de", typ: "buchstabe", zeichen: "L", stufe: "E", laut: "l", name: "el", anker: "Löwe",
     woerter: [["Löwe", "🦁"], ["Lama", "🦙"], ["Lolli", "🍭"], ["Löffel", "🥄"]] },
-  { id: "b-s", teil: "de", typ: "buchstabe", zeichen: "S", stufe: "E", laut: "s", name: "es",
+  { id: "b-s", teil: "de", typ: "buchstabe", zeichen: "S", stufe: "E", laut: "s", name: "es", anker: "Sonne",
     woerter: [["Sonne", "☀️"], ["Socke", "🧦"], ["Sofa", "🛋️"], ["Salat", "🥗"]] },
-  { id: "b-n", teil: "de", typ: "buchstabe", zeichen: "N", stufe: "E", laut: "n", name: "en",
+  { id: "b-n", teil: "de", typ: "buchstabe", zeichen: "N", stufe: "E", laut: "n", name: "en", anker: "Nase",
     woerter: [["Nase", "👃"], ["Nest", "🪺"], ["Nudeln", "🍝"], ["Nilpferd", "🦛"]] },
-  { id: "b-r", teil: "de", typ: "buchstabe", zeichen: "R", stufe: "E", laut: "r", name: "er",
+  { id: "b-r", teil: "de", typ: "buchstabe", zeichen: "R", stufe: "E", laut: "r", name: "er", anker: "Rakete",
     woerter: [["Rakete", "🚀"], ["Rose", "🌹"], ["Regenbogen", "🌈"], ["Roboter", "🤖"]] },
-  { id: "b-f", teil: "de", typ: "buchstabe", zeichen: "F", stufe: "E", laut: "f", name: "ef",
+  { id: "b-f", teil: "de", typ: "buchstabe", zeichen: "F", stufe: "E", laut: "f", name: "ef", anker: "Fisch",
     woerter: [["Fisch", "🐟"], ["Fuchs", "🦊"], ["Fee", "🧚"], ["Feuer", "🔥"]] },
 
   /* ---------- ABC: Buchstaben – Mittel ---------- */

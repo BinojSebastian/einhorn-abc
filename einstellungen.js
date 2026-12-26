@@ -1,6 +1,6 @@
 /* =====================================================================
    EINSTELLUNGEN – Einhorn-ABC
-   Punkte, Bewertung, Berg-Stationen, Mischung pro Runde, Vorlesetempo,
+   Stufe Einfach, Schlafenszeit, Punkte, Berg-Stationen, Mischung pro Runde,
    Lob und alle Sätze, die das Einhorn sagt.
    ---------------------------------------------------------------------
    SO BEARBEITEST DU DIESE DATEI
@@ -11,7 +11,7 @@
    - Danach die App auf dem iPad einmal ganz schließen und mit Internet neu
      öffnen. CACHE_VERSION in sw.js muss dafür NICHT erhöht werden.
    - Steckt ein Tippfehler in der Datei, spielt die App mit der letzten
-     funktionierenden Fassung weiter und zeigt unter Einstellungen ›
+     funktionierenden Fassung weiter und zeigt im Elternmenü ›
      Bibliothek an, in welcher Datei und Zeile der Fehler steckt.
    - {einhorn} wird durch den Namen des Einhorns ersetzt, {name} durch
      den Namen des Kindes.
@@ -20,6 +20,40 @@ var CONFIG = {
   // Karten pro Runde (ohne Wiederholungen)
   kartenProRunde: 10,
 
+  // ---------- Stufe Einfach: Das Kind spielt allein und tippt die Antwort an ----------
+  einfach: {
+    // Medaille nach Treffern beim ERSTEN Tipp (von 10). "ab" = so viele Treffer braucht es.
+    medaillen: [
+      { ab: 9, platz: 1, punkte: 4, szene: "gold"   },
+      { ab: 7, platz: 2, punkte: 3, szene: "silber" },
+      { ab: 5, platz: 3, punkte: 2, szene: "bronze" },
+      { ab: 0, platz: 4, punkte: 1, szene: "wiese"  }
+    ],
+    // So oft muss ein Bild beim ersten Tipp gefunden sein, bis es ein Sticker wird
+    // (gezählt wird schon jetzt, das Album folgt mit den gemalten Bildern).
+    stickerTreffer: 3,
+    // Diese Buchstaben stehen nie zusammen zur Wahl (sehen ähnlich aus oder klingen ähnlich).
+    nieZusammen: ["MN", "EF", "IL", "OU", "FS"],
+    // Zu diesen Buchstaben gibt es keinen Suchauftrag für zu Hause.
+    ohneSuche: ["E", "I"],
+    // So lange hört das Einhorn beim Nachsprechen höchstens zu (Millisekunden).
+    nachsprechenMs: 4000,
+    // Pause nach einer gelösten Aufgabe (Millisekunden).
+    pauseMs: 700
+  },
+  // Suchauftrag nach der letzten Runde English, je Thema
+  suchauftraege: {
+    tiere:    { satz: "Can you find a toy animal?",     bild: "🧸" },
+    essen:    { satz: "Can you find the milk?",         bild: "🥛" },
+    familie:  { satz: "Can you give someone a hug?",    bild: "🤗" },
+    anziehen: { satz: "Can you find your shoes?",       bild: "👟" }
+  },
+
+  // Schlafenszeit: Nach so vielen Runden am Tag schläft das Einhorn (0 = nie).
+  // Das ist nur die Vorgabe – im Elternmenü unter „Spiel“ lässt sie sich ändern.
+  rundenBisSchlafenszeit: 2,
+
+  // ---------- Stufen Mittel und Schwer (mit Haken und X) ----------
   // Bewertung nach Anzahl der Versuche (gezeigte Karten inkl. Wiederholungen).
   // "bis" = höchste Versuchszahl für diesen Platz.
   bewertung: [
@@ -42,10 +76,10 @@ var CONFIG = {
   // Punkte über dem Ziel werden in die nächste Bergtour mitgenommen.
   ueberschussMitnehmen: true,
 
-  // Mischverhältnisse pro Runde (ABC Einfach: nur Buchstaben; English Einfach: 7 Wörter + 3 kurze Sätze)
+  // Mischverhältnisse pro Runde für Mittel (M) und Schwer (S)
   mischung: {
-    abc: { E: { buchstaben: 10, laute: 0 }, M: { buchstaben: 5, laute: 5 }, S: { buchstaben: 3, laute: 7 } },
-    en:  { E: { woerter: 7, saetze: 3 },  M: { woerter: 5, saetze: 5 },   S: { woerter: 0, saetze: 10 } }
+    abc: { M: { buchstaben: 5, laute: 5 }, S: { buchstaben: 3, laute: 7 } },
+    en:  { M: { woerter: 5, saetze: 5 },   S: { woerter: 0, saetze: 10 } }
   },
   // Feinregeln für die Auswahl
   auswahl: {
@@ -82,27 +116,19 @@ var CONFIG = {
   },
 
   // Spiel English: Karte beim Erscheinen einmal automatisch vorlesen (je Stufe)
-  enAutoVorlesen: { E: true, M: true, S: true },
+  enAutoVorlesen: { M: true, S: true },
 
   // Ablauf
   naechsteKarteMs: 1000,      // Pause nach „richtig“
   szeneDauerMs: 6500,         // Länge der Belohnungsszene (per Tipp überspringbar)
 
-  // Vorlesetempo der iPad-Ersatzstimme (1 = normal) – nur für Texte ohne Aufnahme
-  // (selbst angelegte Karten). Die aufgenommenen Stimmen haben ihr Tempo schon eingebaut.
-  // Nur der 🐌-Knopf im Spiel English spricht bewusst langsam.
-  tempo: { de: 0.94, enWort: 0.9, enSatz: 0.85, enLangsam: 0.55, bildwort: 0.9 },
-  // Stimmhöhe der iPad-Ersatzstimme (1 = natürlich). Höhere Werte klingen schnell künstlich.
-  stimmhoehe: 1.0,
-
-  // Lob – wird nur vorgelesen, wenn in den Einstellungen „Lob vorlesen“ an ist
+  // Lob – wird nur vorgelesen, wenn im Elternmenü „Lob vorlesen“ an ist
   lobDe: ["Super!", "Toll gemacht!", "Klasse!", "{einhorn} freut sich!", "Du bist ein Lese-Star!"],
   lobEn: ["Well done!", "Great job!", "Super!", "Fantastic!", "{einhorn} is so proud!"],
   szenenLob: ["Toll geübt! {einhorn} ist so stolz auf dich!", "Super gemacht! {einhorn} freut sich riesig!", "Juhu! {einhorn} hat dich lieb!"],
 
-  // Namen für das Einhorn. Seit Version 5 kann das Kind nur aus diesen Namen wählen, denn
-  // nur sie sind mit allen sechs Stimmen aufgenommen. Ein neuer Name hier spricht zunächst
-  // die iPad-Stimme – für eine Aufnahme die Datei an Claude geben (siehe README).
+  // Namen für das Einhorn. Nur diese Namen sind aufgenommen. Bei einem neuen Namen bleibt das
+  // Einhorn stumm, bis die Sätze im Elternmenü unter „Töne & Stimmen“ eingesprochen sind.
   namensVorschlaege: ["Luna", "Stella", "Glitzer", "Rosalie", "Sternchen"],
 
   // ---------- Was das Einhorn sagt ----------
@@ -113,10 +139,14 @@ var CONFIG = {
     "Ich bin {einhorn}. Spielst du mit mir?",
     "Ich bin {einhorn}! Schön, dass du da bist!"
   ],
-  // Namensgebung beim ersten Start (und unter Einstellungen › „Einhorn neu kennenlernen“)
+  // Namensgebung beim ersten Start (und im Elternmenü › „Einhorn neu kennenlernen“)
   introFrage: "Hallo! Ich bin dein Einhorn. Ich habe noch keinen Namen. Wie soll ich heißen?",
   introNameFehlt: "Bitte gib mir einen Namen.",
   introFertig: "Juhu! Ich heiße {einhorn}! Lass uns zusammen spielen!",
+  // Schlafenszeit
+  muedeSatz: "Uaah, ich bin müde. Schlaf gut, bis bald!",
+  schlaeftSatz: "Psst, ich schlafe.",
+  aufhoerenSatz: "Wirklich aufhören?",
   // Ganz oben am Berg
   kroneSatz: "Hurra! Wir sind über den Wolken! {einhorn} bekommt eine Krone!",
   kroneNochmalSatz: "Wir sind über den Wolken! {einhorn} trägt eine Krone!",

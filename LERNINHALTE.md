@@ -1,14 +1,14 @@
 # Einhorn-ABC – Prüfung der Lerninhalte
 
-Stand: 6. Oktober 2026 (Version 4) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
+Stand: 26. Dezember 2026 (Version 6) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
 
 ## Kurzfazit
 
 - **Lautieren statt Buchstabennamen, Anlaute hören, Silben**: Das passt zu dem, was Vorschulprogramme in Deutschland trainieren. Die App bleibt dabei.
 - **Einfach** ist jetzt konsequent vorschulgerecht: nur Buchstaben mit ihrem Klang, und zwar Selbstlaute und „Dauerlaute“ (M L S N R F), die man dehnen und gut heraushören kann. Silben kommen erst ab Mittel. Das entspricht dem Vorschul-Programm *Hören, lauschen, lernen 2* und den Empfehlungen der hessischen Lehrkräftefortbildung.
 - **Mittel** entspricht dem letzten Kita-Jahr bzw. Schulstart, **Schwer** ist Stoff der 1. Klasse (Fibel-Reihenfolge „Einsterns Schwester“). Schwer ist ein Angebot für neugierige Kinder, kein Muss.
-- **English** setzt jetzt auf Alltagswortschatz (Essen und Trinken, Zuhause, Anziehen, Familie) und kurze Alltagssätze schon bei Einfach („I am hungry.“, „Water, please!“). Das Hören steht im Vordergrund: Jede Karte wird einmal vorgelesen.
-- **Spielzeit**: 15 Minuten am Tag liegen gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
+- **English** setzt jetzt auf Alltagswortschatz (Essen und Trinken, Zuhause, Anziehen, Familie) und kurze Alltagssätze („I am hungry.“, „Water, please!“) ab Mittel. Das Hören steht im Vordergrund.
+- **Spielzeit**: Zwei Runden (Vorgabe der Schlafenszeit) dauern zusammen rund fünf Minuten. Das liegt gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
 
 ## 1. Was Vorschulkinder lernen sollen
 
@@ -59,22 +59,22 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
 
 ## 4. Vorlesen und Hilfe
 
-- Die App spricht **nur ganze Wörter und Sätze** vor, keine einzelnen Laute. Die Computerstimmen konnten Laute wie „mmm“ oder „sch“ nicht sauber sprechen. Der Hilfe-Knopf sagt deshalb langsam das Bildwort („Maus“), das Kind hört den Anlaut darin selbst.
-- Bei „falsch“ spielt die App das Bildwort bzw. im Spiel English das Wort oder den Satz einmal vor. Erst dann fliegt die Karte ins Körbchen. Es gibt keinen Fehlerton.
+- Auf **Einfach** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Jeder Buchstabe hat ein festes Bildwort, das mit genau diesem Laut beginnt. Ente, Engel oder Insel kommen dort deshalb nicht vor.
+- Auf **Mittel** und **Schwer** sagt der Hilfe-Knopf das Bildwort.
+- Auf Mittel und Schwer spielt die App bei „falsch“ das Bildwort bzw. im Spiel English das Wort oder den Satz einmal vor. Erst dann fliegt die Karte ins Körbchen. Es gibt keinen Fehlerton.
 - Steht der Laut nicht am Wortanfang (Drache, Maus, Taxi, Käfer), zeigt die Karte das Bildwort groß und gegliedert: „Dra-ch-e“, „M-au-s“. So verwechselt das Kind das Bild nicht mit einem Anlaut.
-- Lob („Super!“, „Toll gemacht!“) und Begrüßungen werden standardmäßig nicht vorgelesen. Einschalten unter **Einstellungen › Spiel › Ansagen**.
-- Safari kann auf iPad und iPhone nur die vorinstallierten Stimmen nutzen, nachgeladene „Erweitert“- oder „Premium“-Stimmen sind für Web-Apps gesperrt. Die App wählt deshalb automatisch die Standardstimme des Geräts und nie eine der künstlich klingenden „Spaßstimmen“. Tempo und Stimmhöhe sind einstellbar.
+- Lob („Super!“, „Toll gemacht!“) und Begrüßungen werden standardmäßig nicht vorgelesen. Einschalten unter **Elternmenü › Spiel**.
 
 ## 5. Spiel English
 
 - In Hessen beginnt Englisch in Klasse 3. Das Kerncurriculum räumt dem Hörverstehen zunächst Vorrang ein und setzt auf kurze, vorgefertigte Wendungen aus der eigenen Lebenswelt („Familie und Freunde“, Freizeit). Schreiben gibt es nur für Wörter, die das Kind schon sicher sprechen kann.
 - Der British Council empfiehlt für junge Kinder kurze, regelmäßige Einheiten (etwa 15 Minuten), viele Wiederholungen und Englisch in **Alltagssituationen** wie Anziehen, Kochen oder Einkaufen.
-- Deshalb seit Version 4:
-  - **Einfach** = 7 Alltagswörter + 3 kurze Alltagssätze pro Runde. Wörter: Essen und Trinken (water, milk, juice, bread, apple, biscuit …), Zuhause (bed, bath, toothbrush, cup, spoon, bus …), Anziehen (shoes, socks, coat, T-shirt), Familie, Tiere, Grundfarben. Sätze: „Hello!“, „Thank you!“, „Please!“, „I am hungry.“, „I am thirsty.“, „Water, please!“, „Bread, please!“, „More, please!“, „Sorry!“ …
-  - **Mittel** = 5 Wörter + 5 Sätze mit Alltagsroutinen: „Wash your hands!“, „Brush your teeth!“, „Time for bed!“, „It is raining.“, „How are you?“, „My name is …“.
+- Deshalb:
+  - **Einfach** (seit Version 6) = ein Thema pro Runde mit sechs Wörtern: Tiere, Essen, Familie, Anziehen. Das Kind hört „Touch the cat!“, tippt das Bild an und spricht „It's a cat!“ nach. Schrift und Übersetzung sind nicht zu sehen.
+  - **Mittel** = 5 Wörter + 5 Sätze, dazu gehören jetzt auch die übrigen Alltagswörter und kurzen Sätze („Hello!“, „Water, please!“) sowie Alltagsroutinen: „Wash your hands!“, „Brush your teeth!“, „Time for bed!“, „It is raining.“, „How are you?“, „My name is …“.
   - **Schwer** = 10 längere Sätze: „Can I have some water, please?“, „Where are my shoes?“, „Can you help me, please?“ …
 - Insgesamt 92 Wörter und 50 Sätze in britischem Englisch (z. B. „biscuit“, „mum“, „colour“). Gleich klingende Antworten zählen mit („to“ für „two“, „I“ für „eye“), ebenso Varianten wie „cookie“ für „biscuit“.
-- Jede Karte wird beim Erscheinen einmal auf Englisch vorgelesen, danach ist das Kind dran. Pro Stufe abschaltbar in CONFIG (`enAutoVorlesen`).
+- Auf Mittel und Schwer wird jede Karte beim Erscheinen einmal auf Englisch vorgelesen, danach ist das Kind dran. Pro Stufe abschaltbar in CONFIG (`enAutoVorlesen`).
 
 ## 6. Leseblätter und Urheberrecht
 

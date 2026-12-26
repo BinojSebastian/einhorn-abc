@@ -16,7 +16,7 @@
 <script>
 /* =====================================================================
    Inhalte: Die Wörter, Übungen und Einstellungen stehen in eigenen Dateien
-     einstellungen.js   – Punkte, Berg, Mischung, Tempo, Sätze des Einhorns
+     einstellungen.js   – Stufe Einfach, Schlafenszeit, Punkte, Berg, Sätze des Einhorns
      inhalte-abc.js     – alle Karten des Spiels ABC
      inhalte-english.js – alle Karten des Spiels English
    Hier werden Fehler beim Laden dieser Dateien gesammelt.
@@ -38,13 +38,12 @@ window.addEventListener("error", function (e) {
 <script>
 /* Inhalte prüfen. Fehlerhafte Karten werden übersprungen; ist eine ganze Datei kaputt,
    spielt die App mit der zuletzt funktionierenden Fassung weiter (auf dem Gerät gesichert). */
-window.INHALT_HINWEISE = [];   // für Einstellungen › Bibliothek
+window.INHALT_HINWEISE = [];   // für Elternmenü › Bibliothek
 window.INHALT_FATAL = false;
 (function () {
   var SICHERUNG = "einhornABC.inhalte";
   var PFLICHT = ["kartenProRunde", "bewertung", "stationen", "mischung", "auswahl", "trainingRichtigBisFertig", "sprechversuche",
-    "pauseNachNochmalMs", "hoerDauerMs", "lautVarianten", "enAutoVorlesen", "naechsteKarteMs", "szeneDauerMs", "tempo",
-    "stimmhoehe", "lobDe", "lobEn", "szenenLob", "namensVorschlaege"];
+    "pauseNachNochmalMs", "hoerDauerMs", "lautVarianten", "enAutoVorlesen", "naechsteKarteMs", "szeneDauerMs", "lobDe", "lobEn", "szenenLob", "namensVorschlaege"];
   var hin = INHALT_HINWEISE;
   function fehlerVon(datei) { return INHALT_FEHLER.filter(function (f) { return f.datei === datei; }); }
   function fehlerText(f) { return f.datei + (f.zeile ? ", Zeile " + f.zeile : "") + ": " + f.text; }
@@ -110,6 +109,9 @@ window.INHALT_FATAL = false;
   window.INHALTE_ABC = karten(abc, "inhalte-abc.js", "de");
   window.INHALTE_ENGLISH = karten(en, "inhalte-english.js", "en");
   window.BIBLIOTHEK = INHALTE_ABC.concat(INHALTE_ENGLISH);
+  // Alte Inhaltsdateien neben neuer App: Auf Einfach gäbe es dann nichts zu spielen
+  if (!INHALTE_ABC.some(function (k) { return k.anker; })) hin.push("inhalte-abc.js ist noch die Fassung vor Version 6 (das Feld anker fehlt). Bitte auch diese Datei neu hochladen.");
+  if (!INHALTE_ENGLISH.some(function (k) { return k.thema; })) hin.push("inhalte-english.js ist noch die Fassung vor Version 6 (das Feld thema fehlt). Bitte auch diese Datei neu hochladen.");
   // Funktionierende Fassung auf dem Gerät sichern (nur wenn sich etwas geändert hat)
   try {
     var neu = JSON.stringify({ config: cfg, abc: INHALTE_ABC, en: INHALTE_ENGLISH }, function (k, v) { return v === Infinity ? "__unendlich__" : v; });
@@ -242,12 +244,12 @@ svg { display: block; }
   #s-intro { flex-direction: row; gap: 24px; }
   #s-intro .intro-einhorn { width: min(42vw, 70vh, 460px); }
   .intro-rechts { width: min(520px, 52vw); }
-  .namensfeld input { font-size: 24px; padding: 10px 14px; }
+  .chip { min-height: 72px; font-size: 26px; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .sprechblase { font-size: 17px; padding: 10px 16px; }
   .intro-rechts, .namensfeld { gap: 8px; }
-  .chip:nth-child(n+4) { display: none; }
+  .chip { min-height: 58px; font-size: 21px; padding: 0 16px; }
   .los-knopf { width: 120px; height: 120px; font-size: 56px; }
 }
 .sprechblase {
@@ -255,14 +257,13 @@ svg { display: block; }
   font-size: clamp(20px, 3.2vmin, 28px); font-weight: 700; box-shadow: var(--schatten); max-width: 560px;
 }
 .namensfeld { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(560px, 100%); }
-.namensfeld input {
-  width: 100%; font-size: 30px; text-align: center; padding: 14px 18px; border-radius: 22px;
-  border: 3px solid var(--flaeche); background: var(--weiss); color: var(--text); outline: none; font-weight: 700;
-}
-.namensfeld input:focus { border-color: var(--akzent); }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.chip { border: none; background: var(--flieder); border-radius: 999px; padding: 0 20px; min-height: 64px; font-size: 21px; font-weight: 700; box-shadow: 0 4px 0 rgba(160,130,200,.5); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.chip { border: 4px solid transparent; background: var(--flieder); border-radius: 999px; padding: 0 24px; min-height: 80px; font-size: 30px; font-weight: 800; box-shadow: 0 4px 0 rgba(160,130,200,.5); color: var(--text); }
 .chip:active { transform: translateY(2px); }
+.chip.gewaehlt { background: #FFF6D8; border-color: var(--gold); box-shadow: 0 4px 0 rgba(200,160,60,.45); }
+.chip.gewaehlt::before { content: "⭐ "; }
+.chips.wackeln { animation: schubsen .45s ease; }
+@keyframes schubsen { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-12px); } 75% { transform: translateX(12px); } }
 .los-knopf { width: 150px; height: 150px; border-radius: 50%; font-size: 72px; background: var(--weiss); }
 
 /* ===================== Startbildschirm ===================== */
@@ -313,30 +314,10 @@ svg { display: block; }
   .kachel { min-height: 0; }
 }
 
-/* ===================== Stufenwahl ===================== */
-#s-stufe .inhalt { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-.stufen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: min(980px, 100%); }
-@media (orientation: portrait) and (max-width: 600px) { .stufen { grid-template-columns: minmax(0, 1fr); width: min(420px, 100%); } .stufe { min-height: clamp(96px, 16vh, 150px) !important; } }
-.stufe {
-  border: none; border-radius: 30px; background: var(--weiss); box-shadow: var(--schatten);
-  min-height: clamp(140px, 30vmin, 300px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-}
-.stufe .sterne { font-size: clamp(30px, 6vmin, 56px); letter-spacing: 2px; color: var(--gold); text-shadow: 0 2px 0 #C9A44A; }
-.stufe .sterne .aus { color: #EBDDE0; text-shadow: none; }
-.stufe.zuletzt { outline: 6px solid var(--gold); outline-offset: 0; background: #FFF8E6; }
-.stufe:active { transform: translateY(3px) scale(.98); }
-.training-knopf {
-  border: none; border-radius: 30px; background: linear-gradient(160deg, #F8F2FF, var(--flieder)); box-shadow: var(--schatten);
-  min-height: 110px; padding: 10px 26px; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 800; position: relative;
-}
-.training-knopf .mini-einhorn { width: 110px; height: 96px; }
 .zaehler {
   position: absolute; top: -10px; right: -10px; min-width: 44px; height: 44px; border-radius: 22px; padding: 0 10px;
   background: var(--akzent); color: #fff; font-size: 22px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 3px 0 #A86E77;
 }
-.stufe-spielname { font-size: clamp(26px, 5vmin, 44px); font-weight: 800; display: flex; align-items: center; gap: 12px; }
-.stufe-spielname .flagge { width: 70px; border-radius: 6px; overflow: hidden; }
-
 /* ===================== Spielrunde ===================== */
 .fortschritt { display: flex; gap: clamp(2px, 1vmin, 8px); align-items: center; justify-content: center; flex-wrap: nowrap; }
 .fortschritt .st { font-size: clamp(14px, min(4.2vmin, calc((100vw - 250px) / 11)), 40px); color: #E9D8DC; transition: transform .3s, color .3s; line-height: 1; }
@@ -421,10 +402,17 @@ svg { display: block; }
 }
 .berg-svg .station circle { transition: transform .3s; }
 .berg-svg .station.erreicht circle.ring { fill: #FFF6D8; stroke: var(--gold); }
+/* Noch nicht erreichte Stationen der laufenden Bergtour: Schloss statt Symbol (überall, auch im Hauptmenü) */
 .berg-svg .station .schloss { display: none; }
 .berg-svg.antippbar .station, .berg-svg.antippbar .reiter { cursor: pointer; }
-.berg-svg.antippbar .station.gesperrt .schloss { display: inline; }
-.berg-svg.antippbar .station.gesperrt circle.ring { stroke-dasharray: 4 4; }
+.berg-svg .station.gesperrt .schloss { display: inline; }
+.berg-svg .station.gesperrt .symbol { opacity: 0; }
+.berg-svg .station.gesperrt circle.ring { fill: #EFEAF6; stroke: #B9ABD3; stroke-dasharray: 5 4; }
+.berg-svg .station.gesperrt .label { opacity: .6; }
+.berg-svg .station.aufschliessen .schloss { display: inline; animation: schlossAuf .9s ease forwards; transform-box: fill-box; transform-origin: center; }
+.berg-svg .station.aufschliessen .symbol { animation: symbolDa 1s ease; transform-box: fill-box; transform-origin: center; }
+@keyframes schlossAuf { 0% { transform: scale(1) rotate(0); opacity: 1; } 35% { transform: scale(1.45) rotate(-16deg); opacity: 1; } 100% { transform: translateY(-18px) scale(.3) rotate(24deg); opacity: 0; } }
+@keyframes symbolDa { 0%, 35% { transform: scale(0); opacity: 0; } 75% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 .berg-svg .station.wackeln > circle.ring, .berg-svg .station.wackeln > text:not(.label) { animation: wackeln .45s ease; transform-box: fill-box; transform-origin: center; }
 @keyframes wackeln { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 .hinweisliste { margin: 4px 0 8px; padding-left: 22px; }
@@ -611,18 +599,13 @@ select.feld { -webkit-appearance: none; appearance: none; }
 .regler::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid var(--akzent); box-shadow: 0 2px 4px rgba(0,0,0,.2); }
 
 /* Einhorn je Menü */
-.stufe-einhorn { width: min(36vw, 24vh, 250px); aspect-ratio: 240 / 212; flex: 0 0 auto; }
 #s-regal .inhalt { flex-direction: column; gap: 10px; }
 .regal-einhorn { width: min(40vw, 24vh, 250px); aspect-ratio: 240 / 212; flex: 0 0 auto; }
-@media (orientation: landscape) and (max-height: 520px) { .stufe-einhorn, .regal-einhorn { width: 21vh; } }
+@media (orientation: landscape) and (max-height: 520px) { .regal-einhorn { width: 21vh; } }
 
 /* Kleine Querformat-Bildschirme (iPhone quer): weniger Höhe */
 @media (orientation: landscape) and (max-height: 520px) {
-  .stufe-einhorn, .regal-einhorn { display: none; }
-  #s-stufe .inhalt { gap: 12px; }
-  .stufe { min-height: 110px; }
-  .training-knopf { min-height: 84px; }
-  .training-knopf .mini-einhorn { width: 84px; height: 74px; }
+  .regal-einhorn { display: none; }
   .lern { font-size: clamp(64px, 21vh, 110px); line-height: 1.15; }
   .lern.wortlaut { font-size: clamp(44px, 13vh, 80px); }
   .bildwort { font-size: 24px; }
@@ -646,14 +629,14 @@ select.feld { -webkit-appearance: none; appearance: none; }
 }
 
 /* Taktiles Feder-Feedback auf allen Kinder-Knöpfen & Kacheln */
-.knopf, .kachel, .stufe, .training-knopf {
+.knopf, .kachel, .ktraining {
   transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), box-shadow .18s ease;
 }
 .knopf:active, .knopf.gedrueckt {
   transform: translateY(3px) scale(.92, .89);
   box-shadow: 0 2px 0 rgba(201,138,147,.45), 0 4px 10px rgba(74,58,72,.12);
 }
-.kachel:active, .stufe:active, .training-knopf:active {
+.kachel:active, .ktraining:active {
   transform: translateY(3px) scale(.95, .92);
 }
 
@@ -672,11 +655,10 @@ select.feld { -webkit-appearance: none; appearance: none; }
 }
 .buehne .start-einhorn .einhorn-neu { cursor: pointer; }
 .einhorn-neu .u-krone-badge {
-  display: none; position: absolute; top: -6%; left: 50%; transform: translateX(-50%);
-  width: 28%; max-width: 64px; pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(180, 130, 40, .35));
-  animation: einhornIdle 3.2s ease-in-out infinite;
+  display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+  transform-origin: bottom center; animation: einhornIdle 3.2s ease-in-out infinite;
 }
+.buehne .start-einhorn .einhorn-neu { height: 100%; }
 .einhorn-neu.mit-krone .u-krone-badge { display: block; }
 
 @keyframes einhornIdle {
@@ -709,11 +691,11 @@ select.feld { -webkit-appearance: none; appearance: none; }
   50%      { transform: rotate(4.5deg) translateY(2px); }
 }
 
-.einhorn-neu.huepfen .u-bild { animation: einhornCelebrate .78s cubic-bezier(.34, 1.56, .64, 1); }
-.einhorn-neu.ermutigen .u-bild, .einhorn-neu.schuetteln .u-bild { animation: einhornWobble .48s ease-in-out 2; }
-.einhorn-neu.fressen .u-bild { animation: einhornMampf .95s ease-in-out 3; }
-.einhorn-neu.galopp .u-bild { animation: einhornGalopp .42s ease-in-out infinite; }
-.einhorn-neu.nicken .u-bild { animation: einhornNicken .52s ease-in-out infinite; }
+.einhorn-neu.huepfen .u-bild, .einhorn-neu.huepfen .u-krone-badge { animation: einhornCelebrate .78s cubic-bezier(.34, 1.56, .64, 1); }
+.einhorn-neu.ermutigen .u-bild, .einhorn-neu.schuetteln .u-bild, .einhorn-neu.ermutigen .u-krone-badge, .einhorn-neu.schuetteln .u-krone-badge { animation: einhornWobble .48s ease-in-out 2; }
+.einhorn-neu.fressen .u-bild, .einhorn-neu.fressen .u-krone-badge { animation: einhornMampf .95s ease-in-out 3; }
+.einhorn-neu.galopp .u-bild, .einhorn-neu.galopp .u-krone-badge { animation: einhornGalopp .42s ease-in-out infinite; }
+.einhorn-neu.nicken .u-bild, .einhorn-neu.nicken .u-krone-badge { animation: einhornNicken .52s ease-in-out infinite; }
 
 /* Sammelkorb-Pop & Pokal-Animation */
 @keyframes korbPop {
@@ -746,6 +728,139 @@ select.feld { -webkit-appearance: none; appearance: none; }
   backdrop-filter: blur(6px);
 }
 
+/* ===================== Version 6: Kacheln mit Sternen und Training ===================== */
+.kachel-box { position: relative; display: flex; min-width: 0; min-height: 0; }
+.kachel-box .kachel { flex: 1; min-width: 0; padding-bottom: 82px; }
+.ksterne { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
+.kstern {
+  pointer-events: auto; width: 68px; height: 68px; border: none; background: none; padding: 0; border-radius: 50%;
+  font-size: 46px; line-height: 1; color: rgba(74, 58, 72, .16); display: grid; place-items: center; transition: color .2s;
+}
+.kstern.an { color: var(--gold); text-shadow: 0 2px 0 #C9A44A; }
+.kstern:active { background: rgba(255,255,255,.6); }
+.kstern.hops { animation: antippen .45s cubic-bezier(.2,1.5,.4,1); }
+.ktraining {
+  position: absolute; top: 12px; left: 12px; width: 92px; height: 92px; border: 4px solid var(--weiss); border-radius: 50%; padding: 0;
+  background: linear-gradient(160deg, #F8F2FF, var(--flieder)); box-shadow: var(--schatten); display: grid; place-items: center;
+}
+.ktraining .ui-icon { width: 58px; height: 58px; }
+.ktraining .zaehler { top: -8px; right: -8px; min-width: 36px; height: 36px; font-size: 19px; padding: 0 8px; }
+.ktraining:active { transform: translateY(3px) scale(.94); }
+@media (orientation: portrait) { .buehne .start-einhorn { max-height: 580px; } .kachel-box .kachel { min-height: clamp(210px, 30vmin, 290px); } .ktraining { top: -26px; left: -6px; } }
+@media (orientation: portrait) and (max-width: 600px) {
+  .ktraining { width: 66px; height: 66px; } .ktraining .ui-icon { width: 40px; height: 40px; }
+  .ksterne { gap: 0; } .kstern { width: 60px; height: 60px; flex: 0 1 60px; } .kachel .abc-buchstaben { letter-spacing: 1px; font-size: 48px; }
+  .ef-en .ef-knopf span { font-size: 62px !important; } .ef-en .ef-knopf img { width: 88px !important; height: 88px !important; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .kachel-box .kachel { padding: 2px 8px 58px; } .kachel .abc-buchstaben { font-size: 38px; } .kachel .flagge { width: 58px; } .kachel .unter { font-size: 16px; }
+  .ksterne { bottom: 0; } .kstern { width: 60px; height: 60px; font-size: 36px; }
+  .ktraining { width: 66px; height: 66px; } .ktraining .ui-icon { width: 40px; height: 40px; }
+}
+/* Schlafendes Einhorn: Kacheln blass, Rest bleibt offen */
+#s-start.schlafenszeit .kachel, #s-start.schlafenszeit .ktraining, #s-start.schlafenszeit .ksterne { opacity: .42; filter: saturate(.5); box-shadow: none; }
+#s-start.schlafenszeit .buehne .start-einhorn::before { content: "🌙"; position: absolute; left: 0; top: 0; font-size: clamp(34px, 7vmin, 60px); }
+.u-lider, .u-zzz { display: none; }
+#s-nacht.dunkel .u-zzz { filter: brightness(0) invert(1); }
+.einhorn-neu.schlafend .u-lider { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.einhorn-neu.schlafend .u-zzz { display: block; position: absolute; right: 8%; top: 2%; font-size: clamp(26px, 6vmin, 56px); animation: zzz 3.4s ease-in-out infinite; }
+.einhorn-neu.schlafend .u-bild, .einhorn-neu.schlafend .u-lider, .einhorn-neu.schlafend .u-krone-badge { transform-origin: bottom center; animation: schlafAtem 4.2s ease-in-out infinite; }
+.einhorn-neu.schnarchen .u-bild, .einhorn-neu.schnarchen .u-lider, .einhorn-neu.schnarchen .u-krone-badge { animation: einhornNicken .6s ease-in-out 2; }
+.einhorn-neu.gaehnt .u-bild, .einhorn-neu.gaehnt .u-krone-badge { animation: gaehnen 2.6s ease-in-out 1; transform-origin: bottom center; }
+@keyframes schlafAtem { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, .975); } }
+@keyframes zzz { 0% { transform: translateY(12px) scale(.7); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-22px) scale(1.15); opacity: 0; } }
+@keyframes gaehnen { 0%, 100% { transform: scale(1, 1); } 45%, 65% { transform: scale(.97, 1.06) rotate(-3deg); } }
+
+/* ===================== Version 6: Stufe Einfach (Kind spielt allein) ===================== */
+#s-runde.einfach .bewertung { display: none; }
+#runde-einhorn { cursor: pointer; }
+.karte.ef { justify-content: center; gap: clamp(8px, 2.4vmin, 24px); padding: clamp(10px, 2.4vmin, 26px); overflow: hidden; }
+.ef-bild { font-size: clamp(110px, 36vmin, 330px); line-height: 1.05; display: grid; place-items: center; transition: font-size .35s ease; cursor: pointer; }
+.ef-bild img { width: 1.1em; height: 1.1em; object-fit: cover; border-radius: 32px; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.ef-abc.mit-wahl .ef-bild { font-size: clamp(64px, 21vmin, 200px); }
+.ef-wort { display: none; font-family: var(--lernschrift); font-size: clamp(34px, 8vmin, 78px); line-height: 1.25; -webkit-text-stroke: .015em var(--text); }
+.ef-abc.mit-wahl .ef-wort { display: block; min-height: 1.25em; }
+.ef-wort .mark { color: var(--markierung); -webkit-text-stroke-color: var(--markierung); }
+.ef-abc.geloest .ef-wort { animation: karteRein .35s ease-out; }
+.ef-wahl { display: none; width: 100%; justify-content: center; gap: clamp(10px, 3vmin, 30px); }
+.mit-wahl .ef-wahl { display: flex; }
+.ef-knopf {
+  flex: 1 1 0; min-width: 0; max-width: 250px; min-height: clamp(96px, 27vmin, 230px); border: 5px solid transparent; border-radius: 34px; padding: 0;
+  background: #FBEFF3; box-shadow: 0 6px 0 rgba(201,138,147,.45), 0 10px 20px rgba(74,58,72,.1); color: var(--text);
+  display: grid; place-items: center; opacity: .55; transition: opacity .3s, transform .18s cubic-bezier(.34, 1.56, .64, 1), filter .3s; animation: karteRein .35s ease-out backwards;
+}
+.ef-knopf:nth-child(2) { background: #F3EDFB; animation-delay: .08s; } .ef-knopf:nth-child(3) { background: #EAF4FC; animation-delay: .16s; }
+.ef-knopf span { display: grid; place-items: center; font-family: var(--lernschrift); font-size: clamp(70px, 19vmin, 170px); line-height: 1.2; -webkit-text-stroke: .018em var(--text); }
+.karte.bereit .ef-knopf:not(.falsch) { opacity: 1; }
+.karte.bereit .ef-knopf:active { transform: translateY(4px) scale(.95); }
+.ef-en .ef-knopf { max-width: 270px; min-height: clamp(130px, 40vmin, 330px); }
+.ef-en .ef-knopf span { font-family: inherit; font-size: clamp(76px, 22vmin, 200px); -webkit-text-stroke: 0; }
+.ef-en .ef-knopf img { width: clamp(84px, 24vmin, 220px); height: clamp(84px, 24vmin, 220px); object-fit: cover; border-radius: 24px; }
+.karte .ef-knopf.falsch { opacity: .28; filter: grayscale(.7); animation: efWackeln .5s ease; box-shadow: none; }
+@keyframes efWackeln { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-4deg); } }
+.karte .ef-knopf.leuchtet { opacity: 1; border-color: var(--gold); background: #FFF6D8; animation: efLeuchten 1.1s ease-in-out infinite; }
+@keyframes efLeuchten { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,196,106,.75); transform: scale(1); } 50% { box-shadow: 0 0 0 20px rgba(233,196,106,0); transform: scale(1.05); } }
+.karte .ef-knopf.richtig { opacity: 1; border-color: var(--gruen); background: #E9F8EF; animation: efHuepfen .8s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes efHuepfen { 0% { transform: translateY(0) scale(1); } 20% { transform: translateY(6px) scale(1.08, .9); } 50% { transform: translateY(-34px) scale(.96, 1.08); } 78% { transform: translateY(3px) scale(1.05, .95); } 100% { transform: none; } }
+.karte .ef-knopf.weg { opacity: .12; animation: none; }
+.ef-gross .ef-bild { font-size: clamp(120px, 46vmin, 420px); animation: karteRein .35s ease-out; }
+.ef-mikro { width: clamp(76px, 15vmin, 130px); height: clamp(76px, 15vmin, 130px); border: none; border-radius: 50%; padding: 0; font-size: clamp(38px, 7.6vmin, 66px); display: grid; place-items: center; background: var(--flieder); opacity: 0; --pegel: 0; }
+.ef-mikro.da { opacity: 1; transition: opacity .2s; }
+.ef-mikro.hoert { background: #F7B8CA; animation: pulsieren 1.3s ease-out infinite; transform: scale(calc(1 + var(--pegel) * .18)); }
+.ef-mikro.ohne { background: var(--mint); }
+.ef-mikro.spielt { background: #FFF1C9; animation: antippen .6s ease infinite; }
+@media (orientation: landscape) { #s-runde.einfach .runde-einhorn { width: clamp(110px, 27vmin, 270px); } }
+@media (orientation: portrait) {
+  #s-runde.einfach .spielfeld { flex-direction: column; gap: 6px; }
+  #s-runde.einfach .karte { height: auto; flex: 1 1 auto; max-height: 720px; }
+  #s-runde.einfach .runde-einhorn { position: static; align-self: center; width: clamp(110px, 24vmin, 230px); }
+}
+/* „Wirklich aufhören?“ mit Bildknöpfen statt Haken und X */
+.frage-icon.einhorn-frage { width: 150px; height: 150px; }
+.frage-knoepfe .knopf.bild-knopf { background: var(--weiss); box-shadow: var(--schatten); border: 4px solid var(--flieder); }
+.frage-knoepfe .knopf.bild-knopf.weiter { background: var(--gruen); border-color: var(--gruen); box-shadow: 0 6px 0 var(--gruen-d), 0 10px 20px rgba(0,0,0,.12); }
+.frage-knoepfe .bild-knopf .ui-icon { width: 76px; height: 76px; }
+.pfeil { font-size: .8em; color: #fff; transform: translateX(6%); }
+
+/* ===================== Version 6: Suchauftrag und Schlafenszeit ===================== */
+#s-nacht { padding: 0; transition: background 1.4s; background: rgba(255,255,255,.12); }
+#s-nacht.dunkel { background: linear-gradient(180deg, rgba(44, 40, 92, .82), rgba(96, 78, 140, .62)); }
+.nacht-buehne { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vmin, 44px); padding: var(--oben) var(--rechts) var(--unten) var(--links); }
+@media (orientation: portrait) { .nacht-buehne { flex-direction: column; } }
+.nacht-karte { background: rgba(255,252,253,.94); border-radius: 44px; box-shadow: var(--schatten); padding: clamp(16px, 4vmin, 44px) clamp(24px, 6vmin, 64px); display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+.nacht-bild { font-size: clamp(100px, 32vmin, 300px); line-height: 1.15; }
+.nacht-bild.buchstabe { font-family: var(--lernschrift); color: var(--markierung); -webkit-text-stroke: .018em var(--markierung); }
+.nacht-haus { font-size: clamp(36px, 8vmin, 72px); line-height: 1.2; }
+.nacht-einhorn { border: none; background: none; padding: 0; width: min(42vw, 44vh, 380px); aspect-ratio: 240 / 260; }
+.nacht-einhorn.gross { width: min(70vw, 58vh, 520px); }
+.nacht-weiter { width: 104px; height: 104px; font-size: 52px; transition: opacity .3s; }
+.unsichtbar { opacity: 0; pointer-events: none; }
+.nacht-mond { position: absolute; top: calc(var(--oben) + 3vh); right: 9vw; font-size: clamp(60px, 13vmin, 130px); }
+
+/* ===================== Version 6: Elternmenü ===================== */
+.einst-hinweis { max-width: 920px; margin: 4px auto 12px; background: #FFF1D6; border-radius: 20px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
+.einst-hinweis span { flex: 1; }
+.zahlen { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 12px; }
+.zahlen > div { background: rgba(217,200,238,.3); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.zahlen b { font-size: 34px; line-height: 1.1; } .zahlen b.text { font-size: 19px; line-height: 1.4; font-weight: 700; } .zahlen span { font-size: 14px; opacity: .75; } .zahlen b span, .zahlen b b { font-size: inherit; opacity: 1; }
+@media (max-width: 600px) { .zahlen { grid-template-columns: 1fr 1fr; } .zahlen .breit { grid-column: 1 / -1; } }
+.legende { line-height: 2; }
+.lk-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 6px 0 10px; }
+.lk { position: relative; border-radius: 18px; padding: 8px 8px 10px; text-align: center; border: 2px solid #DDD3DA; background: #F6F2F5; display: flex; flex-direction: column; align-items: center; }
+.lk-gross { font-size: 40px; line-height: 1.25; min-height: 50px; } .lk-klein { font-size: 15px; }
+.lk-b { font-family: var(--lernschrift); font-weight: 400; -webkit-text-stroke: .02em currentColor; }
+.lk.sicher { background: #DDF3E6; border-color: var(--gruen); } .lk.uebt { background: #FFF4D3; border-color: var(--gold); }
+.lk.neu .lk-gross { opacity: .45; }
+.lk-stand, .lk-mini { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 15px; font-weight: 800; color: #fff; background: #fff; border: 2px solid #CFC3CC; }
+.lk-stand { position: absolute; top: -8px; right: -6px; }
+.lk.sicher .lk-stand, .lk-mini.sicher { background: var(--gruen-d); border-color: var(--gruen-d); } .lk.uebt .lk-stand, .lk-mini.uebt { background: var(--gold); border-color: #C9A13E; color: #6B4E10; }
+.ton-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid rgba(74,58,72,.12); }
+.ton-text { flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; font-size: 17px; } .ton-akt { display: flex; gap: 8px; }
+.ton-zeile.fertig .ton-text b::after { content: " ✓"; color: var(--gruen-d); }
+.e-knopf.laeuft { background: #F7B8CA; }
+.e-knopf[disabled] { opacity: .4; }
+.kz-ton { flex-basis: 100%; width: 100%; grid-column: 1 / -1; }
+.ek-titel .badge { background: var(--gold); color: #5B430C; font-size: 13px; padding: 3px 9px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -759,12 +874,8 @@ select.feld { -webkit-appearance: none; appearance: none; }
     <button class="knopf los-knopf" id="intro-los" aria-label="Los geht's">▶️</button>
     <button class="knopf rund versteckt" id="intro-home" aria-label="Zurück zum Start" style="position:absolute; top:calc(14px + env(safe-area-inset-top, 0px)); left:calc(14px + env(safe-area-inset-left, 0px)); z-index:3"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
     <div class="namensfeld versteckt" id="intro-name">
-      <input id="intro-eingabe" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Name des Einhorns">
       <div class="chips" id="intro-chips"></div>
-      <div style="display:flex; gap:16px">
-        <button class="knopf rund versteckt" id="intro-mikro" data-say="Sag den Namen">🎤</button>
-        <button class="knopf rund k-ja" id="intro-ok" style="color:#fff" aria-label="Fertig">✓</button>
-      </div>
+      <button class="knopf rund k-ja" id="intro-ok" style="color:#fff" aria-label="Fertig">✓</button>
     </div>
     </div>
   </section>
@@ -772,9 +883,9 @@ select.feld { -webkit-appearance: none; appearance: none; }
   <!-- Startbildschirm -->
   <section class="screen" id="s-start">
     <div class="leiste">
-      <button class="knopf rund" id="start-regal" data-say="Trophäen-Regal"><img class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"></button>
+      <button class="knopf rund" id="start-regal" data-harfe><img class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"></button>
       <div class="mitte"></div>
-      <button class="knopf rund" id="start-einst" data-say="Einstellungen"><img class="ui-icon" src="./assets/images/icon-settings.webp" alt="Einstellungen"></button>
+      <button class="knopf rund" id="start-einst" data-harfe><img class="ui-icon" src="./assets/images/icon-settings.webp" alt="Elternmenü"></button>
     </div>
     <div class="inhalt">
       <div class="titel"><div id="start-logo"></div><h1>Einhorn-<span>ABC</span></h1></div>
@@ -783,40 +894,32 @@ select.feld { -webkit-appearance: none; appearance: none; }
         <button class="berg-vorschau" id="start-berg" aria-label="Einhorn-Berg" data-harfe></button>
       </div>
       <div class="kacheln">
-        <button class="kachel kachel-abc" id="kachel-abc" data-say="A B C. Buchstaben und Laute">
-          <span class="abc-buchstaben"><b>A</b><b>B</b><b>C</b></span>
-        </button>
-        <button class="kachel kachel-en" id="kachel-en" data-say="English">
-          <span class="flagge" id="flagge-start"></span><span class="unter">English</span>
-        </button>
+        <div class="kachel-box" id="kachel-box-abc">
+          <button class="kachel kachel-abc" id="kachel-abc" data-harfe aria-label="ABC spielen">
+            <span class="abc-buchstaben"><b>A</b><b>B</b><b>C</b></span>
+          </button>
+          <div class="ksterne">
+            <button class="kstern" data-stufe="E" aria-label="Einfach">★</button><button class="kstern" data-stufe="M" aria-label="Mittel">★</button><button class="kstern" data-stufe="S" aria-label="Schwer">★</button>
+          </div>
+          <button class="ktraining versteckt" aria-label="Einhorntraining ABC" data-harfe><img class="ui-icon" src="./assets/images/icon-basket.webp" alt=""><span class="zaehler">0</span></button>
+        </div>
+        <div class="kachel-box" id="kachel-box-en">
+          <button class="kachel kachel-en" id="kachel-en" data-harfe aria-label="English spielen">
+            <span class="flagge" id="flagge-start"></span><span class="unter">English</span>
+          </button>
+          <div class="ksterne">
+            <button class="kstern" data-stufe="E" aria-label="Einfach">★</button><button class="kstern" data-stufe="M" aria-label="Mittel">★</button><button class="kstern" data-stufe="S" aria-label="Schwer">★</button>
+          </div>
+          <button class="ktraining versteckt" aria-label="Einhorntraining English" data-harfe><img class="ui-icon" src="./assets/images/icon-basket.webp" alt=""><span class="zaehler">0</span></button>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Stufenwahl -->
-  <section class="screen" id="s-stufe">
-    <div class="leiste">
-      <button class="knopf rund" data-home data-say="Zum Start"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
-      <div class="mitte"><div class="stufe-spielname" id="stufe-spielname"></div></div>
-      <div style="width:76px"></div>
-    </div>
-    <div class="inhalt">
-      <div class="stufe-einhorn" id="stufe-einhorn"></div>
-      <div class="stufen">
-        <button class="stufe" data-stufe="E" data-say="Einfach"><span class="sterne">★<span class="aus">★★</span></span></button>
-        <button class="stufe" data-stufe="M" data-say="Mittel"><span class="sterne">★★<span class="aus">★</span></span></button>
-        <button class="stufe" data-stufe="S" data-say="Schwer"><span class="sterne">★★★</span></button>
-      </div>
-      <button class="training-knopf versteckt" id="training-knopf" data-say="Einhorntraining">
-        <span class="mini-einhorn" id="training-einhorn"></span><span class="zaehler" id="training-zaehler">0</span>
-      </button>
     </div>
   </section>
 
   <!-- Spielrunde -->
   <section class="screen" id="s-runde">
     <div class="leiste">
-      <button class="knopf rund" id="runde-home" data-say="Zum Start"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
+      <button class="knopf rund" id="runde-home" data-harfe><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
       <div class="mitte"><div class="fortschritt" id="fortschritt"></div></div>
       <div class="koerbchen" id="koerbchen"><img class="ui-icon" src="./assets/images/icon-basket.webp" alt="Körbchen"><span class="zahl versteckt" id="korb-zahl">0</span></div>
     </div>
@@ -834,18 +937,21 @@ select.feld { -webkit-appearance: none; appearance: none; }
   <!-- Belohnungsszene -->
   <section class="screen" id="s-szene"><div class="szene" id="szene"></div></section>
 
+  <!-- Abschluss des Tages: Suchauftrag und Schlafenszeit -->
+  <section class="screen" id="s-nacht"><div class="nacht-buehne" id="nacht"></div></section>
+
   <!-- Einhorn-Berg -->
   <section class="screen" id="s-berg">
     <div class="leiste">
-      <button class="knopf rund" data-home data-say="Zum Start"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
+      <button class="knopf rund" data-home data-harfe><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
       <div class="mitte"><span class="punkte-info" id="berg-info"></span></div>
       <div style="width:76px"></div>
     </div>
     <div class="inhalt">
       <div class="berg-gross" id="berg-gross"></div>
       <div class="berg-knoepfe versteckt" id="berg-knoepfe">
-        <button class="knopf" id="berg-nochmal" data-say="Nochmal spielen"><span class="ico">🔁</span></button>
-        <button class="knopf" data-home data-say="Zum Start"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
+        <button class="knopf" id="berg-nochmal" data-harfe><span class="ico">🔁</span></button>
+        <button class="knopf" data-home data-harfe><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
       </div>
     </div>
   </section>
@@ -853,18 +959,18 @@ select.feld { -webkit-appearance: none; appearance: none; }
   <!-- Trophäen-Regal -->
   <section class="screen" id="s-regal">
     <div class="leiste">
-      <button class="knopf rund" data-home data-say="Zum Start"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
+      <button class="knopf rund" data-home data-harfe><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
       <div class="mitte"><img id="regal-pokal-icon" class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"></div>
       <div style="width:76px"></div>
     </div>
     <div class="inhalt"><div class="regal-einhorn" id="regal-einhorn"></div><div class="regal" id="regal"></div></div>
   </section>
 
-  <!-- Einstellungen (für Erwachsene) -->
+  <!-- Elternmenü -->
   <section class="screen" id="s-einst">
     <div class="leiste">
-      <button class="knopf rund" data-home data-say="Zum Start"><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
-      <div class="mitte"><h2 id="einst-titel"><img class="ui-icon" src="./assets/images/icon-settings.webp" alt=""> Einstellungen</h2></div>
+      <button class="knopf rund" data-home data-harfe><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
+      <div class="mitte"><h2 id="einst-titel"><img class="ui-icon" src="./assets/images/icon-settings.webp" alt=""> Elternmenü</h2></div>
       <button class="knopf rund" id="einst-zurueck" aria-label="Zurück zur Übersicht" style="visibility:hidden">↩︎</button>
     </div>
     <div class="einst-inhalt scroll" id="einst-inhalt"></div>
@@ -890,210 +996,26 @@ select.feld { -webkit-appearance: none; appearance: none; }
 <script>
 // Fehlen die Inhaltsdateien ganz, zeigt der Lader oben eine Reparatur-Seite – dann hier nicht weiterlaufen.
 if (window.INHALT_FATAL) throw new Error("Einhorn-ABC: Inhaltsdateien fehlerhaft");
-/* ---------- Grafiken (eigene SVGs) ---------- */
-const FARBE = {
-  linie: "#5B4458", weiss: "#FFFFFF", schatten: "#F2E8F4",
-  rosa: "#F6A5C0", gelb: "#FBE29B", flieder: "#CDB4F0", mint: "#A6E3CF", himmel: "#A9D4F5",
-  gold: "#F3D27A", goldDunkel: "#D9AE4B", huf: "#C9B3EE", wange: "#F7A8BC", auge: "#3E2E3C",
-  herz: "#F48FB1", rose: "#E86F8E", roseDunkel: "#C94F70", blatt: "#7CC79F"
-};
-const LINIE = `stroke="${FARBE.linie}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
-
-function hornVerlaufDef() {
-  return `<linearGradient id="hornVerlauf" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#F0C761"/><stop offset=".55" stop-color="#F8DF94"/><stop offset="1" stop-color="#FFF4CC"/></linearGradient>`;
-}
-
-/* Kopf-Form (Kopf + Schnauze) – erst Umriss, dann Füllung, damit innen keine Linie bleibt */
-const KOPF_FORMEN = `<circle cx="168" cy="64" r="40"/><ellipse cx="203" cy="81" rx="25" ry="20"/>`;
-const HALS_PFAD = "M132,118 C134,100 142,88 154,80 L182,94 C172,104 166,116 164,130 Z";
-
-// Mähne hinten am Hals (liegt hinter dem Kopf)
-function maehneHinten() {
-  const F = FARBE;
-  return `<g class="u-maehne">
-    <path d="M156,30 C128,34 116,60 122,84 C126,100 120,112 110,120 C134,120 146,102 144,84 C142,64 150,46 166,36 Z" fill="${F.rosa}" ${LINIE}/>
-    <path d="M150,48 C134,62 132,84 140,102 C144,112 140,122 132,128 C154,126 160,108 156,92 C152,76 156,62 164,52 Z" fill="${F.flieder}" ${LINIE}/>
-    <path d="M140,40 C122,48 112,66 112,84 C112,96 106,104 98,108 C118,110 128,96 128,80 C128,64 134,52 146,44 Z" fill="${F.gelb}" ${LINIE}/>
-    <path d="M154,70 C146,86 148,102 156,114 C150,124 146,130 140,134 C160,134 168,118 166,104 C164,92 162,82 162,74 Z" fill="${F.mint}" ${LINIE}/>
-    <path d="M148,40 C134,48 128,62 130,76 M150,60 C142,72 142,86 146,98" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>
-  </g>`;
-}
-// Stirnlocke vorne (liegt über dem Kopf)
-function maehneVorne() {
-  const F = FARBE;
-  return `<g class="u-locke">
-    <path d="M172,28 C156,26 144,36 144,50 C144,58 140,64 134,66 C150,70 158,60 158,50 C158,42 164,36 174,36 Z" fill="${F.himmel}" ${LINIE}/>
-    <path d="M178,30 C168,34 162,44 164,56 C165,62 162,68 158,70 C172,72 176,62 174,54 C173,46 176,40 184,36 Z" fill="${F.rosa}" ${LINIE}/>
-  </g>`;
-}
-function kopfDetails() {
-  const F = FARBE;
-  return `
-    <path d="M148,38 C144,22 150,8 160,2 C170,10 172,24 168,38 Z" fill="${F.weiss}" ${LINIE}/>
-    <path d="M153,34 C151,24 155,15 160,11 C165,17 166,26 164,34 Z" fill="${F.wange}"/>
-    <g ${LINIE} stroke-width="6" fill="${F.weiss}">${KOPF_FORMEN}</g>
-    <g fill="${F.weiss}">${KOPF_FORMEN}</g>
-    <path d="M150,96 C156,100 164,101 172,99" stroke="${F.schatten}" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M220,74 q3,3 0,6" stroke="${F.linie}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <path d="M204,93 Q211,98 219,92" stroke="${F.linie}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <ellipse cx="196" cy="86" rx="8.5" ry="5.2" fill="${F.wange}" opacity=".85"/>
-    <g class="u-auge">
-      <ellipse cx="185" cy="62" rx="9.5" ry="12" fill="${F.auge}"/>
-      <ellipse cx="185" cy="66" rx="6" ry="6.5" fill="#6B5070"/>
-      <circle cx="188.5" cy="56.5" r="3.8" fill="#fff"/>
-      <circle cx="182" cy="68" r="1.9" fill="#fff"/>
-      <path d="M192,52 l5,-4 M194.5,56.5 l6,-2 M190,49 l2.5,-5" stroke="${F.linie}" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
-    <g class="u-brille"><circle cx="185" cy="62" r="15.5" fill="#fff" fill-opacity=".06" ${LINIE} stroke-width="3.2"/><path d="M200,60 C206,58 210,60 214,64 M170,60 L160,56" ${LINIE} fill="none" stroke-width="3"/></g>
-    <g class="u-krone">
-      <path d="M140,36 L142,18 L150,26 L156,12 L162,25 L170,17 L168,36 Z" fill="${F.gold}" ${LINIE} stroke-width="2.4"/>
-      <circle cx="156" cy="30" r="2.8" fill="${F.rose}"/><circle cx="147" cy="31" r="2" fill="${F.himmel}"/><circle cx="164" cy="31" r="2" fill="${F.mint}"/>
-    </g>
-    <path d="M168,34 C176,22 186,10 196,2 C194,16 190,28 186,38 Z" fill="url(#hornVerlauf)" ${LINIE} stroke-width="2.6"/>
-    <path d="M172,29 L187,31 M178,20 L190,22 M184,12 L193,13" stroke="${F.goldDunkel}" stroke-width="2.2" stroke-linecap="round"/>
-    ${maehneVorne()}
-    <g class="u-stirnband"><path d="M132,50 C150,36 178,34 206,44" stroke="${F.linie}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M132,50 C150,36 178,34 206,44" stroke="${F.rosa}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M136,47 C152,37 176,35 202,43" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 7" fill="none" stroke-linecap="round"/></g>
-    <g class="u-rose" transform="translate(150,40)">
-      <ellipse cx="-8" cy="6" rx="6" ry="3" fill="${F.blatt}" transform="rotate(25 -8 6)" ${LINIE} stroke-width="1.6"/>
-      <circle r="7.5" fill="${F.rose}" ${LINIE} stroke-width="2"/>
-      <path d="M-1,1 a2.5,2.5 0 1 1 3,-2.5 a4.5,4.5 0 1 1 -6.5,4.5" stroke="${F.roseDunkel}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    </g>`;
-}
-
-// Zubehör je Menü: "mit-rucksack", "mit-buch", "mit-england", "mit-training", "mit-medaille", "mit-krone"
-function zubehoerHinten(z) {
-  const F = FARBE; let s = "";
-  return s;
-}
-function zubehoerRuecken(z) {
-  const F = FARBE;
-  if (!z.includes("mit-rucksack")) return "";
-  return `<g class="u-rucksack">
-      <rect x="84" y="80" width="42" height="40" rx="13" fill="#8DB6E0" ${LINIE}/>
-      <path d="M86,95 C96,103 114,103 124,95" fill="none" ${LINIE}/>
-      <rect x="98" y="103" width="14" height="10" rx="3" fill="#6E9CCB" ${LINIE} stroke-width="2.2"/>
-      <rect x="80" y="68" width="50" height="16" rx="8" fill="${F.rosa}" ${LINIE}/>
-      <path d="M92,70 v12 M118,70 v12" ${LINIE} stroke-width="2"/>
-    </g>`;
-}
-function zubehoerVorne(z) {
-  const F = FARBE; let s = "";
-  if (z.includes("mit-rucksack")) s += `
-    <path d="M128,98 C138,112 150,118 160,118" stroke="#6E9CCB" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M144,104 C152,116 164,122 176,118 L170,130 Z" fill="#7CC79F" ${LINIE} stroke-width="2.6"/>`;
-  if (z.includes("mit-england")) s += `
-    <g class="u-schal"><path d="M140,100 C150,112 166,116 180,108 L182,118 C166,128 148,124 136,110 Z" fill="#E15A6B" ${LINIE} stroke-width="2.6"/>
-    <path d="M144,104 C154,114 166,117 178,112" stroke="#fff" stroke-width="3" fill="none"/>
-    <path d="M168,118 L166,140 L176,140 L178,118 Z" fill="#4A78C9" ${LINIE} stroke-width="2.6"/><path d="M168,126 L177,126 M167,133 L176,133" stroke="#fff" stroke-width="2.2"/></g>`;
-  if (z.includes("mit-medaille")) s += `
-    <path d="M142,102 C150,116 164,122 178,114" stroke="${F.rosa}" stroke-width="5" fill="none"/>
-    <circle cx="166" cy="128" r="10" fill="${F.gold}" ${LINIE} stroke-width="2.6"/><path d="M166,122 l2,4 l4.5,.6 l-3.3,3.2 l.8,4.5 l-4,-2.1 l-4,2.1 l.8,-4.5 l-3.3,-3.2 l4.5,-.6 z" fill="#fff"/>`;
-  return s;
-}
-function zubehoerBoden(z) {
-  const F = FARBE; let s = "";
-  if (z.includes("mit-buch")) s += `<g class="u-buch" transform="translate(186,172)">
-      <path d="M0,10 C10,4 20,4 26,8 C32,4 42,4 52,10 L52,30 C42,24 32,24 26,28 C20,24 10,24 0,30 Z" fill="#fff" ${LINIE} stroke-width="2.6"/>
-      <path d="M26,8 L26,28" ${LINIE} stroke-width="2"/>
-      <text x="5" y="22" font-size="10" font-weight="800" fill="${F.rose}">A</text><text x="13" y="21" font-size="10" font-weight="800" fill="#8D6CD1">B</text><text x="32" y="21" font-size="10" font-weight="800" fill="#3FA27A">C</text>
-    </g>`;
-  if (z.includes("mit-training")) s += `<g class="u-hantel" transform="translate(192,184)">
-      <rect x="0" y="4" width="36" height="5" rx="2.5" fill="#B9A6D9" ${LINIE} stroke-width="2"/>
-      <rect x="-4" y="-2" width="9" height="17" rx="3" fill="${F.rosa}" ${LINIE} stroke-width="2.2"/><rect x="31" y="-2" width="9" height="17" rx="3" fill="${F.rosa}" ${LINIE} stroke-width="2.2"/>
-    </g>`;
-  if (z.includes("mit-england")) s += `<g transform="translate(206,150)"><path d="M0,0 L0,48" ${LINIE} stroke-width="2.6"/>
-      <g transform="translate(1,0)"><rect width="28" height="18" fill="#012169" ${LINIE} stroke-width="2"/><path d="M0,0 L28,18 M28,0 L0,18" stroke="#fff" stroke-width="4"/><path d="M0,0 L28,18 M28,0 L0,18" stroke="#C8102E" stroke-width="1.6"/>
-      <path d="M14,0 v18 M0,9 h28" stroke="#fff" stroke-width="6"/><path d="M14,0 v18 M0,9 h28" stroke="#C8102E" stroke-width="3.4"/></g></g>`;
-  return s;
-}
-
-// Ganze Einhorn-Figur. klasse z. B. "mit-krone mit-rucksack"
-function einhornSVG(klasse = "") {
-  const F = FARBE, z = klasse || "";
-  const stiefel = z.includes("mit-rucksack");
-  const bein = (x, dunkel, k) => `
-    <g class="u-bein ${k}">
-      <rect x="${x}" y="138" width="18" height="58" rx="9" fill="${dunkel ? F.schatten : F.weiss}" ${LINIE}/>
-      ${stiefel
-        ? `<path d="M${x - 1},176 h20 v12 a8,8 0 0 1 -8,8 h-10 a3,3 0 0 1 -3,-3 Z" fill="#9B7BC4" ${LINIE} stroke-width="2.6"/><path d="M${x + 1},182 h15" stroke="#fff" stroke-width="2" opacity=".7"/>`
-        : `<path d="M${x},184 h18 v4 a8,8 0 0 1 -8,8 h-2 a8,8 0 0 1 -8,-8 Z" fill="${dunkel ? "#B9A2E2" : F.huf}" ${LINIE} stroke-width="2.6"/>`}
-    </g>`;
-  return `<svg class="einhorn ${z}" viewBox="0 0 240 212" aria-hidden="true">
-    <defs>${hornVerlaufDef()}</defs>
-    <ellipse class="u-schatten" cx="120" cy="201" rx="70" ry="7" fill="#C98A93" opacity=".22"/>
-    <g class="u-ganz">
-      <g class="u-schweif">
-        <path d="M86,122 C62,104 34,114 34,138 C34,152 26,162 14,168 C38,176 56,160 54,144 C53,134 62,128 82,134 Z" fill="${F.rosa}" ${LINIE}/>
-        <path d="M84,130 C62,132 52,148 58,164 C62,174 56,184 46,190 C70,192 80,174 74,160 C71,150 76,142 88,138 Z" fill="${F.flieder}" ${LINIE}/>
-        <path d="M88,136 C76,146 76,162 84,172 C90,182 88,192 82,198 C102,194 106,176 98,164 C94,156 92,148 94,140 Z" fill="${F.himmel}" ${LINIE}/>
-        <path d="M84,124 C70,116 56,120 50,132 C62,126 72,128 80,134 Z" fill="${F.gelb}" ${LINIE} stroke-width="2.4"/>
-        <path d="M70,116 C52,114 42,124 42,138 M70,134 C62,140 60,150 64,160" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>
-      </g>
-      ${bein(86, true, "u-bh1")}
-      ${bein(140, true, "u-bv1")}
-      ${zubehoerHinten(z)}
-      <g class="u-hals">${maehneHinten()}<path d="${HALS_PFAD}" fill="${F.weiss}" ${LINIE} stroke-width="6"/></g>
-      <path d="M84,128 C84,106 104,98 124,98 C148,98 166,110 166,132 C166,154 148,164 124,164 C102,164 84,152 84,136 Z" fill="${F.weiss}" ${LINIE}/>
-      <path d="M100,152 C112,160 138,160 150,152" stroke="${F.schatten}" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M104,124 c-4,-6 -14,-2 -10,6 l10,8 l10,-8 c4,-8 -6,-12 -10,-6 z" fill="${F.herz}" transform="translate(-4,0) scale(.9) translate(10,12)"/>
-      ${zubehoerRuecken(z)}
-      ${bein(104, false, "u-bh2")}
-      ${bein(158, false, "u-bv2")}
-      <g class="u-kopf">
-        <path d="${HALS_PFAD}" fill="${F.weiss}"/>
-        ${kopfDetails()}
-      </g>
-      ${zubehoerVorne(z)}
-      ${zubehoerBoden(z)}
-      <path class="u-funkel" d="M214,18 l2.6,-8 l2.6,8 l8,2.6 l-8,2.6 l-2.6,8 l-2.6,-8 l-8,-2.6 z" fill="${F.gold}"/>
-    </g>
-  </svg>`;
-}
-
-// Logo: Einhornkopf im Profil, ohne Hals (für Start und Schriftzug)
-function kopfOhneHals() { return `${maehneHinten()}${kopfDetails()}`; }
-function logoSVG(mitHintergrund = false) {
-  const hg = mitHintergrund
-    ? `<linearGradient id="logoHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DDE1"/><stop offset="1" stop-color="#E8B4BA"/></linearGradient>`
-    : "";
-  return `<svg class="logo" viewBox="100 -6 140 146" aria-hidden="true">
-    <defs>${hornVerlaufDef()}${hg}</defs>
-    ${mitHintergrund ? `<rect x="100" y="-6" width="140" height="146" fill="url(#logoHg)"/>` : ""}
-    <g class="logo-kopf">${kopfOhneHals()}</g>
-    <path d="M222,16 l2.8,-8.5 l2.8,8.5 l8.5,2.8 l-8.5,2.8 l-2.8,8.5 l-2.8,-8.5 l-8.5,-2.8 z" fill="${FARBE.gold}"/>
-  </svg>`;
-}
-
-// App-Symbol fürs iPad: Einhornkopf mit „ABC“ (wird beim Bauen als PNG gerendert)
-function appSymbolSVG() {
-  return `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-    <defs>${hornVerlaufDef()}
-      <linearGradient id="symHg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3E8"/><stop offset=".55" stop-color="#F1C6CE"/><stop offset="1" stop-color="#DCC6F0"/></linearGradient>
-      <radialGradient id="symLicht" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="512" height="512" fill="url(#symHg)"/>
-    <rect width="512" height="512" fill="url(#symLicht)"/>
-    <g fill="#fff" opacity=".9">
-      <path d="M70,92 l5,-15 l5,15 l15,5 l-15,5 l-5,15 l-5,-15 l-15,-5 z"/><path d="M440,300 l4,-12 l4,12 l12,4 l-12,4 l-4,12 l-4,-12 l-12,-4 z"/>
-      <circle cx="420" cy="70" r="5"/><circle cx="110" cy="250" r="4"/><circle cx="462" cy="170" r="3.5"/>
-    </g>
-    <g transform="translate(-218,14) scale(2.45)">${kopfOhneHals()}</g>
-    <path d="M452,40 l7,-21 l7,21 l21,7 l-21,7 l-7,21 l-7,-21 l-21,-7 z" fill="${FARBE.gold}" stroke="${FARBE.linie}" stroke-width="3" stroke-linejoin="round"/>
-    <text x="482" y="484" text-anchor="end" font-family="Grundschrift, sans-serif" font-size="128" letter-spacing="4" stroke="${FARBE.linie}" stroke-width="13" stroke-linejoin="round" paint-order="stroke"><tspan fill="#F27BA3">A</tspan><tspan fill="#9B7BE0">B</tspan><tspan fill="#45B48A">C</tspan></text>
-  </svg>`;
-}
-
-"use strict";
 /* =====================================================================
    Einhorn-ABC – Programm
    (Inhalte und Einstellungen stehen oben in CONFIG und BIBLIOTHEK)
    ===================================================================== */
-const APP_VERSION = "Version 4.4";
-const DATEN_STAND = 2;
+const APP_VERSION = "Version 6.0";
+const DATEN_STAND = 4;
 const SPEICHER_SCHLUESSEL = "einhornABC.v1";
 const TESTMODUS = /[?&]test\b/.test(location.search);
 const WENIG_BEWEGUNG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Werte der Stufe Einfach. Fehlt etwas in einstellungen.js (ältere Datei), gelten diese Vorgaben.
+const EINFACH = Object.assign({
+  medaillen: [{ ab: 9, platz: 1, punkte: 4, szene: "gold" }, { ab: 7, platz: 2, punkte: 3, szene: "silber" }, { ab: 5, platz: 3, punkte: 2, szene: "bronze" }, { ab: 0, platz: 4, punkte: 1, szene: "wiese" }],
+  stickerTreffer: 3, nieZusammen: ["MN", "EF", "IL", "OU", "FS"], ohneSuche: ["E", "I"], nachsprechenMs: 4000, pauseMs: 700
+}, (window.CONFIG && CONFIG.einfach) || {});
+const SUCHAUFTRAEGE = (window.CONFIG && CONFIG.suchauftraege) || {};
+const SATZ = {
+  muede: (window.CONFIG && CONFIG.muedeSatz) || "Uaah, ich bin müde. Schlaf gut, bis bald!",
+  schlaeft: (window.CONFIG && CONFIG.schlaeftSatz) || "Psst, ich schlafe.",
+  aufhoeren: (window.CONFIG && CONFIG.aufhoerenSatz) || "Wirklich aufhören?"
+};
 const STUFE_RANG = { E: 0, M: 1, S: 2 };
 const STUFE_NAME = { E: "Einfach", M: "Mittel", S: "Schwer" };
 const SR_KLASSE = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -1120,32 +1042,35 @@ function hinweis(text, ms = 2600) {
 function standardZustand() {
   return {
     einhornName: "", kindName: "",
-    stimmeDe: "", stimmeEn: "",
     toene: true, musik: false, spracherkennung: false,
     lobVorlesen: false,              // Lob per Stimme (Standard: aus)
-    knoepfeAnsagen: false,           // Knöpfe sagen kurz, was sie tun (Standard: aus – dann Harfentöne)
-    berg: { punkte: 0, touren: 0 },
+    berg: { punkte: 0, touren: 0 },  // Punkte der laufenden Bergtour (Stationen darunter sind freigespielt)
     trophaeen: { gold: 0, silber: 0, bronze: 0, blumen: 0, kronen: 0 },
     stufe: { abc: "E", en: "E" },
     letzteRunde: { abc: [], en: [] },
     fehler: { abc: [], en: [] },     // [{ id, seit, richtig }]
     ausgeblendet: {},                // id -> true
-    aufnahmeDe: "auto", aufnahmeEn: "auto",   // aufgenommene Stimme: "auto" = erste, "ipad" = keine, sonst id
-    stimmeDeTempo: 1, stimmeDeHoehe: CONFIG.stimmhoehe,   // Faktor auf das Grundtempo, Stimmhöhe
-    stimmeEnTempo: 1, stimmeEnHoehe: CONFIG.stimmhoehe,
+    statistik: {},                   // Stufe Einfach: id -> { n: Aufgaben, t: Treffer beim ersten Tipp, l: letzte drei, s: Tag des Stickers }
+    tage: {},                        // "2026-12-31" -> beendete Runden
+    rundenLimit: Number.isInteger(CONFIG.rundenBisSchlafenszeit) ? CONFIG.rundenBisSchlafenszeit : 2,   // Runden bis zur Schlafenszeit, 0 = aus
+    geweckt: { tag: "", bis: 0 },    // „Einhorn wecken“: an diesem Tag sind so viele Runden frei
+    nachsprechen: true,              // Kind beim Nachsprechen aufnehmen und einmal abspielen
+    letztesThema: "",                // English Einfach: die Themen wechseln reihum
+    eigeneToene: {},                 // "ton|de|Text" -> true (selbst eingesprochen, liegt in IndexedDB)
+    letzteSicherung: "",             // Tag der letzten Sicherung
     fotos: {},                       // "id|wortIndex" -> true
     eigeneKarten: [],
     lobIndex: 0,
     datenStand: DATEN_STAND          // für einmalige Umstellungen bei neuen Versionen
   };
 }
-// Einmalige Umstellungen für Spielstände aus älteren Versionen (auch beim Laden einer Sicherung)
+// Einmalige Umstellungen für Spielstände aus älteren Versionen (auch beim Laden einer Sicherung).
+// Nicht mehr benutzte Werte wie die alte Stimmenauswahl fallen in mischeZustand von selbst weg.
 function zustandAktualisieren(roh) {
   const stand = roh && typeof roh.datenStand === "number" ? roh.datenStand : 1;
-  if (stand < 2) {
-    // Version 4.2: natürlichere Stimmhöhe und keine Knopf-Ansagen mehr als Standard
-    if (Math.abs(S.stimmeDeHoehe - 1.05) < 0.001) S.stimmeDeHoehe = CONFIG.stimmhoehe;
-    S.knoepfeAnsagen = false;
+  if (stand < 4) {
+    // Version 6: Eigene Karten gibt es nur noch für Mittel und Schwer (Einfach spielt das Kind allein)
+    S.eigeneKarten = S.eigeneKarten.map((k) => (k && k.stufe === "E" ? Object.assign({}, k, { stufe: "M" }) : k));
   }
   S.datenStand = DATEN_STAND;
 }
@@ -1258,12 +1183,12 @@ function lautformen(k, wortIndex) {
 }
 // Hilfe: Die App spricht nur ganze Wörter und Sätze vor – nie einzelne Laute oder Buchstabennamen
 function hilfeTeile(k, wortIndex = 0) {
-  if (k.teil === "en") return [{ text: ersetze(k.text), sprache: "en" }];
+  if (k.teil === "en") return [{ text: ersetze(k.text), sprache: "en" }];   // Ganze Laute gibt es nur auf Einfach (ABC_SATZ)
   const w = (k.woerter && k.woerter[wortIndex]) || [k.zeichen.replace(/\|/g, "")];
-  return [{ text: w[0], tempo: CONFIG.tempo.bildwort }];
+  return [{ text: w[0] }];
 }
 async function hilfeSprechen(k, wortIndex = 0) {
-  for (const t of hilfeTeile(k, wortIndex)) await Sprache.sprich(t.text, { sprache: t.sprache || "de", tempo: t.tempo });
+  for (const t of hilfeTeile(k, wortIndex)) await Sprache.sprich(t.text, { sprache: t.sprache || "de" });
 }
 
 /* =====================================================================
@@ -1509,6 +1434,11 @@ const Ton = {
         case "galopp": for (let r = 0; r < 5; r++) [0, 0.11, 0.26].forEach((d) => { const o = this.note(320, t + r * 0.42 + d, 0.09, "sine", 0.22); o.frequency.exponentialRampToValueAtTime(140, t + r * 0.42 + d + 0.08); }); break;
         case "funkeln": for (let i = 0; i < 7; i++) this.note(1800 + Math.random() * 1400, t + i * 0.07, 0.22, "sine", 0.07); break;
         case "pop": this.note(600, t, 0.08, "square", 0.05); break;
+        case "schloss": {   // Schlüssel dreht sich, Schloss springt auf, kleines Funkeln
+          [0, 0.07].forEach((d) => this.rauschen(t + d, 0.03, 0.12, 2500, "bandpass", 600));
+          [1318.5, 1760, 2637].forEach((f, i) => this.note(f, t + 0.16 + i * 0.07, 0.3, "sine", 0.12));
+          break;
+        }
       }
     } catch (e) { }
   },
@@ -1526,73 +1456,101 @@ const Ton = {
 };
 
 /* =====================================================================
-   Vorlesen (speechSynthesis)
-   ===================================================================== */
-const NEUHEITS_STIMMEN = /eloquence|grandma|grandpa|rocko|shelley|flo\b|reed|sandy|eddy|bad news|bells|bubbles|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|boing|cellos|good news|junior|ralph|fred|kathy|hysterical/i;
-/* =====================================================================
-   Aufgenommene Stimmen (stimmen.json + stimme-….bin)
-   Freie KI-Stimmen, vorab aufgenommen: klingen natürlicher als die iPad-Stimmen
-   und funktionieren offline. Alles, was nicht aufgenommen ist (neue Wörter aus
-   den Inhaltsdateien, andere Namen), spricht weiter die iPad-Stimme.
+   Stimmen: aufgenommene Sprache (stimmen.json + stimme-….bin) und
+   eigene Aufnahmen von Mama oder Papa (nur auf diesem Gerät).
+   Es gibt keine eingebaute iPad-Stimme mehr: Fehlt eine Aufnahme, bleibt die
+   App stumm, und der Text steht im Elternmenü unter „Töne & Stimmen“.
    ===================================================================== */
 const Aufnahmen = {
-  liste: [], pakete: {}, puffer: new Map(), quelle: null, nr: 0, timer: [], fertig: null,
-  schluessel(t) { return String(t).trim().replace(/\s+/g, " "); },
+  liste: [], pakete: {}, puffer: new Map(), quelle: null, nr: 0, timer: [], fertig: null, geladen: null,
+  schluessel(t) { return String(t).trim().replace(/[’‘´`]/g, "'").replace(/\s+/g, " "); },
   laden() {
     if (this.geladen) return this.geladen;
     this.geladen = fetch("stimmen.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         this.liste = d && Array.isArray(d.stimmen) ? d.stimmen.filter((v) => v && v.id && v.datei && v.eintraege && v.sprache) : [];
-        ["de", "en"].forEach((sp) => { const v = this.gewaehlt(sp); if (v) this.paket(v); });
+        this.liste.forEach((v) => this.paket(v));
         this.aufraeumen();
+        if (!this.liste.length) this.geladen = null;
         if (aktuellerScreen === "s-einst" && einstSeite === "sounds") einstellungenZeichnen("sounds");
+        if (aktuellerScreen === "s-start") startZeichnen();
       })
-      .catch(() => { this.liste = []; });
+      .catch(() => { this.liste = []; this.geladen = null; });
     return this.geladen;
   },
-  vonSprache(sp) { return this.liste.filter((v) => v.sprache === sp); },
-  // "auto" = erste aufgenommene Stimme, "ipad" = nur die iPad-Stimme, sonst die id
-  gewaehlt(sp) {
-    const w = sp === "en" ? S.aufnahmeEn : S.aufnahmeDe;
-    if (w === "ipad") return null;
-    const l = this.vonSprache(sp);
-    return l.find((v) => v.id === w) || l[0] || null;
+  // Wartet, bis Liste und Tonpaket einer Sprache da sind (höchstens ms). Ergebnis: true = bereit
+  async bereit(sp, ms = 20000) {
+    const da = (async () => {
+      if (!this.stimme(sp)) await this.laden();
+      const v = this.stimme(sp); return !!(v && await this.paket(v));
+    })();
+    return Promise.race([da, warte(ms).then(() => false)]);
   },
+  stimme(sp) { return this.liste.find((v) => v.sprache === sp) || null; },
   paket(v) {
     if (!this.pakete[v.id]) {
-      this.pakete[v.id] = fetch(v.datei).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null)
-        .then((b) => { if (!b) delete this.pakete[v.id]; return b; });
+      const p = this.pakete[v.id] = this.paketHolen(v.datei).catch(() => null)
+        .then((b) => { if (!b && this.pakete[v.id] === p) delete this.pakete[v.id]; return b; });
     }
     return this.pakete[v.id];
+  },
+  // Das Paket wird gleich in den Offline-Speicher gelegt – auch beim allerersten Öffnen,
+  // wenn der Service Worker die Seite noch nicht betreut
+  async paketHolen(datei) {
+    let lager = null;
+    try { if ("caches" in window) lager = await caches.open("einhorn-abc-stimmen"); } catch (e) { }
+    const url = new URL(datei, location.href).href;
+    try { const t = lager && await lager.match(url); if (t) return await t.arrayBuffer(); } catch (e) { }
+    const r = await fetch(url); if (!r.ok) return null;
+    const kopie = r.clone(), b = await r.arrayBuffer();
+    if (lager) lager.put(url, kopie).catch(() => { });
+    return b;
   },
   eintrag(v, text, langsam) {
     const k = this.schluessel(text);
     if (langsam && v.eintraege["🐌" + k]) return { k: "🐌" + k, e: v.eintraege["🐌" + k] };
     return v.eintraege[k] ? { k, e: v.eintraege[k] } : null;
   },
-  hat(sp, text, langsam) { const v = this.gewaehlt(sp); return !!(v && this.eintrag(v, text, langsam)); },
-  async dekodieren(v, k, e) {
-    const id = v.id + "|" + k;
+  imPaket(sp, text) { const v = this.stimme(sp); return !!(v && this.eintrag(v, text)); },
+  hat(sp, text) { return EigeneToene.hat(sp, text) || this.imPaket(sp, text); },
+  dekodieren(bytes) {
+    Ton.init(); const ctx = Ton.ctx; if (!ctx || !bytes) return Promise.resolve(null);
+    // Mit Zeitlimit: Das Dekodieren kann auf dem iPad nach dem Aufwachen hängen
+    return new Promise((res) => {
+      const t = setTimeout(() => res(null), 4000);
+      const fertig = (x) => { clearTimeout(t); res(x || null); };
+      try { const p = ctx.decodeAudioData(bytes, fertig, () => fertig(null)); if (p && p.catch) p.catch(() => fertig(null)); } catch (er) { fertig(null); }
+    });
+  },
+  async tonHolen(sp, text, langsam) {
+    let id, holen;
+    if (EigeneToene.hat(sp, text)) { id = EigeneToene.key(sp, text); holen = async () => { const b = await DB.get(id); return b ? b.arrayBuffer() : null; }; }
+    else {
+      const v = this.stimme(sp), t = v && this.eintrag(v, text, langsam); if (!t) return null;
+      id = v.id + "|" + t.k;
+      holen = async () => { const p = await Promise.race([this.paket(v), warte(8000).then(() => null)]); return p ? p.slice(t.e[0], t.e[0] + t.e[1]) : null; };
+    }
     if (this.puffer.has(id)) { const b = this.puffer.get(id); this.puffer.delete(id); this.puffer.set(id, b); return b; }
-    const paket = await this.paket(v); if (!paket) return null;
-    Ton.init(); const ctx = Ton.ctx; if (!ctx) return null;
-    const stueck = paket.slice(e[0], e[0] + e[1]);
-    const b = await new Promise((res) => { try { const p = ctx.decodeAudioData(stueck, res, () => res(null)); if (p && p.catch) p.catch(() => res(null)); } catch (er) { res(null); } });
+    const b = await this.dekodieren(await holen());
     if (b) { this.puffer.set(id, b); if (this.puffer.size > 80) this.puffer.delete(this.puffer.keys().next().value); }
     return b;
   },
-  // Spielt den Text ab. Ergebnis: true = gespielt, false = keine Aufnahme/kein Ton möglich (dann die iPad-Stimme)
-  async spiele(sp, text, opt = {}, stimme = null) {
-    const v = stimme || this.gewaehlt(sp); if (!v) return false;
-    const t = this.eintrag(v, text, opt.langsam); if (!t) return false;
+  // Spielt den Text ab. Ergebnis: true = gespielt, false = keine Aufnahme oder kein Ton möglich
+  async spiele(sp, text, opt = {}) {
     this.stop(); const nr = this.nr;
+    if (!this.hat(sp, text)) return false;
     Ton.init(); const ctx = Ton.ctx; if (!ctx) return false;
-    if (ctx.state !== "running") { try { await ctx.resume(); } catch (er) { } }
+    if (ctx.state !== "running") { try { await Promise.race([ctx.resume(), warte(1500)]); } catch (er) { } }
     if (ctx.state !== "running") return false;
-    const buf = await this.dekodieren(v, t.k, t.e);
+    const buf = await this.tonHolen(sp, text, opt.langsam);
     if (!buf) return false;
     if (nr !== this.nr) return true;          // inzwischen gestoppt – nicht mehr abspielen
+    return this.spielePuffer(buf, opt, text);
+  },
+  spielePuffer(buf, opt = {}, text = "") {
+    this.stop();
+    const ctx = Ton.ctx; if (!ctx) return Promise.resolve(false);
     if (!this.gain) { this.gain = ctx.createGain(); this.gain.gain.value = 1; this.gain.connect(ctx.destination); }
     const q = ctx.createBufferSource(); q.buffer = buf; q.connect(this.gain);
     this.quelle = q;
@@ -1604,8 +1562,8 @@ const Aufnahmen = {
       // Wort-Hervorhebung (englische Sätze): Zeitpunkte nach Buchstaben-Anteil schätzen
       if (opt.beiWort) {
         const text2 = String(text); const dauer = buf.duration * 1000;
-        for (const m of text2.matchAll(/\S+/g)) this.timer.push(setTimeout(() => opt.beiWort({ name: "word", charIndex: m.index }), dauer * 0.92 * m.index / Math.max(1, text2.length)));
-        this.timer.push(setTimeout(() => opt.beiWort({ name: "word", charIndex: -1 }), dauer));
+        for (const m of text2.matchAll(/\S+/g)) this.timer.push(setTimeout(() => opt.beiWort({ charIndex: m.index }), dauer * 0.92 * m.index / Math.max(1, text2.length)));
+        this.timer.push(setTimeout(() => opt.beiWort({ charIndex: -1 }), dauer));
       }
       this.timer.push(setTimeout(ende, buf.duration * 1000 + 1500));   // Sicherheitsnetz
       try { q.start(); } catch (er) { ende(); }
@@ -1624,75 +1582,156 @@ const Aufnahmen = {
     caches.open("einhorn-abc-stimmen").then((c) => c.keys().then((ks) => ks.forEach((k) => { if (!behalten.has(k.url)) c.delete(k); }))).catch(() => { });
   }
 };
-
+/* Selbst eingesprochene Texte: liegen neben den Fotos in IndexedDB (Schlüssel „ton|de|Text“)
+   und gehen deshalb auch in die Sicherung. Sie haben Vorrang vor den mitgelieferten Aufnahmen. */
+const EigeneToene = {
+  key(sp, text) { return "ton|" + sp + "|" + Aufnahmen.schluessel(text); },
+  hat(sp, text) { return !!S.eigeneToene[this.key(sp, text)]; },
+  async speichern(sp, text, blob) {
+    const k = this.key(sp, text);
+    if ((await DB.put(k, blob)) === null) return false;
+    S.eigeneToene[k] = true; Aufnahmen.puffer.delete(k); speichere(); return true;
+  },
+  async loeschen(sp, text) { const k = this.key(sp, text); await DB.del(k); delete S.eigeneToene[k]; Aufnahmen.puffer.delete(k); speichere(); }
+};
 const Sprache = {
-  stimmen: [], aktiv: null,
-  laden() {
-    if (!("speechSynthesis" in window)) return;
-    const f = () => { try { this.stimmen = speechSynthesis.getVoices() || []; } catch (e) { } if (aktuellerScreen === "s-einst") stimmenListenFuellen(); };
-    f(); try { speechSynthesis.addEventListener("voiceschanged", f); } catch (e) { speechSynthesis.onvoiceschanged = f; }
-    setTimeout(f, 600); setTimeout(f, 2000);
-  },
-  wertung(v, sp) {
-    const n = (v.name + " " + v.voiceURI).toLowerCase(); let p = 0;
-    if (NEUHEITS_STIMMEN.test(n)) p -= 20;
-    if (/premium|enhanced|erweitert|neural|natural|verbessert/.test(n)) p += 4;
-    if (v.localService) p += 1;
-    if (sp === "de") { if (/de[-_]de/i.test(v.lang)) p += 2; if (/anna|petra|helena|marlene|vicki/.test(n)) p += 1; }
-    else { if (/en[-_]gb/i.test(v.lang)) p += 6; if (/daniel|kate|serena|martha|arthur|oliver|stephanie/.test(n)) p += 1; }
-    return p;
-  },
-  liste(sp) {
-    const re = sp === "de" ? /^de/i : /^en/i;
-    return this.stimmen.filter((v) => re.test(v.lang)).sort((a, b) => this.wertung(b, sp) - this.wertung(a, sp));
-  },
-  // Gewählte Stimme; bei „Automatisch“ nur eine wirklich gute Stimme fest wählen,
-  // sonst die Standardstimme des Geräts (nie eine künstlich klingende Spaßstimme)
-  waehle(sp) {
-    const wunsch = sp === "de" ? S.stimmeDe : S.stimmeEn;
-    const l = this.liste(sp);
-    if (wunsch) { const v = l.find((x) => x.voiceURI === wunsch); if (v) return v; }
-    const gut = l.find((v) => ["premium", "erweitert"].includes(stimmenInfo(v).q) && (sp === "de" ? /^de/i : /^en[-_]gb/i).test(v.lang));
-    if (gut) return gut;
-    if (sp === "en") return l.find((v) => /^en[-_]gb/i.test(v.lang) && stimmenInfo(v).q === "standard") || null;
-    return null;
-  },
-  // Erst die aufgenommene Stimme (falls vorhanden), sonst die iPad-Stimme
+  // opt: { sprache: "en", langsam: true, beiWort }. Ergebnis: true = gesprochen, false = keine Aufnahme
   sprich(text, opt = {}) {
-    if (!text) return Promise.resolve();
-    const sp = opt.sprache === "en" ? "en" : "de";
-    const langsam = sp === "en" && opt.tempo && opt.tempo <= CONFIG.tempo.enLangsam + 0.01;
-    if (Aufnahmen.hat(sp, text, langsam)) {
-      try { if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) { }
-      return Aufnahmen.spiele(sp, text, Object.assign({}, opt, { langsam })).then((ok) => (ok ? undefined : this.sprichIpad(text, opt)));
+    if (!text) return Promise.resolve(false);
+    return Aufnahmen.spiele(opt.sprache === "en" ? "en" : "de", text, opt);
+  },
+  stop() { Aufnahmen.stop(); }
+};
+
+/* =====================================================================
+   Mikrofon: kurze Aufnahme im Arbeitsspeicher
+   Beim Nachsprechen (Spiel English, Einfach) und beim Einsprechen fehlender
+   Texte im Elternmenü. Das Mikrofon ist nur während der Aufnahme an.
+   ===================================================================== */
+const Mikro = {
+  an: false, nr: 0, verweigert: false, beenden: null,
+  gibtEs() { return !!(window.isSecureContext !== false && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); },
+  // iPadOS: fürs Aufnehmen muss die Tonsitzung umgeschaltet werden, danach wieder zurück
+  sitzung(art) { try { if (navigator.audioSession && navigator.audioSession.type !== art) navigator.audioSession.type = art; } catch (e) { } },
+  abbrechen() { this.nr++; if (this.beenden) this.beenden("abbruch"); },
+  fertig() { if (this.beenden) this.beenden("fertig"); },
+  /* Nimmt höchstens ms Millisekunden auf und hört früher auf, wenn nach dem Sprechen Stille ist.
+     Ergebnis: { puffer } · { leise: true } = nichts gesagt · { fehler: "…" } */
+  async aufnehmen(ms, opt = {}) {
+    if (this.an) return { fehler: "belegt" };
+    if (!this.gibtEs()) return { fehler: "fehlt" };
+    Ton.init(); const c = Ton.ctx; if (!c || !c.createScriptProcessor) return { fehler: "fehlt" };
+    const nr = ++this.nr; let zuSpaet = false, stream = null;
+    this.an = true; this.sitzung("play-and-record");
+    if (Ton.musikGain) Ton.musikGain.gain.value = 0;   // Hintergrundmusik nicht mit aufnehmen
+    const zurueck = (erg) => { this.an = false; this.beenden = null; this.sitzung("playback"); if (Ton.musikGain) Ton.musikGain.gain.value = 0.05; return erg; };
+    try {
+      const anfrage = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
+      anfrage.then((s) => { if (zuSpaet || nr !== this.nr) s.getTracks().forEach((t) => t.stop()); }).catch(() => { });
+      stream = await Promise.race([anfrage, new Promise((_, nein) => { this.beenden = () => nein({ name: "abbruch" }); setTimeout(() => nein({ name: "zeit" }), opt.wartenMs || 15000); })]);
+    } catch (e) {
+      zuSpaet = true;
+      const n = (e && e.name) || "fehler";
+      if (n === "NotAllowedError" || n === "SecurityError") this.verweigert = true;
+      return zurueck({ fehler: n });
     }
-    Aufnahmen.stop();
-    return this.sprichIpad(text, opt);
-  },
-  sprichIpad(text, opt = {}) {
-    return new Promise((res) => {
-      if (!text || !("speechSynthesis" in window)) return res();
-      const s = window.speechSynthesis; const en = opt.sprache === "en";
-      let u;
-      try { u = new SpeechSynthesisUtterance(text); } catch (e) { return res(); }
-      u.lang = en ? "en-GB" : "de-DE";
-      const v = this.waehle(en ? "en" : "de"); if (v) { u.voice = v; u.lang = v.lang; }
-      u.rate = Math.min(2, (opt.tempo || (en ? CONFIG.tempo.enWort : CONFIG.tempo.de)) * ((en ? S.stimmeEnTempo : S.stimmeDeTempo) || 1));
-      u.pitch = (en ? S.stimmeEnHoehe : S.stimmeDeHoehe) || 1;
-      let fertig = false;
-      const ende = () => { if (fertig) return; fertig = true; clearTimeout(t); if (this.aktiv === u) this.aktiv = null; res(); };
-      u.onend = ende; u.onerror = ende;
-      if (opt.beiWort) u.onboundary = opt.beiWort;
-      const t = setTimeout(ende, 2500 + (text.length * 120) / u.rate);
-      this.aktiv = u;
-      try { if (s.speaking || s.pending) s.cancel(); s.speak(u); } catch (e) { ende(); }
-    });
-  },
-  stop() { Aufnahmen.stop(); try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) { } },
-  entsperren() {
-    try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) { }
+    if (nr !== this.nr) return zurueck({ fehler: "abbruch" });
+    this.verweigert = false;
+    let quelle, knoten, stumm;
+    const stuecke = [], pegel = [];
+    let grund = "zeit";
+    try {
+      if (c.state !== "running") await Promise.race([c.resume(), warte(1000)]);
+      quelle = c.createMediaStreamSource(stream); knoten = c.createScriptProcessor(2048, 1, 1);
+      stumm = c.createGain(); stumm.gain.value = 0;
+      grund = await new Promise((res) => {
+        const stueckMs = 2048 / c.sampleRate * 1000; let gesprochen = 0, still = 0, boden = 1;
+        this.beenden = res;
+        knoten.onaudioprocess = (e) => {
+          const d = new Float32Array(e.inputBuffer.getChannelData(0)); let q = 0;
+          for (let i = 0; i < d.length; i++) q += d[i] * d[i];
+          const p = Math.sqrt(q / d.length);
+          stuecke.push(d); pegel.push(p); boden = Math.min(boden, Math.max(p, 0.0015));
+          const laut = p > Math.max(0.012, boden * 4);
+          if (laut) { gesprochen += stueckMs; still = 0; } else still += stueckMs;
+          if (opt.beiPegel) opt.beiPegel(Math.min(1, p * 8));
+          if (gesprochen > 180 && still > (opt.stilleMs || 900)) res("stille");
+          else if (stuecke.length * stueckMs >= ms) res("zeit");
+        };
+        quelle.connect(knoten); knoten.connect(stumm); stumm.connect(c.destination);
+        if (opt.beiStart) opt.beiStart();
+        setTimeout(() => res("zeit"), ms + 700);   // Sicherheitsnetz, falls keine Daten kommen
+      });
+    } catch (e) { grund = "fehler"; }
+    try { if (knoten) { knoten.onaudioprocess = null; knoten.disconnect(); } if (quelle) quelle.disconnect(); if (stumm) stumm.disconnect(); } catch (e) { }
+    stream.getTracks().forEach((t) => t.stop());
+    zurueck();
+    if (grund === "abbruch" || nr !== this.nr) return { fehler: "abbruch" };
+    if (grund === "fehler" || !stuecke.length) return { fehler: "fehler" };
+    // Stille vorn und hinten abschneiden und auf gute Lautstärke bringen
+    const max = Math.max(...pegel); if (max < 0.012) return { leise: true };
+    const schwelle = Math.max(0.006, max * 0.12);
+    let a = pegel.findIndex((p) => p > schwelle), b = pegel.length - 1; while (b > a && pegel[b] <= schwelle) b--;
+    const rand = Math.ceil(0.14 * c.sampleRate / 2048); a = Math.max(0, a - rand); b = Math.min(pegel.length - 1, b + rand);
+    const puffer = c.createBuffer(1, (b - a + 1) * 2048, c.sampleRate), ziel = puffer.getChannelData(0);
+    let spitze = 0; for (let i = a; i <= b; i++) for (const x of stuecke[i]) spitze = Math.max(spitze, Math.abs(x));
+    const mal = Math.min(8, 0.7 / Math.max(0.01, spitze));
+    for (let i = a, z = 0; i <= b; i++) for (const x of stuecke[i]) ziel[z++] = x * mal;
+    const kante = Math.min(ziel.length >> 1, Math.round(c.sampleRate * 0.02));
+    for (let i = 0; i < kante; i++) { ziel[i] *= i / kante; ziel[ziel.length - 1 - i] *= i / kante; }
+    return { puffer };
   }
 };
+// AudioBuffer → WAV-Datei (mono, 16 Bit, 24 kHz): lässt sich auf jedem Gerät wieder abspielen
+async function wavBlob(puffer) {
+  let b = puffer; const rate = 24000;
+  try {
+    const O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const o = new O(1, Math.ceil(puffer.duration * rate), rate), q = o.createBufferSource();
+    q.buffer = puffer; q.connect(o.destination); q.start(); b = await o.startRendering();
+  } catch (e) { b = puffer; }
+  const d = b.getChannelData(0), v = new DataView(new ArrayBuffer(44 + d.length * 2));
+  const text = (p, s) => { for (let i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+  text(0, "RIFF"); v.setUint32(4, 36 + d.length * 2, true); text(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); text(36, "data"); v.setUint32(40, d.length * 2, true);
+  for (let i = 0; i < d.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i])) * 32767, true);
+  return new Blob([v.buffer], { type: "audio/wav" });
+}
+
+/* Alle Texte, die die App sprechen kann (für die Liste der fehlenden Aufnahmen) */
+function lautText(k) { const z = grossForm(k.zeichen); return z + z.toLowerCase().repeat(3); }
+const ABC_SATZ = {
+  wie:   (k) => `${lautText(k)} wie ${k.anker}!`,
+  frage: (k) => `Wo ist das ${lautText(k)}?`,
+  laut:  (k) => lautText(k),
+  suche: (k) => `Findest du zu Hause etwas, das mit ${lautText(k)} anfängt?`
+};
+function suchBuchstabe(k) { return !EINFACH.ohneSuche.includes(grossForm(k.zeichen)); }
+function texteEinerKarte(k) {
+  const l = [], de = (t) => t && l.push(["de", ersetze(t)]), en = (t) => t && l.push(["en", ersetze(t)]);
+  if (k.brauchtName && !S.kindName) return l;
+  if (k.teil === "en") { en(k.text); de(k.de); en(k.aufgabe); en(k.nachsprechen); return l; }
+  if (k.anker) { de(ABC_SATZ.laut(k)); de(ABC_SATZ.wie(k)); de(ABC_SATZ.frage(k)); if (suchBuchstabe(k)) de(ABC_SATZ.suche(k)); }
+  (k.woerter || []).forEach((w) => de(w[0]));
+  return l;
+}
+function fehlendeTexte() {
+  const aus = [], gesehen = new Set();
+  const pruefe = (sp, text, wofuer) => {
+    const t = ersetze(text), key = EigeneToene.key(sp, t);
+    if (!t || gesehen.has(key)) return; gesehen.add(key);
+    if (!Aufnahmen.imPaket(sp, t)) aus.push({ sp, text: t, wofuer, eigen: EigeneToene.hat(sp, t) });
+  };
+  alleKarten().filter(istAktiv).forEach((k) => texteEinerKarte(k).forEach(([sp, t]) => pruefe(sp, t, `${k.teil === "en" ? "English" : "ABC"} · ${karteTitel(k)}`)));
+  const e = (t) => t && pruefe("de", t, "Einhorn");
+  [...(CONFIG.einhornSaetze || []), CONFIG.introFrage, CONFIG.introNameFehlt, CONFIG.introFertig, CONFIG.kroneSatz, CONFIG.kroneNochmalSatz, CONFIG.neueTourSatz,
+    SATZ.muede, SATZ.schlaeft, SATZ.aufhoeren, ...namensListe(), ...CONFIG.stationen.map((s) => s.satz)].forEach(e);
+  pruefe("en", "Now you!", "Einhorn");
+  Object.values(SUCHAUFTRAEGE).forEach((a) => pruefe("en", a.satz, "Suchauftrag"));
+  if (S.lobVorlesen) { CONFIG.lobDe.concat(CONFIG.szenenLob).forEach((t) => pruefe("de", t, "Lob")); CONFIG.lobEn.forEach((t) => pruefe("en", t, "Lob")); }
+  return aus;
+}
+
 let entsperrt = false, jingleGespielt = false, jingleZeit = -1e9;
 let jingleLaeuft = Promise.resolve();
 function startJingle() {
@@ -1701,9 +1740,9 @@ function startJingle() {
 }
 function entsperren() {
   // iPadOS: Töne und aufgenommene Stimmen auch bei eingeschaltetem Stumm-Modus abspielen
-  try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) { }
+  if (!Mikro.an) Mikro.sitzung("playback");
   Ton.entsperren();
-  if (!entsperrt) { entsperrt = true; Sprache.entsperren(); Ton.musikStart(); }
+  if (!entsperrt) { entsperrt = true; Ton.musikStart(); }
 }
 
 /* Ist Spracherkennung hier möglich? (Apple erlaubt sie nicht in Home-Bildschirm-Web-Apps) */
@@ -1758,32 +1797,45 @@ const UI_BILDER = [
 ];
 Object.values(EINHORN_POSEN).concat(UI_BILDER).forEach((src) => { const i = new Image(); i.src = src; });
 
+// Maße der Bilder und Platz der Krone (Mitte x/y, Drehung) – so passt sie in jeder Größe aufs Horn
+const POSEN_MASS = { wave: [336, 422, 200, 56, 2], listen: [292, 400, 132, 58, -17], jump: [349, 459, 165, 60, 0], smile: [289, 399, 103, 58, -6] };
+function posenKrone(pose) {
+  const m = POSEN_MASS[pose] || POSEN_MASS.wave;
+  return `<g transform="translate(${m[2]},${m[3]}) rotate(${m[4]}) scale(.74) translate(-60,-52)">${kroneSVG().replace(/<\/?svg[^>]*>/g, "")}</g>`;
+}
+function poseSetzen(el, pose) {
+  const p = EINHORN_POSEN[pose] ? pose : "wave", m = POSEN_MASS[p], k = el.querySelector(".u-krone-badge");
+  el.querySelector(".u-bild").src = EINHORN_POSEN[p];
+  if (k) { k.setAttribute("viewBox", `0 0 ${m[0]} ${m[1]}`); k.innerHTML = posenKrone(p); }
+}
 function einhornBildHTML(pose = "wave", klasse = "") {
   const src = EINHORN_POSEN[pose] || EINHORN_POSEN.wave;
   return `<div class="einhorn einhorn-neu ${klasse}" data-pose="${pose}" aria-hidden="true">
     <img class="u-bild" src="${src}" alt="">
-    <span class="u-krone-badge">${kroneSVG()}</span>
+    <svg class="u-lider" viewBox="0 0 289 399" preserveAspectRatio="xMidYMax meet"><g fill="#FBF2DD"><ellipse cx="58" cy="156" rx="19" ry="21"/><ellipse cx="131" cy="164" rx="21" ry="22"/></g><g fill="none" stroke="#5B3A2E" stroke-width="4" stroke-linecap="round"><path d="M42,158 Q57,172 72,161"/><path d="M114,167 Q130,181 147,169"/><path d="M42,158 l-6,3 M47,163 l-5,6 M147,169 l7,3 M142,174 l5,6" stroke-width="3"/></g></svg>
+    <span class="u-zzz">💤</span>
+    <svg class="u-krone-badge" viewBox="0 0 ${(POSEN_MASS[pose] || POSEN_MASS.wave).slice(0, 2).join(" ")}" preserveAspectRatio="xMidYMax meet">${posenKrone(pose)}</svg>
   </div>`;
 }
 
-const ANIMATIONEN = ["huepfen", "fressen", "schuetteln", "galopp", "nicken", "ermutigen"];
+const ANIMATIONEN = ["huepfen", "fressen", "schuetteln", "galopp", "nicken", "ermutigen", "schnarchen"];
 function einhornAnim(el, klasse, ms) {
   if (!el) return;
   ANIMATIONEN.forEach((a) => el.classList.remove(a));
   void el.getBoundingClientRect();
-  const img = el.classList.contains("einhorn-neu") ? el.querySelector(".u-bild") : null;
+  const img = el.classList.contains("einhorn-neu") && !el.classList.contains("schlafend") ? el.querySelector(".u-bild") : null;
   const basisPose = el.dataset.pose || "wave";
   if (img) {
     const poseMap = { huepfen: "jump", galopp: "jump", nicken: "listen", fressen: "smile", schuetteln: "smile", ermutigen: "smile" };
     const zielPose = klasse && poseMap[klasse] ? poseMap[klasse] : basisPose;
-    img.src = EINHORN_POSEN[zielPose] || EINHORN_POSEN.wave;
+    poseSetzen(el, zielPose);
   }
   if (klasse) el.classList.add(klasse);
   clearTimeout(el._t);
   if (klasse && ms) {
     el._t = setTimeout(() => {
       el.classList.remove(klasse);
-      if (img) img.src = EINHORN_POSEN[el.dataset.pose || "wave"] || EINHORN_POSEN.wave;
+      if (img) poseSetzen(el, el.dataset.pose || "wave");
     }, ms);
   }
 }
@@ -1801,21 +1853,36 @@ let aktuellerScreen = null;
 function zeige(id) {
   $$(".screen").forEach((s) => s.classList.toggle("aktiv", s.id === id));
   aktuellerScreen = id;
+  if (id === "s-start" && updateWartet) setTimeout(updateAnwenden, 300);
 }
-function frage(text, icon = "🏠", sprechen = true) {
+function frage(text, icon = "🏠", sprechen = true, bilder = false) {
   return new Promise((res) => {
     const o = $("#o-frage"); $("#frage-text").textContent = text; const fi = $("#frage-icon"); if (icon === "🏠") fi.innerHTML = `<img class="ui-icon" src="./assets/images/icon-home.webp" alt="">`; else if (icon === "🏆") fi.innerHTML = `<img class="ui-icon" src="./assets/images/icon-trophy.webp" alt="">`; else fi.textContent = icon;
+    // Für das Kind: Haus = aufhören, Pfeil = weiterspielen. Haken und X nur bei Fragen an Erwachsene
+    const ja = $("#frage-ja"), nein = $("#frage-nein");
+    ja.className = bilder ? "knopf bild-knopf" : "knopf k-ja"; ja.innerHTML = bilder ? `<img class="ui-icon" src="./assets/images/icon-home.webp" alt="">` : "✓"; ja.setAttribute("aria-label", bilder ? "Aufhören" : "Ja");
+    nein.className = bilder ? "knopf bild-knopf weiter" : "knopf k-nein"; nein.innerHTML = bilder ? `<span class="pfeil">▶</span>` : "✗"; nein.setAttribute("aria-label", bilder ? "Weiterspielen" : "Nein");
+    if (bilder) fi.innerHTML = einhornBildHTML("listen"); fi.classList.toggle("einhorn-frage", bilder);
     o.classList.add("aktiv"); if (sprechen) Sprache.sprich(text);
     const fertig = (wert) => { o.classList.remove("aktiv"); $("#frage-ja").onclick = null; $("#frage-nein").onclick = null; res(wert); };
     $("#frage-ja").onclick = () => fertig(true);
     $("#frage-nein").onclick = () => fertig(false);
   });
 }
-function nachHause() { Sprache.stop(); R.aktiv = false; zeige("s-start"); startZeichnen(); }
+function nachHause() {
+  EF.nr++; EF.pause = false; EF.phase = ""; if (EF.loesen) { const f = EF.loesen; EF.loesen = null; f(null); }
+  Mikro.abbrechen(); Sprache.stop(); R.aktiv = false; zeige("s-start"); startZeichnen();
+}
 
 /* =====================================================================
    Erster Start
    ===================================================================== */
+// Namen gibt es nur aus den Vorschlägen – die sind mit allen Stimmen aufgenommen
+function namensListe() {
+  const l = Array.isArray(CONFIG.namensVorschlaege) ? CONFIG.namensVorschlaege.map((n) => String(n).trim()).filter(Boolean) : [];
+  return l.length ? l : ["Luna", "Stella", "Glitzer", "Rosalie", "Sternchen"];
+}
+function gueltigerName(n) { const k = String(n || "").trim().toLowerCase(); return namensListe().find((x) => x.toLowerCase() === k) || ""; }
 function introStart(nochmal = false) {
   zeige("s-intro");
   $("#intro-einhorn").innerHTML = einhornBildHTML("wave");
@@ -1823,16 +1890,19 @@ function introStart(nochmal = false) {
   // Zustand zurücksetzen (wichtig beim „Einhorn neu kennenlernen“)
   $("#intro-los").classList.remove("versteckt");
   $("#intro-name").classList.add("versteckt");
-  $("#intro-eingabe").value = "";
-  // Hat das Einhorn schon einen Namen, kann man ohne Änderung zurück zum Start
-  $("#intro-home").classList.toggle("versteckt", !(nochmal && S.einhornName));
+  // Hat das Einhorn schon einen (gültigen) Namen, kann man ohne Änderung zurück zum Start
+  $("#intro-home").classList.toggle("versteckt", !(nochmal && gueltigerName(S.einhornName)));
   $("#intro-home").onclick = () => { Sprache.stop(); zeige("s-start"); startZeichnen(); };
+  let gewaehlt = "";
   const chips = $("#intro-chips"); chips.innerHTML = "";
-  const namen = CONFIG.namensVorschlaege.slice();
-  if (nochmal && S.einhornName && !namen.includes(S.einhornName)) namen.unshift(S.einhornName);
-  namen.forEach((n) => {
-    const b = document.createElement("button"); b.className = "chip"; b.textContent = n;
-    b.onclick = () => { $("#intro-eingabe").value = n; Sprache.sprich(n); };
+  namensListe().forEach((n) => {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = n; b.dataset.name = n;
+    b.onclick = () => {
+      entsperren(); gewaehlt = n;
+      $$(".chip", chips).forEach((c) => c.classList.toggle("gewaehlt", c === b));
+      einhornAnim($("#intro-einhorn .einhorn"), "nicken", 700);
+      Sprache.sprich(n);
+    };
     chips.appendChild(b);
   });
   $("#intro-los").onclick = async () => {
@@ -1842,39 +1912,45 @@ function introStart(nochmal = false) {
     const satz = CONFIG.introFrage || "Hallo! Ich bin dein Einhorn. Ich habe noch keinen Namen. Wie soll ich heißen?";
     $("#intro-text").textContent = satz;
     $("#intro-name").classList.remove("versteckt");
-    $("#intro-mikro").classList.toggle("versteckt", !(S.spracherkennung && srStatus().ok));
     await Sprache.sprich(satz);
   };
-  $("#intro-mikro").onclick = async () => {
-    Sprache.stop(); hinweis("Ich höre zu …", 5000);
-    const { texte } = await hoereEinmal("de-DE");
-    if (texte.length) { const n = texte[texte.length - 1].split(/\s+/).pop(); $("#intro-eingabe").value = n.charAt(0).toUpperCase() + n.slice(1); }
-    else hinweis("Nichts verstanden – bitte eintippen.");
-  };
   $("#intro-ok").onclick = async () => {
-    const name = $("#intro-eingabe").value.trim();
-    if (!name) { Sprache.sprich(CONFIG.introNameFehlt || "Bitte gib mir einen Namen."); $("#intro-eingabe").focus(); return; }
-    $("#intro-eingabe").blur();
-    S.einhornName = name; speichere();
+    entsperren();
+    if (!gewaehlt) { Sprache.sprich(CONFIG.introNameFehlt || "Bitte gib mir einen Namen."); chips.classList.remove("wackeln"); void chips.offsetWidth; chips.classList.add("wackeln"); return; }
+    S.einhornName = gewaehlt; speichere();
+    $("#intro-ok").disabled = true;
     const svg = $("#intro-einhorn .einhorn"); einhornAnim(svg, "huepfen", 900); Ton.spiele("richtig");
-    $("#intro-text").textContent = `Juhu! Ich heiße ${name}!`;
+    $("#intro-text").textContent = `Juhu! Ich heiße ${gewaehlt}!`;
     await Sprache.sprich(ersetze(CONFIG.introFertig || "Juhu! Ich heiße {einhorn}! Lass uns zusammen spielen!"));
+    $("#intro-ok").disabled = false;
     zeige("s-start"); startZeichnen(); startJingle();
   };
 }
 
 /* =====================================================================
-   Startbildschirm
+   Startbildschirm: Kacheln mit Stufensternen und Einhorntraining
    ===================================================================== */
 function startZeichnen() {
   $("#start-logo").innerHTML = `<img class="logo-img" src="./assets/images/unicorn-wave.webp" alt="">`;
-  const box = $("#start-einhorn");
-  if (!box.querySelector(".einhorn")) box.insertAdjacentHTML("afterbegin", einhornBildHTML("wave"));
+  const box = $("#start-einhorn"), zzz = schlaeft(), stand = zzz ? "schlaeft" : "wach";
+  $("#s-start").classList.toggle("schlafenszeit", zzz);
+  if (box.dataset.stand !== stand || !box.querySelector(".einhorn")) {
+    const alt = box.querySelector(".einhorn"); if (alt) alt.remove();
+    box.insertAdjacentHTML("afterbegin", zzz ? einhornBildHTML("smile", "schlafend") : einhornBildHTML("wave"));
+    box.dataset.stand = stand;
+  }
   box.querySelector(".einhorn").classList.toggle("mit-krone", S.trophaeen.kronen > 0);
   $("#start-name").textContent = S.einhornName;
   $("#start-berg").innerHTML = bergSVG("vorschau");
   bergReiterSetzen($("#start-berg svg"), S.berg.punkte);
   $("#flagge-start").innerHTML = flaggeUK("start");
+  ["abc", "en"].forEach(kachelZeichnen);
+}
+function kachelZeichnen(spiel) {
+  const box = $(`#kachel-box-${spiel}`), rang = STUFE_RANG[S.stufe[spiel]] || 0;
+  $$(".kstern", box).forEach((b) => { const an = STUFE_RANG[b.dataset.stufe] <= rang; b.classList.toggle("an", an); b.setAttribute("aria-pressed", String(b.dataset.stufe === S.stufe[spiel])); });
+  const n = trainingsKarten(spiel).length, t = box.querySelector(".ktraining");
+  t.classList.toggle("versteckt", n === 0); t.querySelector(".zaehler").textContent = n;
 }
 let letzterEinhornSatz = -1, einhornSprichtNr = 0;
 async function einhornSagtNamen() {
@@ -1890,60 +1966,63 @@ async function einhornSagtNamen() {
   if (gewartet) einhornAnim($("#start-einhorn .einhorn"), "huepfen", 900);
   await Sprache.sprich(ersetze(saetze[i]));
 }
+// Ein Tipp auf die Kachel startet sofort – außer das Einhorn schläft
+function spielStarten(spiel, training = false) {
+  einhornSprichtNr++;
+  if (schlaeft()) return schlaeftSagen();
+  Sprache.stop();
+  starteRunde(spiel, S.stufe[spiel], training);
+}
 function startEinrichten() {
   // Einhorn antippen: es hüpft und sagt seinen Namen (Sätze in einstellungen.js › einhornSaetze)
   $("#start-einhorn").addEventListener("click", (e) => {
     if (!e.target.closest(".einhorn")) return;
+    if (schlaeft()) { einhornSprichtNr++; schlaeftSagen(); return; }
     einhornAnim($("#start-einhorn .einhorn"), "huepfen", 900);
     einhornSagtNamen();
   });
   $("#start-berg").onclick = () => bergAnsehen();
-  $("#start-einst").onclick = () => { zeige("s-einst"); einstellungenZeichnen("start"); };
+  $("#start-einst").onclick = () => { Sprache.stop(); zeige("s-einst"); einstellungenZeichnen("start"); };
   $("#einst-zurueck").onclick = () => einstellungenZeichnen("start");
   $("#start-regal").onclick = () => { zeige("s-regal"); regalZeichnen(); };
-  $("#kachel-abc").onclick = () => stufenwahl("abc");
-  $("#kachel-en").onclick = () => stufenwahl("en");
+  ["abc", "en"].forEach((spiel) => {
+    const box = $(`#kachel-box-${spiel}`);
+    box.querySelector(".kachel").onclick = () => spielStarten(spiel);
+    box.querySelector(".ktraining").onclick = () => spielStarten(spiel, true);
+    // Sterne: ändern nur die Stufe, das Spiel startet dabei nicht
+    $$(".kstern", box).forEach((b) => b.onclick = () => {
+      S.stufe[spiel] = b.dataset.stufe; speichere(); kachelZeichnen(spiel); Ton.spiele("stern");
+      b.classList.remove("hops"); void b.offsetWidth; b.classList.add("hops");
+    });
+  });
+  // Nach Mitternacht wacht das Einhorn auf, auch wenn die App offen bleibt
+  setInterval(() => { if (aktuellerScreen === "s-start" && !document.hidden && ($("#start-einhorn").dataset.stand === "schlaeft") !== schlaeft()) startZeichnen(); }, 30000);
 }
 
 /* =====================================================================
-   Stufenwahl
+   Einhorntraining: Karten, die noch nicht sitzen
    ===================================================================== */
-let gewaehltesSpiel = "abc";
 function fehlerListeAufraeumen(spiel) {
   S.fehler[spiel] = S.fehler[spiel].filter((e) => { const k = karteNachId(e.id); return k && spielVonKarte(k) === spiel; });
 }
+// Auf Einfach nur Karten, die das Kind allein spielen kann, sonst alle offenen Karten
 function trainingsKarten(spiel) {
   fehlerListeAufraeumen(spiel);
-  return S.fehler[spiel].map((e) => karteNachId(e.id)).filter((k) => k && istAktiv(k) && !(k.brauchtName && !S.kindName));
+  const offen = S.fehler[spiel].map((e) => karteNachId(e.id)).filter((k) => k && istSpielbar(k));
+  if (S.stufe[spiel] !== "E") return offen;
+  const einfach = new Set(einfachKarten(spiel).map((k) => k.id));
+  return offen.filter((k) => einfach.has(k.id));
 }
 function krone() { return S.trophaeen.kronen > 0 ? " mit-krone" : ""; }
-function stufenwahl(spiel) {
-  gewaehltesSpiel = spiel;
-  $("#stufe-einhorn").innerHTML = einhornBildHTML("listen", (spiel === "abc" ? "mit-buch" : "mit-england") + krone());
-  $("#stufe-spielname").innerHTML = spiel === "abc"
-    ? `<span style="font-family:var(--lernschrift);font-size:1.3em">ABC</span>`
-    : `<span class="flagge">${flaggeUK("stufe")}</span> English`;
-  $$("#s-stufe .stufe").forEach((b) => b.classList.toggle("zuletzt", b.dataset.stufe === S.stufe[spiel]));
-  const anzahl = trainingsKarten(spiel).length;
-  $("#training-knopf").classList.toggle("versteckt", anzahl === 0);
-  $("#training-zaehler").textContent = anzahl;
-  zeige("s-stufe");
-}
-function stufenwahlEinrichten() {
-  $$("#s-stufe .stufe").forEach((b) => b.addEventListener("click", () => {
-    S.stufe[gewaehltesSpiel] = b.dataset.stufe; speichere();
-    starteRunde(gewaehltesSpiel, b.dataset.stufe, false);
-  }));
-  $("#training-knopf").addEventListener("click", () => starteRunde(gewaehltesSpiel, S.stufe[gewaehltesSpiel], true));
-}
 
 /* =====================================================================
    Kartenauswahl nach den Mischregeln (CONFIG.mischung)
    ===================================================================== */
-const NIEDRIGER = { S: ["S", "M", "E"], M: ["M", "E", "S"], E: ["E", "M", "S"] };
+// „My name is …“ kommt nur dran, wenn der Name eingetragen und der Satz eingesprochen ist
+function istSpielbar(k) { return istAktiv(k) && (!k.brauchtName || (!!S.kindName && Aufnahmen.hat("en", ersetze(k.text)))); }
 function kartenVorrat(spiel, typFilter) {
   const teil = spiel === "abc" ? "de" : "en";
-  return alleKarten().filter((k) => k.teil === teil && istAktiv(k) && !(k.brauchtName && !S.kindName) && typFilter(k));
+  return alleKarten().filter((k) => k.teil === teil && istSpielbar(k) && typFilter(k));
 }
 // Zieht n Karten aus den Stufen in der angegebenen Reihenfolge (Auffüllen mit der nächstniedrigeren Stufe)
 function ziehe(vorrat, stufen, n, gewaehlt, letzte) {
@@ -1957,6 +2036,7 @@ function ziehe(vorrat, stufen, n, gewaehlt, letzte) {
   aus.forEach((k) => gewaehlt.add(k.id));
   return aus;
 }
+// Mittel und Schwer. Die Stufe Einfach hat ihre eigene Auswahl (einfachAuswahl).
 function kartenAuswahl(spiel, stufe) {
   const gewaehlt = new Set(), letzte = new Set(S.letzteRunde[spiel] || []);
   const karten = [];
@@ -1964,10 +2044,7 @@ function kartenAuswahl(spiel, stufe) {
   if (spiel === "abc") {
     const buch = kartenVorrat("abc", (k) => k.typ === "buchstabe"), laut = kartenVorrat("abc", (k) => k.typ === "laut");
     const m = CONFIG.mischung.abc[stufe];
-    if (stufe === "E") {
-      karten.push(...ziehe(buch, ["E", "M", "S"], m.buchstaben, gewaehlt, letzte));
-      karten.push(...ziehe(laut, ["E", "M", "S"], m.laute, gewaehlt, letzte));
-    } else if (stufe === "M") {
+    if (stufe === "M") {
       const bM = halbe(m.buchstaben), lM = halbe(m.laute);
       karten.push(...ziehe(buch, ["M", "E", "S"], bM, gewaehlt, letzte));
       karten.push(...ziehe(buch, ["E", "M", "S"], m.buchstaben - bM, gewaehlt, letzte));
@@ -1982,11 +2059,7 @@ function kartenAuswahl(spiel, stufe) {
   } else {
     const wort = kartenVorrat("en", (k) => k.typ === "wort"), satz = kartenVorrat("en", (k) => k.typ === "satz");
     const m = CONFIG.mischung.en[stufe];
-    if (stufe === "E") {
-      karten.push(...ziehe(wort, ["E", "M", "S"], m.woerter, gewaehlt, letzte));
-      karten.push(...ziehe(satz, ["E", "M", "S"], m.saetze, gewaehlt, letzte));
-    }
-    else if (stufe === "M") {
+    if (stufe === "M") {
       const wM = halbe(m.woerter);
       karten.push(...ziehe(wort, ["M", "E", "S"], wM, gewaehlt, letzte));
       karten.push(...ziehe(wort, ["E", "M", "S"], m.woerter - wM, gewaehlt, letzte));
@@ -2007,7 +2080,7 @@ function trainingsAuswahl(spiel) {
   const karten = [];
   for (const e of liste) {
     const k = karteNachId(e.id);
-    if (k && istAktiv(k) && !(k.brauchtName && !S.kindName)) karten.push(k);
+    if (k && istSpielbar(k)) karten.push(k);
     if (karten.length >= CONFIG.kartenProRunde) break;
   }
   if (karten.length < CONFIG.kartenProRunde) {
@@ -2186,7 +2259,7 @@ function hoerenStarten(perTipp = false) {
       H.manuell = true; mikroZustand("aus");
       const verweigert = fehler === "not-allowed" || fehler === "service-not-allowed";
       hinweis(verweigert && IST_HOMESCREEN ? "Spracherkennung startet nicht – bitte in Safari öffnen."
-        : verweigert ? "Mikrofon nicht erlaubt – bitte tippen. Tipp: Einstellungen › Spracherkennung."
+        : verweigert ? "Mikrofon nicht erlaubt – bitte tippen. Tipp: Elternmenü › Spiel."
         : fehler === "network" ? "Kein Internet für die Spracherkennung – bitte tippen."
         : "Spracherkennung nicht erreichbar – bitte tippen.", 4500);
       return;
@@ -2215,20 +2288,29 @@ const R = { aktiv: false, spiel: "abc", stufe: "E", training: false, warteschlan
 function wortIndexWaehlen(k) {
   if (!k.woerter || !k.woerter.length) return 0;
   const mitFoto = k.woerter.map((w, i) => i).filter((i) => S.fotos[k.id + "|" + i]);
-  return mitFoto.length ? zufall(mitFoto) : Math.floor(Math.random() * k.woerter.length);
+  if (mitFoto.length) return zufall(mitFoto);
+  // Bildwörter ohne Aufnahme nur, wenn es kein anderes gibt
+  const mitTon = k.woerter.map((w, i) => i).filter((i) => Aufnahmen.hat("de", k.woerter[i][0]));
+  return mitTon.length ? zufall(mitTon) : Math.floor(Math.random() * k.woerter.length);
 }
 function starteRunde(spiel, stufe, training = false) {
+  if (stufe === "E") return starteEinfach(spiel, training);
   const karten = training ? trainingsAuswahl(spiel) : kartenAuswahl(spiel, stufe);
-  if (!karten.length) { hinweis("Keine Karten vorhanden – bitte in den Einstellungen einblenden."); return; }
-  Object.assign(R, { aktiv: true, spiel, stufe, training, warteschlange: karten.map((k) => ({ k, w: wortIndexWaehlen(k) })), wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, phase: "haupt", gesamt: karten.length });
+  if (!karten.length) { hinweis("Keine Karten vorhanden – bitte im Elternmenü › Bibliothek einblenden."); return; }
+  Object.assign(R, { aktiv: true, einfach: false, gezeigt: karten, spiel, stufe, training, warteschlange: karten.map((k) => ({ k, w: wortIndexWaehlen(k) })), wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, phase: "haupt", gesamt: karten.length });
   H.manuell = false;
   if (!training) { S.letzteRunde[spiel] = karten.map((k) => k.id); speichere(); }
-  $("#runde-einhorn").innerHTML = einhornBildHTML("listen", (training ? "mit-training" : spiel === "abc" ? "mit-buch" : "mit-england") + krone());
-  $("#fortschritt").innerHTML = Array.from({ length: karten.length }, () => `<span class="st">★</span>`).join("");
-  $("#korb-zahl").classList.add("versteckt");
+  rundeAufbauen(karten.length, false);
   mikroZustand(srAktiv() ? "wartet" : "aus");
-  zeige("s-runde");
   setTimeout(naechsteKarte, 350);
+}
+function rundeAufbauen(anzahl, einfach) {
+  $("#s-runde").classList.toggle("einfach", einfach);
+  $("#runde-einhorn").innerHTML = einhornBildHTML("listen", krone());
+  $("#fortschritt").innerHTML = Array.from({ length: anzahl }, () => `<span class="st">★</span>`).join("");
+  $("#korb-zahl").classList.add("versteckt");
+  $("#karte").innerHTML = ""; $("#karte").className = "karte";
+  zeige("s-runde");
 }
 function sterneZeigen() {
   $$("#fortschritt .st").forEach((s, i) => s.classList.toggle("an", i < R.richtig));
@@ -2361,10 +2443,9 @@ async function enVorlesen(k, langsam) {
   const text = ersetze(k.text);
   const spans = $$("#en-text .wort");
   const u = $("#runde-einhorn .einhorn"); einhornAnim(u, "nicken");
-  const tempo = langsam ? CONFIG.tempo.enLangsam : (k.typ === "satz" ? CONFIG.tempo.enSatz : CONFIG.tempo.enWort);
   await Sprache.sprich(text, {
-    sprache: "en", tempo,
-    beiWort: (e) => { if (e.name && e.name !== "word") return; spans.forEach((s) => s.classList.toggle("jetzt", e.charIndex >= +s.dataset.a && e.charIndex < +s.dataset.e)); }
+    sprache: "en", langsam,
+    beiWort: (e) => { spans.forEach((s) => s.classList.toggle("jetzt", e.charIndex >= +s.dataset.a && e.charIndex < +s.dataset.e)); }
   });
   spans.forEach((s) => s.classList.remove("jetzt"));
   einhornAnim(u, null);
@@ -2401,7 +2482,7 @@ async function bewerte(richtig) {
     if (R.training) trainingRichtig(k);
     speichere();
     einhornAnim($("#runde-einhorn .einhorn"), "huepfen", 900);
-    const lob = S.lobVorlesen ? Sprache.sprich(naechstesLob(), { sprache: k.teil === "en" ? "en" : "de", tempo: k.teil === "en" ? CONFIG.tempo.enSatz : CONFIG.tempo.de }) : Promise.resolve();
+    const lob = S.lobVorlesen ? Sprache.sprich(naechstesLob(), { sprache: k.teil === "en" ? "en" : "de" }) : Promise.resolve();
     await warte(CONFIG.naechsteKarteMs);
     await lob;
   } else {
@@ -2423,9 +2504,13 @@ function rundeEinrichten() {
   $("#mikro").onclick = () => { if (!R.aktiv || R.gesperrt) return; entsperren(); H.stille = 0; Sprache.stop(); hoerenStarten(true); };
   $("#runde-home").onclick = async () => {
     if (!R.aktiv) return nachHause();
-    const warGesperrt = R.gesperrt; R.gesperrt = true; hoerenStoppen(); Sprache.stop();
-    const ja = await frage("Wirklich aufhören?", "🏠");
-    if (ja) { speichere(); nachHause(); }
+    const warGesperrt = R.gesperrt;
+    if (R.einfach) einfachPause(true); else { R.gesperrt = true; hoerenStoppen(); }
+    Sprache.stop();
+    const auf = await frage(SATZ.aufhoeren, "🏠", true, true);
+    Sprache.stop();
+    if (auf) { speichere(); nachHause(); }
+    else if (R.einfach) einfachPause(false);
     else { R.gesperrt = warGesperrt; if (!R.gesperrt && srAktiv()) hoerenStarten(); }
   };
 }
@@ -2433,6 +2518,7 @@ function ergebnisFuer(versuche) { return CONFIG.bewertung.find((b) => versuche <
 async function rundeEnde() {
   R.aktiv = false; hoerenStoppen(); mikroZustand("aus");
   const erg = ergebnisFuer(R.versuche);
+  rundeZaehlen();
   await belohnenUndBerg(erg, R.spiel);
 }
 async function belohnenUndBerg(erg, spiel) {
@@ -2446,6 +2532,344 @@ async function belohnenUndBerg(erg, spiel) {
   speichere();
   await zeigeSzene(erg, spiel);
   await bergNachRunde(alt, erg.punkte, krone);
+}
+
+/* =====================================================================
+   Stufe Einfach: Das Kind spielt allein
+   ABC:     „Mmmm wie Maus!“ – „Wo ist das Mmmm?“ – einen von drei Buchstaben antippen.
+   English: „Touch the cat!“ – Bild antippen – „It's a cat!“ – nachsprechen.
+   Gezählt wird nur der erste Tipp. Werte stehen in einstellungen.js › einfach.
+   ===================================================================== */
+const EF = { nr: 0, phase: "", pause: false, unterbrochen: false, loesen: null, wdhNr: 0, wiederholen: null, platz: -1, platzOft: 0, jetztDu: false, tippWeiter: null };
+
+function ankerIndex(k) { const i = (k.woerter || []).findIndex((w) => w[0] === k.anker); return i < 0 ? 0 : i; }
+// Alle Karten, die auf Einfach spielbar sind. ABC: nur Buchstaben, deren Laut es als Aufnahme gibt
+function einfachKarten(spiel) {
+  if (spiel === "abc") return alleKarten().filter((k) => k.typ === "buchstabe" && k.anker && istAktiv(k) && ["laut", "wie", "frage"].every((a) => Aufnahmen.hat("de", ABC_SATZ[a](k))));
+  return alleKarten().filter((k) => k.teil === "en" && k.thema && k.aufgabe && k.nachsprechen && istAktiv(k));
+}
+const THEMA_NAME = { tiere: "Tiere", essen: "Essen", familie: "Familie", anziehen: "Anziehen" };
+// Themen in der Reihenfolge aus einstellungen.js › suchauftraege, danach eventuelle weitere
+function themen(karten) { const l = new Set(karten.map((k) => k.thema)), fest = Object.keys(SUCHAUFTRAEGE); return fest.filter((t) => l.has(t)).concat(Array.from(l).filter((t) => t && !fest.includes(t))); }
+// Füllt auf n Aufgaben auf: erst alle Karten einmal, dann ein Teil noch einmal, nie zweimal direkt hintereinander
+function aufgabenListe(karten, n) {
+  const aus = [];
+  while (karten.length && aus.length < n) {
+    const teil = mische(karten).slice(0, n - aus.length);
+    if (aus.length && teil.length > 1 && teil[0].id === aus[aus.length - 1].id) teil.push(teil.shift());
+    aus.push(...teil);
+  }
+  return aus;
+}
+function einfachAuswahl(spiel, training) {
+  const alle = einfachKarten(spiel), n = CONFIG.kartenProRunde;
+  if (training) {
+    const offen = S.fehler[spiel].slice().sort((a, b) => a.seit - b.seit).map((e) => alle.find((k) => k.id === e.id)).filter(Boolean).slice(0, n);
+    const rest = mische(alle.filter((k) => !offen.includes(k)));
+    return aufgabenListe(offen.concat(rest.slice(0, n - offen.length)), n);
+  }
+  if (spiel === "abc") {
+    if (alle.length < 3) return [];
+    // Buchstaben, die letzte Runde nicht dran waren, kommen sicher vor
+    const letzte = new Set(S.letzteRunde.abc || []);
+    const neu = alle.filter((k) => !letzte.has(k.id)), alt = mische(alle.filter((k) => letzte.has(k.id)));
+    return aufgabenListe(mische(neu).concat(alt).slice(0, n), n);
+  }
+  // English: ein Thema pro Runde, die Themen wechseln reihum
+  const namen = themen(alle).filter((t) => alle.filter((k) => k.thema === t).length >= 3);
+  if (!namen.length) return [];
+  const alleNamen = themen(BIBLIOTHEK.filter((k) => k.thema)), start = alleNamen.indexOf(S.letztesThema);
+  const thema = alleNamen.map((_, i) => alleNamen[(start + 1 + i) % alleNamen.length]).find((t) => namen.includes(t)) || namen[0];
+  S.letztesThema = thema;
+  return aufgabenListe(alle.filter((k) => k.thema === thema), n);
+}
+// Zwei falsche Buchstaben dazu – ohne ähnlich aussehende oder ähnlich klingende Paare
+function passtZusammen(a, b) { const x = grossForm(a.zeichen), y = grossForm(b.zeichen); return x !== y && !EINFACH.nieZusammen.some((p) => p.includes(x) && p.includes(y)); }
+function wahlFuer(k, spiel) {
+  const falsche = [];
+  let vorrat = einfachKarten(spiel).filter((x) => x.id !== k.id && (spiel === "abc" || x.thema === k.thema));
+  if (spiel === "en" && vorrat.length < 2) vorrat = BIBLIOTHEK.filter((x) => x.thema === k.thema && x.id !== k.id);
+  for (const x of mische(vorrat)) {
+    if (falsche.length >= 2) break;
+    if (spiel === "en" || [k, ...falsche].every((y) => passtZusammen(x, y))) falsche.push(x);
+  }
+  // Platz der richtigen Antwort: zufällig, höchstens zweimal nacheinander derselbe
+  const n = falsche.length + 1;
+  let platz = Math.floor(Math.random() * n);
+  if (n > 1 && platz === EF.platz && EF.platzOft >= 2) platz = (platz + 1 + Math.floor(Math.random() * (n - 1))) % n;
+  if (platz === EF.platz) EF.platzOft++; else { EF.platz = platz; EF.platzOft = 1; }
+  falsche.splice(platz, 0, k);
+  return falsche;
+}
+
+/* ---------- Ablauf ---------- */
+function einfachPause(an) {
+  EF.pause = an;
+  if (an) { EF.unterbrochen = true; EF.wdhNr++; Mikro.abbrechen(); Sprache.stop(); }
+  else if (EF.phase === "bereit") aufgabeWiederholen();
+}
+function freieBahn() { return new Promise((res) => { const f = () => (EF.pause || document.hidden ? setTimeout(f, 120) : res()); f(); }); }
+// Spricht einen Text ganz zu Ende. Wird er unterbrochen (Haus-Knopf, App im Hintergrund), beginnt er danach von vorn.
+async function sage(text, sp, gilt) {
+  for (;;) {
+    await freieBahn(); if (!gilt()) return false;
+    EF.unterbrochen = false;
+    const u = $("#runde-einhorn .einhorn"); einhornAnim(u, "nicken");
+    const ok = await Sprache.sprich(ersetze(text), { sprache: sp });
+    if (!gilt()) return false;
+    einhornAnim(u, null);
+    if (EF.unterbrochen) continue;
+    if (!ok) await warte(700);
+    return gilt();
+  }
+}
+// Tipp aufs Einhorn: die Aufgabe noch einmal hören, beliebig oft und ohne Einfluss auf die Wertung
+async function aufgabeWiederholen(nurErstes = false) {
+  if (EF.phase !== "bereit" || !EF.wiederholen) return;
+  const nr = ++EF.wdhNr, u = $("#runde-einhorn .einhorn"); einhornAnim(u, "nicken");
+  for (const [sp, t] of nurErstes ? EF.wiederholen.slice(0, 1) : EF.wiederholen) {
+    await Sprache.sprich(ersetze(t), { sprache: sp });
+    if (nr !== EF.wdhNr || EF.phase !== "bereit") return;
+  }
+  einhornAnim(u, null);
+}
+function aufTipp() {
+  return new Promise((res) => {
+    $$("#karte .ef-knopf").forEach((b) => { b.disabled = b.classList.contains("falsch"); });
+    $("#karte").classList.add("bereit");
+    EF.loesen = res; EF.phase = "bereit";
+  });
+}
+function ergebnisMerken(item, treffer) {
+  const k = item.k;
+  item.treffer = treffer;
+  if (R.phase !== "haupt") return;           // Wiederholungen am Ende zählen nirgends
+  const st = S.statistik[k.id] || { n: 0, t: 0, l: [] };
+  st.n++; if (treffer) st.t++;
+  st.l = st.l.concat(treffer ? 1 : 0).slice(-3);
+  if (!st.s && st.t >= EINFACH.stickerTreffer) st.s = heute();   // verdienter Sticker (Album folgt)
+  S.statistik[k.id] = st;
+  if (treffer) { R.treffer++; if (R.training) trainingRichtig(k); }
+  else { fehlerMerken(k); if (!R.wdh.some((x) => x.k.id === k.id)) R.wdh.push({ k }); }
+  speichere();
+}
+// Frage stellen und tippen lassen, mit sanfter Hilfe. Ergebnis: true = gelöst, false = abgebrochen
+async function tippenLassen(item, frage, hilfe, gilt) {
+  if (!(await sage(frage[1], frage[0], gilt))) return false;
+  let falsch = 0;
+  for (;;) {
+    const knopf = await aufTipp();
+    $("#karte").classList.remove("bereit"); EF.wdhNr++;
+    if (!knopf || !gilt()) return false;
+    Sprache.stop();
+    const richtig = knopf.dataset.id === item.k.id;
+    if (item.treffer == null) ergebnisMerken(item, richtig);
+    if (richtig) return true;
+    // Falsch: wackeln und blass werden, kein Fehlerton. Beim zweiten Mal leuchtet die richtige Antwort.
+    falsch++;
+    knopf.classList.add("falsch"); knopf.disabled = true;
+    if (falsch >= 2) $$("#karte .ef-knopf").forEach((b) => { if (b.dataset.id === item.k.id) b.classList.add("leuchtet"); });
+    await warte(350); if (!gilt()) return false;
+    if (!(await sage(hilfe[1], hilfe[0], gilt))) return false;
+  }
+}
+function einfachSterne() {
+  $$("#fortschritt .st").forEach((s, i) => s.classList.toggle("an", i < R.richtig));
+  const z = $("#korb-zahl"), n = R.phase === "haupt" ? R.wdh.length : R.warteschlange.length; z.textContent = n; z.classList.toggle("versteckt", n === 0);
+}
+function geloest() {
+  if (R.phase === "haupt") R.richtig++;
+  einfachSterne(); Ton.spiele("richtig");
+  einhornAnim($("#runde-einhorn .einhorn"), "huepfen", 900);
+}
+// Nach der Aufgabe: kurze Pause, eine verpasste Karte fliegt ins Körbchen
+async function aufgabeEnde(item, gilt) {
+  if (S.lobVorlesen && item.treffer) { if (!(await sage(naechstesLob(), R.spiel === "en" ? "en" : "de", gilt))) return false; speichere(); }
+  await warte(EINFACH.pauseMs); if (!gilt()) return false;
+  if (R.phase === "haupt" && !item.treffer) { Ton.spiele("korb"); korbAnimation(); await warte(850); }
+  return gilt();
+}
+function karteAufbauen(klasse, html) {
+  const karte = $("#karte");
+  karte.onclick = null; karte.style.transform = ""; karte.className = "karte ef " + klasse; karte.innerHTML = html;
+  void karte.offsetWidth; karte.classList.add("rein");
+  return karte;
+}
+
+async function aufgabeAbc(item, gilt) {
+  const k = item.k, bild = await bildHTML(k, ankerIndex(k));
+  EF.phase = "zeigen"; EF.wiederholen = [["de", ABC_SATZ.wie(k)], ["de", ABC_SATZ.frage(k)]];
+  const karte = karteAufbauen("ef-abc", `<div class="ef-bild">${bild}</div><div class="ef-wort"></div><div class="ef-wahl"></div>`);
+  await warte(300); if (!gilt()) return false;
+  if (!(await sage(ABC_SATZ.wie(k), "de", gilt))) return false;
+  karte.querySelector(".ef-wahl").innerHTML = wahlFuer(k, "abc").map((x) => `<button class="ef-knopf" data-id="${esc(x.id)}" aria-label="${esc(grossForm(x.zeichen))}" disabled><span>${esc(grossForm(x.zeichen))}</span></button>`).join("");
+  karte.classList.add("mit-wahl");
+  await warte(450); if (!gilt()) return false;
+  if (!(await tippenLassen(item, ["de", ABC_SATZ.frage(k)], ["de", ABC_SATZ.laut(k)], gilt))) return false;
+  // Richtig: Der Buchstabe hüpft, das Wort erscheint mit farbigem Anfang
+  EF.phase = "geloest"; karte.classList.add("geloest");
+  $$(".ef-knopf", karte).forEach((b) => b.classList.add(b.dataset.id === k.id ? "richtig" : "weg"));
+  karte.querySelector(".ef-wort").innerHTML = markiert(k.anker, k);
+  geloest();
+  await warte(650); if (!gilt()) return false;
+  if (!(await sage(ABC_SATZ.wie(k), "de", gilt))) return false;
+  return aufgabeEnde(item, gilt);
+}
+
+async function aufgabeEn(item, gilt) {
+  const k = item.k, wahl = wahlFuer(k, "en");
+  const bilder = await Promise.all(wahl.map((x) => bildHTML(x, 0)));
+  EF.phase = "zeigen"; EF.wiederholen = [["en", k.aufgabe]];
+  const karte = karteAufbauen("ef-en mit-wahl", `<div class="ef-wahl">${wahl.map((x, i) => `<button class="ef-knopf" data-id="${esc(x.id)}" aria-label="Bild ${i + 1}" disabled><span>${bilder[i]}</span></button>`).join("")}</div>`);
+  await warte(500); if (!gilt()) return false;
+  if (!(await tippenLassen(item, ["en", k.aufgabe], ["en", k.aufgabe], gilt))) return false;
+  // Richtig: Das Bild wird groß, dann spricht das Kind den Satz nach
+  EF.phase = "geloest";
+  const i = wahl.findIndex((x) => x.id === k.id);
+  $$(".ef-knopf", karte).forEach((b) => b.classList.add(b.dataset.id === k.id ? "richtig" : "weg"));
+  geloest();
+  await warte(600); if (!gilt()) return false;
+  karteAufbauen("ef-en ef-gross", `<div class="ef-bild">${bilder[i]}</div><button class="ef-mikro" aria-label="Nachsprechen"></button>`);
+  await warte(250); if (!gilt()) return false;
+  if (!(await sage(k.nachsprechen, "en", gilt))) return false;
+  if (!(await nachsprechen(gilt))) return false;
+  return aufgabeEnde(item, gilt);
+}
+/* Nachsprechen: wird nie bewertet. Die Aufnahme liegt nur im Arbeitsspeicher und ist danach weg. */
+async function nachsprechen(gilt) {
+  const knopf = $("#karte .ef-mikro"); if (!knopf) return gilt();
+  if (EF.jetztDu) { EF.jetztDu = false; if (!(await sage("Now you!", "en", gilt))) return false; }
+  await freieBahn(); if (!gilt()) return false;
+  EF.phase = "nachsprechen";
+  const zeichen = (z, art) => { knopf.textContent = z; knopf.className = "ef-mikro da " + art; };
+  let erg = { fehler: "aus" };
+  if (S.nachsprechen && !Mikro.verweigert && Mikro.gibtEs()) {
+    zeichen("🎤", "wartet"); EF.tippWeiter = () => Mikro.fertig();
+    erg = await Mikro.aufnehmen(EINFACH.nachsprechenMs, { beiStart: () => zeichen("🎤", "hoert"), beiPegel: (p) => knopf.style.setProperty("--pegel", p.toFixed(2)) });
+    if (!gilt()) return false;
+  }
+  if (erg.puffer) {
+    zeichen("🔊", "spielt"); EF.tippWeiter = () => Aufnahmen.stop();
+    await warte(250);                         // iPad: Tonausgabe nach dem Mikrofon kurz umschalten lassen
+    await freieBahn(); if (!gilt()) return false;
+    if (Ton.ctx && Ton.ctx.state !== "running") { try { await Promise.race([Ton.ctx.resume(), warte(800)]); } catch (e) { } }
+    await Aufnahmen.spielePuffer(erg.puffer); erg.puffer = null;
+  } else if (erg.fehler && erg.fehler !== "abbruch") {
+    // Kein Mikrofon oder keine Erlaubnis: einfach Zeit zum Sprechen lassen, ohne Fehlermeldung
+    zeichen("🗣️", "hoert ohne");
+    await Promise.race([warte(EINFACH.nachsprechenMs), new Promise((r) => { EF.tippWeiter = r; })]);
+  }
+  EF.tippWeiter = null; knopf.className = "ef-mikro";
+  return gilt();
+}
+
+async function starteEinfach(spiel, training) {
+  const nr = ++EF.nr;
+  // Stimmen müssen da sein, sonst hört das Kind keine Aufgabe (nur beim allerersten Öffnen dauert das kurz)
+  const uhr = setTimeout(() => hinweis("Einen Moment, die Stimmen werden geladen …", 20000), 500);
+  const da = await Aufnahmen.bereit(spiel === "en" ? "en" : "de");
+  clearTimeout(uhr); $("#o-hinweis").classList.remove("aktiv");
+  if (nr !== EF.nr || aktuellerScreen === "s-einst") return;
+  if (!da) { hinweis("Die Stimmen sind noch nicht geladen. Bitte die App einmal mit Internet öffnen.", 5000); return; }
+  const karten = einfachAuswahl(spiel, training);
+  if (!karten.length) { hinweis("Zu wenige Karten für diese Stufe – bitte im Elternmenü › Bibliothek prüfen.", 5000); return; }
+  Object.assign(R, { aktiv: true, einfach: true, spiel, stufe: "E", training, warteschlange: karten.map((k) => ({ k })), wdh: [], aktuell: null, versuche: 0, richtig: 0, treffer: 0, gesperrt: true, phase: "haupt", gesamt: karten.length, gezeigt: karten });
+  Object.assign(EF, { phase: "", pause: false, unterbrochen: false, loesen: null, platz: -1, platzOft: 0, jetztDu: true, tippWeiter: null, wiederholen: null });
+  if (!training) S.letzteRunde[spiel] = Array.from(new Set(karten.map((k) => k.id)));
+  speichere();
+  rundeAufbauen(karten.length, true);
+  await warte(350);
+  einfachRunde(nr);
+}
+async function einfachRunde(nr) {
+  const gilt = () => R.aktiv && EF.nr === nr;
+  for (;;) {
+    if (!gilt()) return;
+    if (!R.warteschlange.length) {
+      if (R.phase === "haupt" && R.wdh.length) { R.warteschlange = mische(R.wdh); R.wdh = []; R.phase = "wdh"; }
+      else break;
+    }
+    R.aktuell = R.warteschlange.shift(); einfachSterne();
+    if (!(await (R.spiel === "en" ? aufgabeEn : aufgabeAbc)(R.aktuell, gilt))) return;
+  }
+  EF.phase = "";
+  rundeZaehlen();
+  await belohnenUndBerg(medailleFuer(R.treffer, R.gesamt), R.spiel);
+}
+function medailleFuer(treffer, gesamt = 10) {
+  const t = Math.round(treffer / Math.max(1, gesamt) * 10), l = EINFACH.medaillen.slice().sort((a, b) => b.ab - a.ab);
+  return l.find((m) => t >= m.ab) || l[l.length - 1];
+}
+function einfachEinrichten() {
+  $("#karte").addEventListener("click", (e) => {
+    if (!R.aktiv || !R.einfach || EF.pause) return;
+    if (e.target.closest(".ef-mikro")) { if (EF.tippWeiter) EF.tippWeiter(); return; }
+    if (EF.phase !== "bereit") return;
+    const b = e.target.closest(".ef-knopf");
+    if (b && !b.disabled) { EF.phase = "prueft"; const f = EF.loesen; EF.loesen = null; if (f) f(b); return; }
+    if (e.target.closest(".ef-bild")) aufgabeWiederholen(true);
+  });
+  $("#runde-einhorn").addEventListener("click", () => {
+    if (!R.aktiv) return;
+    if (R.einfach) { if (EF.phase === "bereit") aufgabeWiederholen(); else einhornAnim($("#runde-einhorn .einhorn"), "ermutigen", 600); return; }
+    if (R.gesperrt || !R.aktuell) return;
+    const { k, w } = R.aktuell; entsperren();
+    mitPauseImHoeren(k.teil === "en" ? () => enVorlesen(k, false) : () => hilfeSprechen(k, w));
+  });
+}
+
+/* =====================================================================
+   Schlafenszeit: Nach ein paar Runden am Tag schläft das Einhorn
+   ===================================================================== */
+function tagText(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function heute() { const d = new Date(); d.setDate(d.getDate() + (TESTMODUS ? testTage : 0)); return tagText(d); }
+let testTage = 0;   // nur im Testmodus: „nächster Tag“
+function rundenHeute() { return S.tage[heute()] || 0; }
+function rundenFrei() { return S.geweckt && S.geweckt.tag === heute() ? Math.max(S.geweckt.bis, S.rundenLimit) : S.rundenLimit; }
+function schlaeft() { return S.rundenLimit > 0 && rundenHeute() >= rundenFrei(); }
+function rundeZaehlen() {
+  const t = heute(); S.tage[t] = (S.tage[t] || 0) + 1;
+  Object.keys(S.tage).sort().slice(0, -60).forEach((k) => delete S.tage[k]);
+  speichere();
+}
+function einhornWecken() { S.geweckt = { tag: heute(), bis: rundenHeute() + S.rundenLimit }; speichere(); }
+function schlaeftSagen() { einhornAnim($("#start-einhorn .einhorn"), "schnarchen", 1200); return Sprache.sprich(ersetze(SATZ.schlaeft)); }
+
+/* ---------- Abschluss des Tages: Suchauftrag, gähnen, schlafen ---------- */
+function suchauftrag() {
+  const karten = (R.gezeigt || []).filter(Boolean);
+  if (R.spiel === "en") {
+    const t = zufall(themen(karten.filter((k) => k.thema && SUCHAUFTRAEGE[k.thema]))) || zufall(Object.keys(SUCHAUFTRAEGE));
+    const a = SUCHAUFTRAEGE[t]; return a ? { sp: "en", satz: a.satz, bild: `<span class="nacht-bild">${esc(a.bild)}</span>` } : null;
+  }
+  const kann = (k) => k.typ === "buchstabe" && k.anker && suchBuchstabe(k) && Aufnahmen.hat("de", ABC_SATZ.suche(k));
+  const k = zufall(karten.filter(kann)) || zufall(BIBLIOTHEK.filter(kann));
+  return k ? { sp: "de", satz: ABC_SATZ.suche(k), bild: `<span class="nacht-bild buchstabe">${esc(grossForm(k.zeichen))}</span>` } : null;
+}
+async function tagesAbschluss() {
+  const box = $("#nacht"), a = suchauftrag();
+  const nr = ++EF.nr, gilt = () => EF.nr === nr && aktuellerScreen === "s-nacht";
+  zeige("s-nacht"); $("#s-nacht").classList.remove("dunkel");
+  if (a) {
+    box.innerHTML = `<div class="nacht-karte">${a.bild}<span class="nacht-haus">🔍🏠</span></div>
+      <button class="nacht-einhorn" aria-label="Nochmal hören">${einhornBildHTML("listen", krone())}</button>
+      <button class="knopf rund k-ja nacht-weiter unsichtbar" aria-label="Weiter"><span class="pfeil">▶</span></button>`;
+    const sprechen = () => { einhornAnim(box.querySelector(".einhorn"), "nicken", 2500); return Sprache.sprich(a.satz, { sprache: a.sp }); };
+    const weiter = new Promise((res) => { box.querySelector(".nacht-weiter").onclick = () => res(); setTimeout(res, 60000); });
+    box.querySelector(".nacht-einhorn").onclick = sprechen; box.querySelector(".nacht-karte").onclick = sprechen;
+    await warte(500); if (!gilt()) return;
+    await sprechen(); if (!gilt()) return;
+    box.querySelector(".nacht-weiter").classList.remove("unsichtbar");
+    await weiter; if (!gilt()) return;
+    Sprache.stop();
+  }
+  $("#s-nacht").classList.add("dunkel");
+  box.innerHTML = `<div class="nacht-mond">🌙</div><div class="nacht-einhorn gross">${einhornBildHTML("smile", "gaehnt" + krone())}</div>`;
+  await warte(900); if (!gilt()) return;
+  await Promise.all([Sprache.sprich(ersetze(SATZ.muede)), warte(2500)]); if (!gilt()) return;
+  box.querySelector(".einhorn").classList.add("schlafend");
+  await Promise.race([warte(2600), tippWarten(box)]); if (!gilt()) return;
+  nachHause();
 }
 
 /* =====================================================================
@@ -2546,7 +2970,7 @@ async function zeigeSzene(erg, spiel) {
   timer.forEach(clearTimeout); Ton.melodienStopp();
   einhornAnim(u, "huepfen", 900);
   if (S.lobVorlesen) {
-    if (spiel === "en") await Sprache.sprich("Well done!", { sprache: "en", tempo: CONFIG.tempo.enWort });
+    if (spiel === "en") await Sprache.sprich("Well done!", { sprache: "en" });
     await Promise.race([Sprache.sprich(ersetze(zufall(CONFIG.szenenLob))), tippWarten(box)]);
     Sprache.stop();
   } else await warte(500);
@@ -2555,9 +2979,9 @@ async function zeigeSzene(erg, spiel) {
 /* =====================================================================
    Einhorn-Berg
    ===================================================================== */
-const BERG_PUNKTE = [[150, 528], [92, 452], [206, 386], [108, 318], [198, 250], [150, 162], [150, 54]];
+const BERG_PUNKTE = [[150, 512], [92, 452], [206, 386], [108, 318], [198, 250], [150, 162], [150, 54]];
 const BERG_SEGMENTE = [
-  "M150,528 C92,520 64,486 92,452",
+  "M150,512 C96,506 66,482 92,452",
   "M92,452 C120,418 214,428 206,386",
   "M206,386 C200,350 106,356 108,318",
   "M108,318 C110,282 202,290 198,250",
@@ -2577,9 +3001,9 @@ function bergSVG(id) {
     return `<g class="station" data-i="${i}" transform="translate(${x},${y})">
       <circle class="treffer" r="30" fill="transparent"/>
       <circle class="ring" r="19" fill="#fff" stroke="#C7B0EC" stroke-width="3.5"/>
-      <text y="7" text-anchor="middle" font-size="19">${s.symbol}</text>
-      <text class="label" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4A3A48" stroke="#fff" stroke-width="3.5" paint-order="stroke">${esc(s.name)}</text>
-      <g class="schloss" transform="translate(14,-14)"><circle r="9" fill="#fff" stroke="#C7B0EC" stroke-width="2"/><text y="4" text-anchor="middle" font-size="10">🔒</text></g></g>`;
+      <text class="symbol" y="7" text-anchor="middle" font-size="19">${s.symbol}</text>
+      <text class="schloss" y="7" text-anchor="middle" font-size="19">🔒</text>
+      <text class="label" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4A3A48" stroke="#fff" stroke-width="3.5" paint-order="stroke">${esc(s.name)}</text></g>`;
   }).join("");
   const farben = ["#F2A9BF", "#F6C99A", "#F3E39A", "#A8E2C0", "#9CCBF0", "#C7B0EC"];
   const regenbogen = farben.map((f, i) => { const r = 120 - i * 8; return `<path d="M${150 - r},132 A${r},${r} 0 0 1 ${150 + r},132" stroke="${f}" stroke-width="8" fill="none" opacity=".75"/>`; }).join("");
@@ -2601,7 +3025,7 @@ function bergSVG(id) {
     <path d="${BERG_SEGMENTE.join(" ").replace(/ M[\d.]+,[\d.]+/g, "")}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 13" opacity=".95"/>
     ${BERG_SEGMENTE.map((d, i) => `<path class="seg" data-i="${i}" d="${d}" fill="none" stroke="none"/>`).join("")}
     ${stationen}
-    <g class="reiter"><g transform="translate(-30,-50)">${einhornSVG("mit-rucksack" + krone()).replace('<svg class="einhorn', '<svg width="60" height="53" style="width:60px;height:53px" class="einhorn')}</g></g>
+    <g class="reiter"><g class="einhorn${krone()}"><g class="u-ganz"><svg x="-24" y="-54" width="48" height="60" viewBox="0 0 336 422" preserveAspectRatio="xMidYMax meet" overflow="visible"><image href="${EINHORN_POSEN.wave}" width="336" height="422"/>${S.trophaeen.kronen > 0 ? posenKrone("wave") : ""}</svg></g></g></g>
   </svg>`;
 }
 function bergPosition(svg, p) {
@@ -2621,7 +3045,19 @@ function bergReiterSetzen(svg, p) {
   const pos = bergPosition(svg, p);
   svg.querySelector(".reiter").setAttribute("transform", `translate(${pos.x.toFixed(1)},${pos.y.toFixed(1)})`);
   const idx = stationIndexFuer(p);
-  $$(".station", svg).forEach((s) => s.classList.toggle("erreicht", +s.dataset.i <= idx));
+  $$(".station", svg).forEach((s) => {
+    const i = +s.dataset.i, erreicht = i <= idx;
+    // Gerade erreicht (beim Hochlaufen): Schloss springt auf
+    if (erreicht && s.classList.contains("gesperrt") && svg.dataset.animiert === "1") schlossAufmachen(s);
+    s.classList.toggle("erreicht", erreicht);
+    s.classList.toggle("gesperrt", !erreicht);
+  });
+}
+function schlossAufmachen(st) {
+  const schloss = st.querySelector(".schloss"); if (schloss) schloss.textContent = "🔓";
+  st.classList.remove("aufschliessen"); void st.getBoundingClientRect(); st.classList.add("aufschliessen");
+  Ton.spiele("schloss");
+  setTimeout(() => { st.classList.remove("aufschliessen"); if (schloss) schloss.textContent = "🔒"; }, 1100);
 }
 function bergInfo(p) { $("#berg-info").textContent = `⭐ ${p} / ${bergZiel()}   ·   👑 ${S.trophaeen.kronen}`; }
 function bergAnsehen() {
@@ -2631,12 +3067,11 @@ function bergAnsehen() {
   bergReiterSetzen(svg, S.berg.punkte); bergInfo(S.berg.punkte);
   $("#berg-knoepfe").classList.add("versteckt");
   stationenAntippbar(svg);
-  if (S.knoepfeAnsagen) Sprache.sprich(CONFIG.stationen[stationIndexFuer(S.berg.punkte)].satz);
 }
 /* ---------- Stationen nochmal ansehen ----------
-   Erreichte Stationen spielen ihre Szene beim Antippen noch einmal ab.
-   Nach der ersten ganzen Bergtour sind alle Stationen frei. */
-function stationFrei(i) { return S.berg.touren > 0 || S.trophaeen.kronen > 0 || i <= stationIndexFuer(S.berg.punkte); }
+   Erreichte Stationen der laufenden Bergtour spielen ihre Szene beim Antippen noch einmal ab.
+   Jede neue Bergtour beginnt wieder mit Schlössern (Version 5). */
+function stationFrei(i) { return i <= stationIndexFuer(S.berg.punkte); }
 let stationSpieltGerade = false;
 function stationenAntippbar(svg) {
   if (!svg) return;
@@ -2663,11 +3098,12 @@ function animiereReiter(svg, von, bis) {
     const dauer = WENIG_BEWEGUNG ? 50 : Math.max(900, Math.min(3200, (bis - von) * 700));
     const reiter = svg.querySelector(".reiter .einhorn");
     einhornAnim(reiter, "galopp");
+    svg.dataset.animiert = "1";
     const t0 = performance.now();
     const schritt = (t) => {
       const a = Math.min(1, (t - t0) / dauer), e = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
       bergReiterSetzen(svg, von + (bis - von) * e);
-      if (a < 1) requestAnimationFrame(schritt); else { einhornAnim(reiter, null); res(); }
+      if (a < 1) requestAnimationFrame(schritt); else { einhornAnim(reiter, null); svg.dataset.animiert = ""; res(); }
     };
     requestAnimationFrame(schritt);
   });
@@ -2817,6 +3253,8 @@ async function bergNachRunde(alt, plus, krone) {
     const sp = CONFIG.stationen[i].punkte;
     if (sp > alt && sp <= ende) {
       await animiereReiter(svg, p, sp); p = sp; bergInfo(p);
+      // Das Schloss springt gerade auf – kurz zuschauen lassen, dann die Szene
+      await warte(WENIG_BEWEGUNG ? 300 : 1150);
       const st = svg.querySelector(`.station[data-i="${i}"]`); if (st) { st.classList.add("puls"); }
       if (i === CONFIG.stationen.length - 1) await zielFeiern(); else await stationFeiern(i);
     }
@@ -2829,14 +3267,20 @@ async function bergNachRunde(alt, plus, krone) {
     if (S.berg.punkte > 0) { await warte(400); await animiereReiter(neuSvg, 0, S.berg.punkte); }
     bergInfo(S.berg.punkte);
   }
+  // Letzte Runde des Tages: Suchauftrag, dann schläft das Einhorn
+  if (schlaeft() && !(TESTMODUS && R.test)) {
+    await warte(WENIG_BEWEGUNG ? 600 : 1400);
+    if (aktuellerScreen === "s-berg") await tagesAbschluss();
+    return;
+  }
   $("#berg-knoepfe").classList.remove("versteckt");
   stationenAntippbar($("#berg-gross svg"));
 }
 function bergEinrichten() {
   $("#berg-nochmal").onclick = () => {
-    if (TESTMODUS && R.test) { R.test = false; return stufenwahl(R.spiel); }
-    if (R.training && trainingsKarten(R.spiel).length) starteRunde(R.spiel, S.stufe[R.spiel], true);
-    else starteRunde(R.spiel, R.training ? S.stufe[R.spiel] : R.stufe, false);
+    if (TESTMODUS && R.test) { R.test = false; return nachHause(); }
+    if (schlaeft()) return nachHause();
+    starteRunde(R.spiel, S.stufe[R.spiel], R.training && trainingsKarten(R.spiel).length > 0);
   };
 }
 
@@ -2846,11 +3290,11 @@ function bergEinrichten() {
 function regalZeichnen() {
   const T = S.trophaeen;
   const faecher = [
-    { svg: medailleSVG("gold", 1), n: T.gold, was: "Goldmedaillen", sag: (n) => `${n} ${n === 1 ? "Goldmedaille" : "Goldmedaillen"}` },
-    { svg: medailleSVG("silber", 2), n: T.silber, was: "Silbermedaillen", sag: (n) => `${n} ${n === 1 ? "Silbermedaille" : "Silbermedaillen"}` },
-    { svg: medailleSVG("bronze", 3), n: T.bronze, was: "Bronzemedaillen", sag: (n) => `${n} ${n === 1 ? "Bronzemedaille" : "Bronzemedaillen"}` },
-    { svg: blumeSVG(), n: T.blumen, was: "Wiesenblumen", sag: (n) => `${n} ${n === 1 ? "Wiesenblume" : "Wiesenblumen"}` },
-    { svg: kroneSVG(), n: T.kronen, was: "Kronen", sag: (n) => `${n} ${n === 1 ? "Krone" : "Kronen"}` }
+    { svg: medailleSVG("gold", 1), n: T.gold, was: "Goldmedaillen" },
+    { svg: medailleSVG("silber", 2), n: T.silber, was: "Silbermedaillen" },
+    { svg: medailleSVG("bronze", 3), n: T.bronze, was: "Bronzemedaillen" },
+    { svg: blumeSVG(), n: T.blumen, was: "Wiesenblumen" },
+    { svg: kroneSVG(), n: T.kronen, was: "Kronen" }
   ];
   $("#regal-einhorn").innerHTML = einhornBildHTML("jump", "mit-medaille" + krone());
   const pokal = $("#regal-pokal-icon"); if (pokal) { pokal.classList.remove("pokal-win"); void pokal.offsetWidth; pokal.classList.add("pokal-win"); }
@@ -2858,49 +3302,96 @@ function regalZeichnen() {
   faecher.forEach((f) => {
     const b = document.createElement("button"); b.className = "fach"; b.dataset.harfe = "";
     b.innerHTML = `${f.svg}<span class="anzahl">${f.n}</span><span class="was">${f.was}</span>`;
-    b.onclick = () => {
-      b.classList.remove("hops"); void b.offsetWidth; b.classList.add("hops");
-      if (S.knoepfeAnsagen) Sprache.sprich(`Du hast ${f.sag(f.n)}!`);
-    };
+    b.onclick = () => { b.classList.remove("hops"); void b.offsetWidth; b.classList.add("hops"); };
     box.appendChild(b);
   });
 }
 
 /* =====================================================================
-   Einstellungen (für Erwachsene)
+   Elternmenü
    ===================================================================== */
 const einstFilter = { spiel: "abc", typ: "alle", stufe: "alle" };
 function schalterHTML(id, an, aus = false) {
   return `<span class="schalter"><input type="checkbox" id="${id}" ${an ? "checked" : ""} ${aus ? "disabled" : ""}><span></span></span>`;
 }
-function reglerHTML(id, wert, min, max, schritt) {
-  return `<input class="regler" type="range" id="${id}" min="${min}" max="${max}" step="${schritt}" value="${wert}">`;
-}
 const EINST_SEITEN = [
-  { id: "spiel", icon: "🎮", titel: "Spiel", text: "Einhorn & Kind, Spracherkennung, Ansagen" },
-  { id: "sounds", icon: "🔊", titel: "Sounds & Stimmen", text: "Vorlesestimmen mit Hörprobe, Töne, Musik" },
-  { id: "bibliothek", icon: "📚", titel: "Bibliothek", text: "Inhaltsdateien, alle Karten, Fotos, neue Karten" },
+  { id: "stand", icon: "🌱", titel: "Was kann sie schon?", text: "Buchstaben und Wörter auf einen Blick" },
+  { id: "spiel", icon: "🎮", titel: "Spiel", text: "Schlafenszeit, Nachsprechen, Namen, Spracherkennung" },
+  { id: "sounds", icon: "🔊", titel: "Töne & Stimmen", text: "Fehlende Aufnahmen einsprechen, Töne, Musik" },
+  { id: "bibliothek", icon: "📚", titel: "Bibliothek", text: "Alle Karten, Fotos, neue Karten" },
   { id: "fortschritt", icon: "⛰️", titel: "Fortschritt", text: "Berg, Einhorntraining, Trophäen" },
   { id: "sichern", icon: "💾", titel: "Sichern & Neu anfangen", text: "Sicherung, Einhorn neu kennenlernen, alles zurücksetzen" }
 ];
 let einstSeite = "start";
 function einstellungenZeichnen(seite = einstSeite) {
-  einstSeite = seite;
+  einstSeite = seite; Mikro.abbrechen();
   const box = $("#einst-inhalt"); box.scrollTop = 0;
   const info = EINST_SEITEN.find((s) => s.id === seite);
-  const et = $("#einst-titel"); if (info) et.textContent = `${info.icon} ${info.titel}`; else et.innerHTML = `<img class="ui-icon" src="./assets/images/icon-settings.webp" alt=""> Einstellungen`;
+  const et = $("#einst-titel"); if (info) et.textContent = `${info.icon} ${info.titel}`; else et.innerHTML = `<img class="ui-icon" src="./assets/images/icon-settings.webp" alt=""> Elternmenü`;
   $("#einst-zurueck").style.visibility = seite === "start" ? "hidden" : "visible";
+  if (seite === "stand") return einstStand(box);
   if (seite === "spiel") return einstSpiel(box);
   if (seite === "sounds") return einstSounds(box);
   if (seite === "bibliothek") return einstBibliothek(box);
   if (seite === "fortschritt") return einstFortschritt(box);
   if (seite === "sichern") return einstSichern(box);
-  box.innerHTML = `<div class="einst-kacheln">${EINST_SEITEN.map((s) => `
-      <button class="einst-kachel" data-seite="${s.id}"><span class="ek-icon">${s.icon}</span><span class="ek-titel">${s.titel}</span><span class="ek-text">${s.text}</span></button>`).join("")}
+  const fehlt = Aufnahmen.liste.length ? fehlendeTexte().filter((t) => !t.eigen).length : 0, sich = sicherungsStand();
+  box.innerHTML = `${schlaeft() ? `<div class="einst-hinweis">😴 <span>Das Einhorn schläft bis morgen.</span><button class="e-knopf" id="e-wecken-start">Einhorn wecken</button></div>` : ""}
+    ${sich.faellig ? `<div class="einst-hinweis">💾 <span>${esc(sich.text)}</span><button class="e-knopf" id="e-sichern-start">Jetzt sichern</button></div>` : ""}
+    <div class="einst-kacheln">${EINST_SEITEN.map((s) => `
+      <button class="einst-kachel" data-seite="${s.id}"><span class="ek-icon">${s.icon}</span><span class="ek-titel">${s.titel}${s.id === "sounds" && fehlt ? ` <span class="badge">${fehlt} fehlen</span>` : ""}</span><span class="ek-text">${s.text}</span></button>`).join("")}
     </div>
     <p class="datenschutz">🔒 Keine Daten verlassen das Gerät (außer bei eingeschalteter Spracherkennung).</p>
-    <p class="version">${esc(APP_VERSION)}${IST_HOMESCREEN ? " · Home-Bildschirm-App" : ""}</p>`;
+    <p class="version">${esc(APP_VERSION)}${IST_HOMESCREEN ? " · Home-Bildschirm-App" : ""} · Stimmen: ElevenLabs</p>`;
   $$(".einst-kachel", box).forEach((b) => b.onclick = () => einstellungenZeichnen(b.dataset.seite));
+  const w = $("#e-wecken-start"); if (w) w.onclick = () => { einhornWecken(); einstellungenZeichnen("start"); hinweis("Das Einhorn ist wieder wach."); };
+  const s = $("#e-sichern-start"); if (s) s.onclick = async () => { await exportieren(); einstellungenZeichnen("start"); };
+}
+
+/* ---------- Was kann sie schon? ---------- */
+function lernStand(k) {
+  const st = S.statistik[k.id];
+  if (!st || !st.n) return "neu";
+  return st.l.length >= 3 && st.l.every((x) => x) ? "sicher" : "uebt";
+}
+const STAND_BILD = { sicher: ["✓", "sicher"], uebt: ["●", "übt noch"], neu: ["", "neu"] };
+function rundenLetzteTage(n) {
+  let summe = 0; const d = new Date(heute() + "T12:00:00");
+  for (let i = 0; i < n; i++) { summe += S.tage[tagText(d)] || 0; d.setDate(d.getDate() - 1); }
+  return summe;
+}
+function schwersteKarten() {
+  return BIBLIOTHEK.filter((k) => (k.anker || k.thema) && lernStand(k) === "uebt" && S.statistik[k.id].l.some((x) => !x)).map((k) => {
+    const st = S.statistik[k.id]; return { k, wert: st.l.filter(Boolean).length / st.l.length + st.t / st.n };
+  }).sort((a, b) => a.wert - b.wert).slice(0, 3).map((x) => x.k);
+}
+function einstStand(box) {
+  const abc = BIBLIOTHEK.filter((k) => k.teil === "de" && k.anker), en = BIBLIOTHEK.filter((k) => k.teil === "en" && k.thema);
+  const spielbar = new Set(einfachKarten("abc").map((k) => k.id));
+  const feld = (k, gross, klein) => {
+    const s = lernStand(k), stumm = k.teil === "de" && !spielbar.has(k.id);
+    return `<div class="lk ${s}"><span class="lk-gross">${gross}</span><span class="lk-klein">${klein}</span><span class="lk-stand" aria-label="${STAND_BILD[s][1]}">${stumm ? "🎙️" : STAND_BILD[s][0]}</span></div>`;
+  };
+  const name = (k) => (k.teil === "de" ? `<b class="lk-b">${esc(grossForm(k.zeichen))}</b> wie ${esc(k.anker)}` : `${esc(k.bild)} ${esc(k.text)}`);
+  const zahl = (l) => l.filter((k) => lernStand(k) === "sicher").length, schwer = schwersteKarten();
+  const ohneTon = abc.filter((k) => istAktiv(k) && !spielbar.has(k.id));
+  box.innerHTML = `
+  <div class="abschnitt"><div class="zahlen">
+      <div><b>${rundenHeute()}</b><span>${rundenHeute() === 1 ? "Runde" : "Runden"} heute</span></div>
+      <div><b>${rundenLetzteTage(7)}</b><span>${rundenLetzteTage(7) === 1 ? "Runde" : "Runden"} in 7 Tagen</span></div>
+      <div class="breit"><b class="text">${schwer.length ? schwer.map(name).join("<br>") : "–"}</b><span>fällt gerade am schwersten</span></div>
+    </div>
+    <p class="info legende"><span class="lk-mini sicher">✓</span> sicher: die letzten drei Aufgaben beim ersten Tipp gelöst · <span class="lk-mini uebt">●</span> übt noch · <span class="lk-mini neu"></span> neu</p>
+  </div>
+  <div class="abschnitt"><h3>🔤 Buchstaben <span class="info">${zahl(abc)} von ${abc.length} sicher</span></h3>
+    <div class="lk-gitter">${abc.map((k) => feld(k, `<span class="lk-b">${esc(grossForm(k.zeichen))}</span>`, esc(k.anker))).join("")}</div>
+    ${ohneTon.length && Aufnahmen.liste.length ? `<p class="info">🎙️ ${ohneTon.map((k) => esc(grossForm(k.zeichen))).join(", ")}: Der Laut fehlt noch als Aufnahme und kommt deshalb im Spiel nicht vor. Ihr könnt ihn selbst einsprechen. <button class="e-knopf" id="e-zu-toenen">Zu den Aufnahmen</button></p>` : ""}
+  </div>
+  <div class="abschnitt"><h3>🇬🇧 Englische Wörter <span class="info">${zahl(en)} von ${en.length} sicher</span></h3>
+    ${themen(en).map((t) => `<h4>${esc(THEMA_NAME[t] || t)}</h4><div class="lk-gitter">${en.filter((k) => k.thema === t).map((k) => feld(k, esc(k.bild), esc(k.text))).join("")}</div>`).join("")}
+  </div>
+  <p class="info">Gezählt wird nur die Stufe Einfach.</p>`;
+  const z = $("#e-zu-toenen"); if (z) z.onclick = () => einstellungenZeichnen("sounds");
 }
 
 /* ---------- Spiel ---------- */
@@ -2911,31 +3402,49 @@ const SR_HINWEIS = {
   fehlt: "Dieser Browser kann keine Spracherkennung. Auf iPad und iPhone funktioniert sie in Safari."
 };
 function einstSpiel(box) {
-  const st = srStatus();
+  const st = srStatus(), wach = S.rundenLimit === 0 ? "Das Einhorn schläft nie ein." : schlaeft() ? "Das Einhorn schläft bis morgen." : `Heute gespielt: ${rundenHeute()} von ${rundenFrei()} Runden.`;
   box.innerHTML = `
-  <div class="abschnitt"><h3>🦄 Einhorn &amp; Kind</h3>
-    <div class="reihe"><label class="titel-l" for="e-einhorn">Name des Einhorns</label><input class="feld" id="e-einhorn" maxlength="16" value="${esc(S.einhornName)}"></div>
-    <div class="reihe"><label class="titel-l" for="e-kind">Name des Kindes (optional, für „My name is …“)</label><input class="feld" id="e-kind" maxlength="20" value="${esc(S.kindName)}"></div>
-    <div class="reihe"><button class="e-knopf" id="e-kennenlernen">🦄 Einhorn neu kennenlernen</button><span class="info">Die Namensgebung vom ersten Start noch einmal erleben. Spielstand und Einstellungen bleiben.</span></div>
+  <div class="abschnitt"><h3>😴 Schlafenszeit</h3>
+    <div class="reihe"><label class="titel-l" for="e-limit">Runden bis zur Schlafenszeit</label><select class="feld" id="e-limit">${[1, 2, 3, 4, 5, 0].map((n) => `<option value="${n}" ${n === S.rundenLimit ? "selected" : ""}>${n || "aus"}</option>`).join("")}</select></div>
+    <div class="reihe"><span class="titel-l">${wach}</span>${schlaeft() ? `<button class="e-knopf gruen" id="e-wecken">Einhorn wecken</button>` : ""}</div>
+    <p class="info">Danach schläft das Einhorn bis zum nächsten Tag. „Einhorn wecken“ gibt für heute noch einmal dieselbe Zahl an Runden frei. Berg und Trophäen bleiben offen.</p>
   </div>
-  <div class="abschnitt"><h3>🎤 Spracherkennung</h3>
+  <div class="abschnitt"><h3>🎤 Nachsprechen im Spiel English</h3>
+    <div class="reihe"><label class="titel-l" for="e-nach">Kind aufnehmen und einmal abspielen</label>${schalterHTML("e-nach", S.nachsprechen)}</div>
+    <div class="reihe"><button class="e-knopf" id="e-mikro-test">🎤 Mikrofon erlauben und testen</button><span class="info" id="e-mikro-erg"></span></div>
+    <p class="info">Die Aufnahme bleibt im Arbeitsspeicher, wird nicht bewertet und danach gelöscht. Damit Safari nicht jedes Mal fragt: in der Adresszeile auf das Seitenmenü tippen, dann Website-Einstellungen › Mikrofon › Erlauben. Ausgeschaltet oder ohne Mikrofon wartet das Einhorn einfach kurz, damit euer Kind sprechen kann.</p>
+  </div>
+  <div class="abschnitt"><h3>🦄 Einhorn &amp; Kind</h3>
+    <div class="reihe"><label class="titel-l" for="e-einhorn">Name des Einhorns</label><select class="feld" id="e-einhorn">${namensListe().map((n) => `<option ${n === S.einhornName ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
+    <div class="reihe"><label class="titel-l" for="e-kind">Name des Kindes (optional, für „My name is …“)</label><input class="feld" id="e-kind" maxlength="20" value="${esc(S.kindName)}"></div>
+    <p class="info" id="e-kind-info"></p>
+    <div class="reihe"><button class="e-knopf" id="e-kennenlernen">🦄 Einhorn neu kennenlernen</button><span class="info">Die Namensgebung vom ersten Start noch einmal erleben. Spielstand und Einstellungen bleiben.</span></div>
+    <div class="reihe"><label class="titel-l" for="e-lob">Lob vorlesen („Super!“, „Toll geübt!“ …)</label>${schalterHTML("e-lob", S.lobVorlesen)}</div>
+  </div>
+  <div class="abschnitt"><h3>🗣️ Spracherkennung (nur Mittel und Schwer)</h3>
     <p class="status ${st.ok ? "ok" : "warn"}">${st.ok ? "✅ Auf diesem Gerät verfügbar." : "⚠️ " + esc(SR_HINWEIS[st.grund])}</p>
     <div class="reihe"><label class="titel-l" for="e-sr">Spracherkennung benutzen</label>${schalterHTML("e-sr", S.spracherkennung && st.ok, !st.ok)}</div>
-    ${st.ok ? `<div class="reihe"><button class="e-knopf" id="e-sr-test">🎤 Mikrofon testen</button><span class="info" id="e-sr-ergebnis">Tippe und sag z. B. „Maus“.</span></div>` : ""}
+    ${st.ok ? `<div class="reihe"><button class="e-knopf" id="e-sr-test">🎤 Spracherkennung testen</button><span class="info" id="e-sr-ergebnis">Tippe und sag z. B. „Maus“.</span></div>` : ""}
     <p class="info">Safari schickt die Sprachaufnahmen zur Auswertung an Apple. Alle anderen Daten bleiben auf diesem Gerät.</p>
     <p class="info">Startet sie nicht: in den iPad-Einstellungen unter Allgemein › Tastatur die Diktierfunktion einschalten und Safari das Mikrofon erlauben.</p>
-  </div>
-  <div class="abschnitt"><h3>🗣️ Ansagen</h3>
-    <div class="reihe"><label class="titel-l" for="e-lob">Lob vorlesen („Super!“, „Toll geübt!“ …)</label>${schalterHTML("e-lob", S.lobVorlesen)}</div>
-    <div class="reihe"><label class="titel-l" for="e-ansage">Knöpfe sagen beim Antippen, was sie tun</label>${schalterHTML("e-ansage", S.knoepfeAnsagen)}</div>
-    <p class="info">Ausgeschaltet (empfohlen) klingen Menü-Knöpfe, Trophäen und der Berg nur mit dezenten Harfentönen. Im Spiel liest die App weiter die Bildwörter und englischen Wörter vor.</p>
   </div>`;
-  $("#e-einhorn").onchange = (e) => { const n = e.target.value.trim(); if (n) { S.einhornName = n; speichere(); } else e.target.value = S.einhornName; };
-  $("#e-kind").onchange = (e) => { S.kindName = e.target.value.trim(); speichere(); };
+  $("#e-limit").onchange = (e) => { S.rundenLimit = +e.target.value; speichere(); einstellungenZeichnen("spiel"); };
+  const w = $("#e-wecken"); if (w) w.onclick = () => { einhornWecken(); einstellungenZeichnen("spiel"); hinweis("Das Einhorn ist wieder wach."); };
+  $("#e-nach").onchange = (e) => { S.nachsprechen = e.target.checked; speichere(); };
+  $("#e-mikro-test").onclick = async (e) => {
+    entsperren(); Sprache.stop(); const b = e.currentTarget, aus = $("#e-mikro-erg"); b.disabled = true; aus.textContent = "Gleich geht es los …";
+    const r = await Mikro.aufnehmen(4000, { beiStart: () => { aus.textContent = "Sprich jetzt …"; } });
+    b.disabled = false;
+    if (r.puffer) { aus.textContent = "✅ Aufgenommen – das ist zu hören:"; await warte(250); await Aufnahmen.spielePuffer(r.puffer); }
+    else aus.textContent = r.leise ? "Nichts gehört – bitte näher ans iPad." : mikroFehler(r.fehler);
+  };
+  const kindInfo = () => { const k = alleKarten().find((x) => x.brauchtName); $("#e-kind-info").textContent = S.kindName && k && !Aufnahmen.hat("en", ersetze(k.text)) ? `„${ersetze(k.text)}“ kommt erst dran, wenn ihr den Satz unter „Töne & Stimmen“ eingesprochen habt.` : ""; };
+  kindInfo();
+  $("#e-einhorn").onchange = (e) => { const n = gueltigerName(e.target.value); if (n) { S.einhornName = n; speichere(); entsperren(); Sprache.stop(); Sprache.sprich(ersetze("Ich bin {einhorn}!")); } };
+  $("#e-kind").onchange = (e) => { S.kindName = e.target.value.trim(); speichere(); kindInfo(); };
   $("#e-kennenlernen").onclick = einhornNeuKennenlernen;
   $("#e-sr").onchange = (e) => { S.spracherkennung = e.target.checked; speichere(); };
   $("#e-lob").onchange = (e) => { S.lobVorlesen = e.target.checked; speichere(); };
-  $("#e-ansage").onchange = (e) => { S.knoepfeAnsagen = e.target.checked; speichere(); };
   const test = $("#e-sr-test");
   if (test) test.onclick = async () => {
     entsperren(); Sprache.stop();
@@ -2947,69 +3456,60 @@ function einstSpiel(box) {
     else aus.textContent = "✅ Verstanden: " + Array.from(new Set(r.texte)).slice(-3).join(" | ");
   };
 }
-
-/* ---------- Sounds & Stimmen ---------- */
-function stimmenInfo(v) {
-  const n = (v.name + " " + v.voiceURI).toLowerCase();
-  const q = NEUHEITS_STIMMEN.test(n) ? "roboter" : /premium/.test(n) ? "premium" : /enhanced|erweitert|verbessert|neural|natural/.test(n) ? "erweitert" : "standard";
-  const w = /anna|petra|helena|marlene|vicki|katja|steffi|kate|serena|martha|stephanie|moira|karen|samantha|tessa|fiona|catherine|susan|allison|ava|zoe|nora|sandy|shelley|grandma|flo\b/.test(n);
-  const m = /markus|martin|yannick|viktor|daniel|arthur|oliver|alex|tom\b|aaron|fred|rocko|eddy|reed|grandpa|ralph|albert|jamie/.test(n);
-  return { q, g: w ? "weiblich" : m ? "männlich" : "" };
+function mikroFehler(f) {
+  if (f === "NotAllowedError" || f === "SecurityError") return "Mikrofon nicht erlaubt. In Safari im Seitenmenü der Adresszeile unter Website-Einstellungen das Mikrofon erlauben.";
+  if (f === "NotFoundError" || f === "fehlt") return "Auf diesem Gerät ist kein Mikrofon nutzbar.";
+  if (f === "abbruch") return "";
+  return "Die Aufnahme hat nicht geklappt – bitte noch einmal versuchen.";
 }
-const QUALI_TEXT = { premium: "⭐ Premium", erweitert: "✨ Erweitert", standard: "Standard", roboter: "🤖 klingt künstlich" };
+
+/* ---------- Texte selbst einsprechen ---------- */
+function tonZeileHTML(t, i) {
+  return `<div class="ton-zeile" data-i="${i}"><div class="ton-text"><b>${t.sp === "en" ? "🇬🇧 " : ""}${esc(t.text)}</b>${t.wofuer ? `<span class="info">${esc(t.wofuer)}</span>` : ""}</div>
+    <div class="ton-akt"><button class="e-knopf" data-t="auf">🎙️ Aufnehmen</button><button class="e-knopf" data-t="hoer">▶︎</button><button class="e-knopf warn" data-t="weg" ${t.eigen ? "" : "disabled"}>🗑️</button></div></div>`;
+}
+function tonZeilenEinrichten(box, texte, nachher) {
+  $$(".ton-zeile", box).forEach((z) => {
+    const t = texte[+z.dataset.i], kn = (a) => z.querySelector(`[data-t="${a}"]`);
+    const stand = () => { t.eigen = EigeneToene.hat(t.sp, t.text); kn("hoer").disabled = !Aufnahmen.hat(t.sp, t.text); kn("weg").disabled = !t.eigen; z.classList.toggle("fertig", t.eigen); };
+    stand();
+    kn("auf").onclick = async () => {
+      if (Mikro.an) { Mikro.fertig(); return; }
+      entsperren(); Sprache.stop(); const b = kn("auf");
+      b.textContent = "… gleich"; b.classList.add("laeuft");
+      const r = await Mikro.aufnehmen(9000, { stilleMs: 1300, beiStart: () => { b.textContent = "⏹ Fertig"; } });
+      b.classList.remove("laeuft"); b.textContent = "🎙️ Aufnehmen";
+      if (!r.puffer) { const m = r.leise ? "Nichts gehört – bitte näher ans iPad." : mikroFehler(r.fehler); if (m) hinweis(m, 4500); return; }
+      if (!(await EigeneToene.speichern(t.sp, t.text, await wavBlob(r.puffer)))) { hinweis("Die Aufnahme konnte nicht gespeichert werden."); return; }
+      stand(); if (nachher) nachher();
+      await warte(250); Sprache.sprich(t.text, { sprache: t.sp });
+    };
+    kn("hoer").onclick = () => { entsperren(); Sprache.sprich(t.text, { sprache: t.sp }); };
+    kn("weg").onclick = async () => { Sprache.stop(); await EigeneToene.loeschen(t.sp, t.text); stand(); if (nachher) nachher(); };
+  });
+}
+
+/* ---------- Töne & Stimmen ---------- */
 function einstSounds(box) {
-  const stimmBlock = (sp, titel) => `
-    <div class="reihe"><label class="titel-l" for="e-stimme-${sp}">${titel}</label><select class="feld" id="e-stimme-${sp}"></select><button class="e-knopf" id="e-probe-${sp}">▶︎ Hörprobe</button></div>
-    <div class="reihe"><label class="titel-l" for="e-tempo-${sp}">Tempo</label>${reglerHTML("e-tempo-" + sp, sp === "de" ? S.stimmeDeTempo : S.stimmeEnTempo, 0.7, 1.25, 0.05)}</div>
-    <div class="reihe"><label class="titel-l" for="e-hoehe-${sp}">Stimmhöhe</label>${reglerHTML("e-hoehe-" + sp, sp === "de" ? S.stimmeDeHoehe : S.stimmeEnHoehe, 0.8, 1.4, 0.05)}</div>`;
-  const aufnahmeBlock = (sp) => {
-    const l = Aufnahmen.vonSprache(sp); if (!l.length) return "";
-    const w = (sp === "en" ? S.aufnahmeEn : S.aufnahmeDe), aktiv = Aufnahmen.gewaehlt(sp);
-    const zeile = (wert, titel, info, an, probe) => `<div class="reihe aufn-reihe"><label class="aufn-wahl"><input type="radio" name="aufn-${sp}" value="${esc(wert)}" ${an ? "checked" : ""}><span><b>${esc(titel)}</b>${info ? ` <span class="info">${esc(info)}</span>` : ""}</span></label>${probe ? `<button class="e-knopf" data-aprobe="${esc(wert)}">▶︎ Hörprobe</button>` : ""}</div>`;
-    return `<p class="info">Aufgenommene Stimmen (klingen natürlicher, funktionieren offline):</p>`
-      + l.map((v) => zeile(v.id, v.name, v.info || "", aktiv && aktiv.id === v.id, true)).join("")
-      + zeile("ipad", "Nur iPad-Stimme", "", w === "ipad", false)
-      + `<p class="info">Alles, was nicht aufgenommen ist (neue Wörter, andere Namen), spricht die iPad-Stimme unten.</p>`;
-  };
-  const ipadTitel = (sp) => Aufnahmen.vonSprache(sp).length ? "iPad-Stimme (Ersatz)" : (sp === "en" ? "Stimme (britisch zuerst)" : "Stimme");
+  const geladen = Aufnahmen.liste.length > 0, texte = geladen ? fehlendeTexte() : [];
+  // Zuerst die Laute, die ein Buchstabe zum Mitspielen braucht
+  const istLaut = (t) => (t.sp === "de" && /(.)\1\1/i.test(t.text) ? 0 : 1);
+  texte.sort((a, b) => istLaut(a) - istLaut(b));
+  const zeile = () => { const n = texte.filter((t) => !t.eigen).length; return n ? `${n} ${n === 1 ? "Text hat" : "Texte haben"} noch keine Aufnahme. Dort bleibt die App stumm.` : "Alle Texte haben eine Aufnahme."; };
   box.innerHTML = `
-  <div class="abschnitt"><h3>🇩🇪 Deutsche Vorlesestimme</h3>${aufnahmeBlock("de")}${stimmBlock("de", ipadTitel("de"))}</div>
-  <div class="abschnitt"><h3>🇬🇧 Englische Vorlesestimme</h3>${aufnahmeBlock("en")}${stimmBlock("en", ipadTitel("en"))}</div>
-  <div class="abschnitt"><h3>💡 Tipps zu den Stimmen</h3>
-    <p class="info">Die aufgenommenen Stimmen sind freie KI-Stimmen, die mit der App mitgeliefert werden (Dateien stimmen.json und stimme-….bin). Tempo und Stimmhöhe gelten nur für die iPad-Stimme.</p>
-    <p class="info">Safari kann auf dem iPad nur die vorinstallierten Apple-Stimmen benutzen; nachgeladene „Erweitert“- oder „Premium“-Stimmen sind für Web-Apps gesperrt (Einschränkung von Apple). Für die iPad-Stimme am besten „Automatisch“ wählen, alles mit „🤖“ meiden und Stimmhöhe bei 1,0 lassen.</p>
-    <div class="reihe"><button class="e-knopf" id="e-stimme-standard">↺ Tempo und Stimmhöhe auf Standard</button></div>
+  <div class="abschnitt"><h3>🎙️ Fehlende Aufnahmen</h3>
+    ${!geladen ? `<p class="status warn">⚠️ Die Stimmen sind noch nicht geladen. Beim ersten Öffnen braucht die App dafür Internet.</p>` : `<p class="status ${texte.some((t) => !t.eigen) ? "warn" : "ok"}" id="ton-stand">${zeile()}</p>`}
+    ${texte.length ? `<p class="info">Auf „Aufnehmen“ tippen und den Text sprechen, die Aufnahme endet von selbst. Laute bitte lang ziehen, also „Oooo“ wie in Oma. Die Aufnahmen bleiben auf diesem Gerät und gehen in die Sicherung.</p>${texte.map(tonZeileHTML).join("")}` : ""}
   </div>
   <div class="abschnitt"><h3>🎵 Töne &amp; Musik</h3>
     <div class="reihe"><label class="titel-l" for="e-toene">Töne, Melodien und Harfe</label>${schalterHTML("e-toene", S.toene)}</div>
     <div class="reihe"><span class="titel-l">Hörproben</span><button class="e-knopf" data-probe="jingle">🔔 Start-Jingle</button><button class="e-knopf" data-probe="harfe">✨ Harfe</button><button class="e-knopf" data-probe="gold">🥇 Belohnung</button><button class="e-knopf" data-probe="station">⛰️ Station</button></div>
     <div class="reihe"><label class="titel-l" for="e-musik">Sanfte Hintergrundmelodie</label>${schalterHTML("e-musik", S.musik)}</div>
+  </div>
+  <div class="abschnitt"><h3>💡 Zu den Stimmen</h3>
+    <p class="info">Eine deutsche und eine britische Stimme, aufgenommen mit ElevenLabs. Alles funktioniert offline.</p>
   </div>`;
-  stimmenListenFuellen();
-  $$('input[name^="aufn-"]', box).forEach((r) => r.onchange = () => {
-    const sp = r.name === "aufn-en" ? "en" : "de";
-    if (sp === "en") S.aufnahmeEn = r.value; else S.aufnahmeDe = r.value;
-    speichere(); const v = Aufnahmen.gewaehlt(sp); if (v) Aufnahmen.paket(v);
-  });
-  $$("[data-aprobe]", box).forEach((b) => b.onclick = () => {
-    entsperren(); Sprache.stop();
-    const v = Aufnahmen.liste.find((x) => x.id === b.dataset.aprobe); if (!v) return;
-    const texte = [v.probe, ersetze((CONFIG.einhornSaetze || [])[0] || ""), "Affe", "Hello! I am hungry."].filter(Boolean);
-    const t = texte.find((x) => Aufnahmen.eintrag(v, x));
-    if (t) Aufnahmen.spiele(v.sprache, t, {}, v).then((ok) => { if (!ok) hinweis("Die Stimme wird noch geladen – gleich nochmal tippen."); });
-  });
-  $("#e-stimme-de").onchange = (e) => { S.stimmeDe = e.target.value; speichere(); };
-  $("#e-stimme-en").onchange = (e) => { S.stimmeEn = e.target.value; speichere(); };
-  const probeDe = () => { entsperren(); Sprache.stop(); Sprache.sprichIpad(ersetze("Hallo! Ich bin {einhorn}. Maus, Mond und Milch.")); };
-  const probeEn = () => { entsperren(); Sprache.stop(); Sprache.sprichIpad("Hello! I am hungry. Water, please!", { sprache: "en", tempo: CONFIG.tempo.enSatz }); };
-  $("#e-probe-de").onclick = probeDe; $("#e-probe-en").onclick = probeEn;
-  const regler = (id, key, probe) => { const r = $(id); r.onchange = () => { S[key] = parseFloat(r.value); speichere(); probe(); }; };
-  regler("#e-tempo-de", "stimmeDeTempo", probeDe); regler("#e-hoehe-de", "stimmeDeHoehe", probeDe);
-  regler("#e-tempo-en", "stimmeEnTempo", probeEn); regler("#e-hoehe-en", "stimmeEnHoehe", probeEn);
-  $("#e-stimme-standard").onclick = () => {
-    S.stimmeDeTempo = 1; S.stimmeEnTempo = 1; S.stimmeDeHoehe = CONFIG.stimmhoehe; S.stimmeEnHoehe = CONFIG.stimmhoehe;
-    speichere(); einstellungenZeichnen("sounds"); probeDe();
-  };
+  tonZeilenEinrichten(box, texte, () => { const p = $("#ton-stand"); if (p) { p.textContent = zeile(); p.className = "status " + (texte.some((t) => !t.eigen) ? "warn" : "ok"); } });
   $$("[data-probe]", box).forEach((b) => b.onclick = () => {
     entsperren(); Sprache.stop(); Ton.melodienStopp();
     const name = b.dataset.probe;
@@ -3017,19 +3517,6 @@ function einstSounds(box) {
   });
   $("#e-toene").onchange = (e) => { S.toene = e.target.checked; speichere(); if (S.toene) { entsperren(); Ton.spiele("richtig"); } };
   $("#e-musik").onchange = (e) => { S.musik = e.target.checked; speichere(); if (S.musik) { entsperren(); Ton.musikStart(); } else Ton.musikStop(); };
-}
-function stimmenListenFuellen() {
-  const fuelle = (sel, sp, gewaehlt) => {
-    if (!sel) return;
-    const liste = Sprache.liste(sp);
-    const gut = liste.filter((v) => stimmenInfo(v).q !== "roboter"), roboter = liste.filter((v) => stimmenInfo(v).q === "roboter");
-    const opt = (v) => { const i = stimmenInfo(v); return `<option value="${esc(v.voiceURI)}" ${gewaehlt === v.voiceURI ? "selected" : ""}>${esc(v.name)}${i.g ? " (" + i.g + ")" : ""} – ${QUALI_TEXT[i.q]} · ${esc(v.lang)}</option>`; };
-    sel.innerHTML = `<option value="" ${!gewaehlt ? "selected" : ""}>Automatisch (empfohlen)</option>`
-      + (gut.length ? `<optgroup label="Stimmen">${gut.map(opt).join("")}</optgroup>` : "")
-      + (roboter.length ? `<optgroup label="Spaßstimmen (klingen künstlich)">${roboter.map(opt).join("")}</optgroup>` : "");
-  };
-  fuelle($("#e-stimme-de"), "de", S.stimmeDe);
-  fuelle($("#e-stimme-en"), "en", S.stimmeEn);
 }
 
 /* ---------- Bibliothek ---------- */
@@ -3071,10 +3558,20 @@ function einstFortschritt(box) {
 }
 
 /* ---------- Sichern ---------- */
+// Safari löscht den Speicher einer Seite nach sieben Tagen ohne Nutzung – darum die Erinnerung
+function sicherungsStand() {
+  const gespielt = Object.keys(S.tage).length > 0 || S.trophaeen.gold + S.trophaeen.silber + S.trophaeen.bronze + S.trophaeen.blumen > 0;
+  if (!S.letzteSicherung) return { faellig: gespielt, text: "Es gibt noch keine Sicherung vom Spielstand." };
+  const tage = Math.round((new Date(heute() + "T12:00:00") - new Date(S.letzteSicherung + "T12:00:00")) / 864e5);
+  const wann = tage <= 0 ? "heute" : tage === 1 ? "gestern" : `vor ${tage} Tagen`;
+  return { faellig: tage >= 7, text: `Letzte Sicherung: ${wann}${tage >= 7 ? ". Zeit für eine neue." : ` (${S.letzteSicherung.split("-").reverse().join(".")})`}` };
+}
+function sicherungGemacht() { S.letzteSicherung = heute(); speichere(); if (aktuellerScreen === "s-einst" && einstSeite === "sichern") einstellungenZeichnen("sichern"); }
 function einstSichern(box) {
   box.innerHTML = `
   <div class="abschnitt"><h3>💾 Sichern &amp; Wiederherstellen</h3>
-    <p class="info">Sichert Einstellungen, eigene Karten mit Fotos, Spielstand und Trophäen in einer Datei. Vor jedem Update empfehlenswert.</p>
+    <p class="status ${sicherungsStand().faellig ? "warn" : "ok"}">${esc(sicherungsStand().text)}</p>
+    <p class="info">Sichert Spielstand, Lernstand, Trophäen, Einstellungen, eigene Karten mit Fotos und eigene Aufnahmen in einer Datei. Safari löscht den Speicher einer Seite, die sieben Tage nicht geöffnet wurde. Deshalb einmal pro Woche und vor jedem Update sichern.</p>
     <div class="reihe"><button class="e-knopf gruen" id="e-export">Sicherung erstellen</button><button class="e-knopf" id="e-import">Sicherung laden</button></div>
   </div>
   <div class="abschnitt"><h3>🦄 Einhorn neu kennenlernen</h3>
@@ -3082,7 +3579,7 @@ function einstSichern(box) {
     <div class="reihe"><button class="e-knopf" id="e-kennenlernen2">Namensgebung starten</button></div>
   </div>
   <div class="abschnitt"><h3>↺ Alles zurücksetzen</h3>
-    <p class="info">Setzt die App auf den ersten Start zurück: Name des Einhorns und des Kindes, alle Einstellungen, Berg, Trophäen, Einhorntraining, ausgeblendete Karten sowie eigene Karten und Fotos werden gelöscht. Vorher am besten eine Sicherung erstellen.</p>
+    <p class="info">Setzt die App auf den ersten Start zurück: Name des Einhorns und des Kindes, alle Einstellungen, Berg, Trophäen, Einhorntraining, Lernstand, ausgeblendete Karten sowie eigene Karten, Fotos und Aufnahmen werden gelöscht. Vorher am besten eine Sicherung erstellen.</p>
     <div class="reihe"><button class="e-knopf warn" id="e-alles-reset">Alles zurücksetzen</button></div>
   </div>`;
   $("#e-export").onclick = exportieren;
@@ -3095,7 +3592,7 @@ async function einhornNeuKennenlernen() {
   introStart(true);
 }
 async function allesZuruecksetzen() {
-  if (!(await frage("Wirklich alles zurücksetzen? Name, Einstellungen, Berg, Trophäen, Einhorntraining und eigene Karten mit Fotos werden gelöscht.", "⚠️", false))) return;
+  if (!(await frage("Wirklich alles zurücksetzen? Name, Einstellungen, Berg, Trophäen, Lernstand, Einhorntraining, eigene Karten, Fotos und Aufnahmen werden gelöscht.", "⚠️", false))) return;
   if (!(await frage("Ganz sicher? Ohne Sicherung lässt sich das nicht rückgängig machen.", "⚠️", false))) return;
   Sprache.stop(); speichernGesperrt = true;
   try { localStorage.removeItem(SPEICHER_SCHLUESSEL); } catch (e) { }
@@ -3135,6 +3632,8 @@ async function kartenlisteZeichnen() {
     const fotoKeys = Object.keys(S.fotos).filter((x) => x.startsWith(k.id + "|"));
     let bild = k.teil === "en" ? k.bild : (k.woerter && k.woerter[0] ? k.woerter[0][1] : "");
     const fUrl = fotoKeys.length ? await fotoURL(fotoKeys[0]) : null;
+    // 🎙️ gibt es für Texte ohne mitgelieferte Aufnahme und für die Laute der Stufe Einfach (falls einer nicht gut klingt)
+    const ohneTon = !Aufnahmen.liste.length ? [] : texteEinerKarte(k).filter(([sp, t]) => k.anker || !Aufnahmen.imPaket(sp, t)).map(([sp, text]) => ({ sp, text, eigen: EigeneToene.hat(sp, text) }));
     z.innerHTML = `
       <div class="kz-bild">${fUrl ? `<img src="${fUrl}" alt="">` : esc(bild)}</div>
       <div class="kz-text"><div class="kz-titel">${esc(karteTitel(k))}<span class="badge">${STUFE_NAME[k.stufe] || ""}</span>${k.eigen ? '<span class="badge">eigene</span>' : ""}</div><div class="kz-unter">${esc(woerter)}</div></div>
@@ -3142,11 +3641,18 @@ async function kartenlisteZeichnen() {
         <button class="e-knopf" data-a="hilfe" title="Wort anhören">🔊</button>
         <button class="e-knopf" data-a="foto" title="Foto">📷</button>
         ${fotoKeys.length ? `<button class="e-knopf warn" data-a="fotoweg" title="Foto entfernen">🗑️📷</button>` : ""}
+        ${ohneTon.length ? `<button class="e-knopf" data-a="ton" title="Selbst einsprechen">🎙️${ohneTon.some((t) => !Aufnahmen.hat(t.sp, t.text)) ? "❗" : ""}</button>` : ""}
         ${k.eigen ? `<button class="e-knopf" data-a="bearbeiten">✏️</button>` : ""}
         <div><span class="mini-label">aktiv</span>${schalterHTML("akt-" + k.id, istAktiv(k))}</div>
       </div>`;
     z.querySelector(`#akt-${CSS.escape(k.id)}`).onchange = (e) => { if (e.target.checked) delete S.ausgeblendet[k.id]; else S.ausgeblendet[k.id] = true; speichere(); z.classList.toggle("aus", !e.target.checked); };
-    z.querySelector('[data-a="hilfe"]').onclick = () => { entsperren(); if (k.teil === "en") Sprache.sprich(ersetze(k.text), { sprache: "en", tempo: k.typ === "satz" ? CONFIG.tempo.enSatz : CONFIG.tempo.enWort }); else hilfeSprechen(k, 0); };
+    z.querySelector('[data-a="hilfe"]').onclick = () => { entsperren(); if (k.teil === "en") Sprache.sprich(ersetze(k.text), { sprache: "en" }); else if (k.anker) Sprache.sprich(ABC_SATZ.wie(k)); else hilfeSprechen(k, 0); };
+    const ton = z.querySelector('[data-a="ton"]');
+    if (ton) ton.onclick = () => {
+      const alt = z.nextElementSibling; if (alt && alt.classList.contains("kz-ton")) { alt.remove(); return; }
+      const t = document.createElement("div"); t.className = "kz-ton"; t.innerHTML = ohneTon.map((x, i) => tonZeileHTML(x, i)).join("");
+      z.after(t); tonZeilenEinrichten(t, ohneTon);
+    };
     z.querySelector('[data-a="foto"]').onclick = () => fotoFuerKarte(k);
     const weg = z.querySelector('[data-a="fotoweg"]');
     if (weg) weg.onclick = async () => { for (const key of fotoKeys) { await DB.del(key); delete S.fotos[key]; fotoCacheLeeren(key); } speichere(); kartenlisteZeichnen(); };
@@ -3197,11 +3703,12 @@ function formularZeichnen(karte) {
     <label><span id="n-bildwort-l">Bildwort (z. B. „Eimer“)</span><input class="feld" id="n-bildwort" value="${esc(bildwort || "")}"></label>
     <label>Bild: Emoji eingeben …<input class="feld" id="n-emoji" value="${esc(emoji || "")}" placeholder="z. B. 🪣"></label>
     <div class="reihe" style="border:none"><button class="e-knopf" id="n-foto">📷 … oder Foto wählen</button><span id="n-foto-info" class="info"></span></div>
-    <label>Stufe<select class="feld" id="n-stufe"><option value="E">Einfach</option><option value="M">Mittel</option><option value="S">Schwer</option></select></label>
+    <label>Stufe<select class="feld" id="n-stufe"><option value="M">Mittel</option><option value="S">Schwer</option></select></label>
+    <p class="info">Eigene Karten kommen auf Mittel und Schwer dran. Nach dem Speichern könnt ihr sie in der Kartenliste mit 🎙️ selbst einsprechen.</p>
     <label>Weitere akzeptierte Antworten (kommagetrennt, optional)<input class="feld" id="n-extra" value="${esc(extra.join(", "))}"></label>
     <div class="reihe" style="border:none"><button class="e-knopf gruen" id="n-speichern">💾 Speichern</button>
       ${karte ? `<button class="e-knopf" id="n-abbrechen">Abbrechen</button><button class="e-knopf warn" id="n-loeschen">🗑️ Karte löschen</button>` : ""}</div>`;
-  $("#n-typ").value = typWert; $("#n-stufe").value = k.stufe || "E";
+  $("#n-typ").value = typWert; $("#n-stufe").value = k.stufe === "S" ? "S" : "M";
   if (karte) $("#n-typ").disabled = true;
   const typAnpassen = () => {
     const en = ["wort", "satz"].includes($("#n-typ").value);
@@ -3250,11 +3757,11 @@ async function exportieren() {
   const blob = new Blob([JSON.stringify(daten)], { type: "application/json" });
   try {
     const datei = new File([blob], name, { type: "application/json" });
-    if (navigator.canShare && navigator.canShare({ files: [datei] })) { await navigator.share({ files: [datei], title: "Einhorn-ABC Sicherung" }); return; }
+    if (navigator.canShare && navigator.canShare({ files: [datei] })) { await navigator.share({ files: [datei], title: "Einhorn-ABC Sicherung" }); sicherungGemacht(); return; }
   } catch (e) { if (e && e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
-  hinweis("Sicherung erstellt");
+  sicherungGemacht(); hinweis("Sicherung erstellt");
 }
 function importieren() {
   const inp = $("#datei-import"); inp.value = "";
@@ -3263,9 +3770,9 @@ function importieren() {
     let daten; try { daten = JSON.parse(await f.text()); } catch (e) { hinweis("Die Datei ist keine gültige Sicherung."); return; }
     if (!daten || daten.app !== "einhorn-abc" || !daten.zustand) { hinweis("Die Datei ist keine Einhorn-ABC-Sicherung."); return; }
     if (!(await frage("Sicherung laden? Alle aktuellen Daten auf diesem Gerät werden ersetzt.", "💾", false))) return;
-    S = mischeZustand(standardZustand(), daten.zustand); zustandAktualisieren(daten.zustand); S.fotos = {};
-    await DB.leeren(); fotoCacheLeeren();
-    for (const [key, url] of Object.entries(daten.fotos || {})) { try { await DB.put(key, await dataURLZuBlob(url)); S.fotos[key] = true; } catch (e) { } }
+    S = mischeZustand(standardZustand(), daten.zustand); zustandAktualisieren(daten.zustand); S.fotos = {}; S.eigeneToene = {};
+    await DB.leeren(); fotoCacheLeeren(); Aufnahmen.puffer.clear();
+    for (const [key, url] of Object.entries(daten.fotos || {})) { try { await DB.put(key, await dataURLZuBlob(url)); (key.startsWith("ton|") ? S.eigeneToene : S.fotos)[key] = true; } catch (e) { } }
     speichere(); einstellungenZeichnen(); hinweis("Sicherung geladen");
   };
   inp.click();
@@ -3278,10 +3785,13 @@ function testmodusEinrichten() {
   const k = document.createElement("button"); k.id = "test-knopf"; k.textContent = "🧪";
   const p = document.createElement("div"); p.id = "test-panel"; p.className = "versteckt";
   const knopf = (text, fn) => { const b = document.createElement("button"); b.className = "e-knopf"; b.textContent = text; b.onclick = () => { p.classList.add("versteckt"); fn(); }; p.appendChild(b); };
-  p.innerHTML = "<b>Runde simulieren (Versuche):</b>";
-  [10, 11, 12, 13, 14, 15, 16].forEach((v) => knopf(String(v), () => { R.aktiv = false; R.test = true; R.spiel = gewaehltesSpiel; belohnenUndBerg(ergebnisFuer(v), gewaehltesSpiel); }));
+  p.innerHTML = "<b>Runde simulieren (Treffer beim ersten Tipp):</b>";
+  const simuliere = (erg, spiel) => { nachHause(); Object.assign(R, { spiel, einfach: true, training: false, gezeigt: einfachAuswahl(spiel, false), test: false }); rundeZaehlen(); belohnenUndBerg(erg, spiel); };
+  [10, 8, 6, 3].forEach((v) => { knopf("ABC " + v, () => simuliere(medailleFuer(v), "abc")); knopf("English " + v, () => simuliere(medailleFuer(v), "en")); });
   const t = document.createElement("b"); t.textContent = "Sonstiges:"; p.appendChild(t);
   knopf("+10 Punkte", () => { R.test = true; belohnenUndBerg({ szene: "gold", platz: 1, punkte: 10 }, "abc"); });
+  knopf("Nächster Tag", () => { testTage++; nachHause(); hinweis("Testdatum: " + heute()); });
+  knopf("Runden heute: 0", () => { delete S.tage[heute()]; S.geweckt = { tag: "", bis: 0 }; speichere(); nachHause(); });
   knopf("Alles löschen", async () => { speichernGesperrt = true; try { localStorage.removeItem(SPEICHER_SCHLUESSEL); } catch (e) { } await DB.leeren(); location.reload(); });
   k.onclick = () => p.classList.toggle("versteckt");
   $("#app").append(k, p);
@@ -3292,7 +3802,6 @@ function testmodusEinrichten() {
    ===================================================================== */
 function init() {
   laden();
-  Sprache.laden();
   Aufnahmen.laden();
   // Kein Gummiband-Scrollen und kein Zoomen
   document.addEventListener("touchmove", (e) => { if (!e.target.closest(".scroll")) e.preventDefault(); }, { passive: false });
@@ -3301,36 +3810,68 @@ function init() {
   // Audio/Sprache beim ersten Tipp freischalten (iOS). Auf dem Startbildschirm erklingt dabei
   // der Start-Jingle – iOS erlaubt Töne erst nach dem ersten Tipp.
   let harfeAuslassen = false;   // dieser Tipp hat schon den Start-Jingle ausgelöst
-  document.addEventListener("pointerdown", () => {
+  document.addEventListener("pointerdown", (e) => {
     entsperren(); harfeAuslassen = false;
-    if (!jingleGespielt && aktuellerScreen === "s-start") { startJingle(); harfeAuslassen = true; }
+    if (!jingleGespielt && aktuellerScreen === "s-start") {
+      // Erster Tipp direkt aufs Einhorn: kein Jingle – das Einhorn stellt sich sofort vor
+      if (e.target.closest && e.target.closest("#start-einhorn .einhorn")) jingleGespielt = true;
+      else { startJingle(); harfeAuslassen = true; }
+    }
   }, true);
-  // Menü-Knöpfe: dezente Harfentöne – oder, falls eingeschaltet, eine kurze Ansage
+  // iOS gibt Ton manchmal erst bei „Finger hoch“ frei – darum auch hier entsperren
+  ["touchend", "click"].forEach((t) => document.addEventListener(t, entsperren, { capture: true, passive: true }));
+  // Menü-Knöpfe: dezente Harfentöne
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-say], [data-harfe]");
+    const b = e.target.closest("[data-harfe]");
     if (b) {
-      if (S.knoepfeAnsagen && b.dataset.say) { Sprache.sprich(b.dataset.say); Ton.spiele("tipp"); }
-      else if (!harfeAuslassen) Ton.harfenTupfer();
+      if (!harfeAuslassen) Ton.harfenTupfer();
       harfeAuslassen = false;
       return;
     }
-    if (e.target.closest("button:not([data-probe])")) Ton.spiele("tipp");
+    if (e.target.closest("button:not([data-probe]):not(.ef-knopf):not(.ef-mikro):not(.kstern)")) Ton.spiele("tipp");
   }, true);
   $$("[data-home]").forEach((b) => b.addEventListener("click", nachHause));
-  startEinrichten(); stufenwahlEinrichten(); rundeEinrichten(); bergEinrichten();
-  $("#training-einhorn").innerHTML = einhornBildHTML("smile", "mit-training");
+  startEinrichten(); rundeEinrichten(); einfachEinrichten(); bergEinrichten();
   let verstecktSeit = 0;
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { verstecktSeit = Date.now(); Sprache.stop(); Ton.musikStop(); speichere(); return; }
+    if (document.hidden) {
+      verstecktSeit = Date.now(); EF.unterbrochen = true; EF.wdhNr++; Mikro.abbrechen(); Sprache.stop(); Ton.musikStop(); speichere(); return;
+    }
+    // Zurück in der App: neuer Tag? Laufende Aufgabe noch einmal ansagen
+    if (aktuellerScreen === "s-start") startZeichnen();
+    if (R.aktiv && R.einfach && !EF.pause) aufgabeWiederholen();
     if (S.musik && entsperrt) Ton.musikStart();
     // App nach längerer Pause wieder geöffnet: Start-Jingle (sofort oder beim nächsten Tipp)
     if (verstecktSeit && Date.now() - verstecktSeit > 20000 && aktuellerScreen === "s-start") { jingleGespielt = false; if (entsperrt) startJingle(); }
   });
   window.addEventListener("pagehide", speichere);
   if (TESTMODUS) testmodusEinrichten();
-  if (!S.einhornName) introStart(); else { zeige("s-start"); startZeichnen(); }
-  if (window.INHALT_HINWEISE && INHALT_HINWEISE.length) setTimeout(() => hinweis("⚠️ In einer Inhaltsdatei steckt ein Fehler – Details unter Einstellungen › Bibliothek.", 6000), 900);
-  if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => { });
+  // Namen gibt es nur noch aus den Vorschlägen: ein frei eingetippter Name aus älteren Versionen
+  // führt einmal durch die Namensgebung (Spielstand bleibt)
+  const name = gueltigerName(S.einhornName);
+  if (name && name !== S.einhornName) { S.einhornName = name; speichere(); }
+  if (!name) introStart(); else { zeige("s-start"); startZeichnen(); }
+  if (window.INHALT_HINWEISE && INHALT_HINWEISE.length) setTimeout(() => hinweis("⚠️ In einer Inhaltsdatei steckt ein Fehler – Details im Elternmenü › Bibliothek.", 6000), 900);
+  updatesEinrichten();
+}
+/* Neue App-Version: Der Service Worker holt sie im Hintergrund. Ist sie da, lädt sich die App
+   von selbst neu – aber nur im Hauptmenü, nie mitten in einer Runde. Beim Zurückkehren in die
+   App wird nach Updates geschaut (iPadOS schließt Web-Apps selten ganz). */
+let updateWartet = false;
+function updateAnwenden() {
+  if (!updateWartet || aktuellerScreen !== "s-start" || document.querySelector("#o-feier.aktiv, #o-frage.aktiv")) return;
+  updateWartet = false; speichere(); location.reload();
+}
+function updatesEinrichten() {
+  if (!("serviceWorker" in navigator) || !/^https?:/.test(location.protocol)) return;
+  let ersteInstallation = !navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (ersteInstallation) { ersteInstallation = false; return; }   // allererste Installation: nichts neu laden
+    updateWartet = true; updateAnwenden();
+  });
+  navigator.serviceWorker.register("sw.js").then((reg) => {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => { }); });
+  }).catch(() => { });
 }
 document.addEventListener("DOMContentLoaded", init);
 </script>
