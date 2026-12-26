@@ -1,6 +1,6 @@
 # Einhorn-ABC – Entscheidungen
 
-Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Stand: Version 6.1).
+Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Stand: Version 6.2).
 
 ## Aus den Rückfragen (Antwort: „Alles okay“)
 
@@ -125,6 +125,7 @@ Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Sta
 | Suchauftrag | Das Kind tippt eins von drei Dingen an, die App prüft die Antwort. Der Pfeil zum Weitergehen ist immer zu sehen. |
 | Vogel | Eigenes Bild mit Körper statt Emoji, im Wald und auf den Karten. |
 | Entfernt | Rose, Limo und Angel (Stimme spricht sie englisch aus) und Öl (Bild unklar). |
+| Nachaufnahme (Version 6.2) | 75 neue Sätze mit derselben deutschen Stimme: die Fragen der Stufen Einfach und Mittel, der Suchauftrag, „Wie klingt das?“ und der Weck-Satz. X lernt das Kind jetzt mit dem Xylofon statt mit dem Taxi. |
 
 ## Für später vorgemerkt
 

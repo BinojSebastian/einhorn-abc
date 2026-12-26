@@ -1,6 +1,6 @@
 # Einhorn-ABC – Prüfung der Lerninhalte
 
-Stand: 26. Dezember 2026 (Version 6.1) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
+Stand: 26. Dezember 2026 (Version 6.2) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
 
 ## Kurzfazit
 

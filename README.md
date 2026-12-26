@@ -2,7 +2,7 @@
 
 Lern-Web-App für Vorschulkinder ab 4 Jahren mit zwei Spielen: **ABC** und **English**. Ein Einhorn begleitet das Kind und steigt mit jeder Runde einen Berg hinauf.
 
-**Stand: Version 6.1**
+**Stand: Version 6.2**
 
 | Stufe | ABC | English |
 |---|---|---|
@@ -87,8 +87,8 @@ Das Zahnrad öffnet die Übersicht:
 
 ## Stimmen und Mikrofon
 
-- Je eine Stimme für Deutsch und britisches Englisch, aufgenommen mit ElevenLabs. 745 Aufnahmen, alle offline.
-- **Noch nicht aufgenommen:** Fragen wie „Womit fängt Tiger an?“. Bis dahin sagt das Einhorn stattdessen nur das Wort. Auch „Ein Erwachsener kann das Einhorn wecken.“ fehlt noch und lässt sich im Elternmenü einsprechen.
+- Je eine Stimme für Deutsch und britisches Englisch, aufgenommen mit ElevenLabs. 820 Aufnahmen, alle offline.
+- Seit Version 6.2 sind auch die Fragen („Womit fängt Tiger an?“, „Welcher Laut steckt in Löwe?“) und der Weck-Satz aufgenommen. Es fehlt keine Aufnahme mehr.
 - Selbst Eingesprochenes bleibt auf dem Gerät und geht in die Sicherung.
 - Beim Nachsprechen im Spiel English nimmt die App höchstens vier Sekunden auf, spielt sie einmal ab und löscht sie. Nichts davon wird bewertet, gespeichert oder verschickt. Ohne Mikrofon wartet das Einhorn vier Sekunden.
 - Damit Safari nicht jedes Mal nach dem Mikrofon fragt: in der Adresszeile das Seitenmenü öffnen, dann **Website-Einstellungen › Mikrofon › Erlauben**.
