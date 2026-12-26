@@ -3101,7 +3101,7 @@ function animiereReiter(svg, von, bis) {
     svg.dataset.animiert = "1";
     const t0 = performance.now();
     const schritt = (t) => {
-      const a = Math.min(1, (t - t0) / dauer), e = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
+      const a = Math.max(0, Math.min(1, (t - t0) / dauer)), e = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
       bergReiterSetzen(svg, von + (bis - von) * e);
       if (a < 1) requestAnimationFrame(schritt); else { einhornAnim(reiter, null); svg.dataset.animiert = ""; res(); }
     };
