@@ -120,12 +120,28 @@ Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Sta
 |---|---|
 | ABC-Stufen | Einfach übt das ganze ABC. Mittel übt erste Laute und schwierige Buchstaben, auch zum Antippen. Auf Schwer sagt das Kind den Laut selbst, zum Beispiel „le“ in Te-le-fon. |
 | Buchstaben ohne langen Laut | T, K oder B lassen sich nicht dehnen. Dort fragt das Einhorn nach dem Wort: „Womit fängt Tiger an?“ Das gilt auch für O. |
-| Auswahl der Karten | Am seltensten geübte zuerst. Nach drei Runden war jeder Buchstabe einmal dran. |
+| Auswahl der Karten | Am seltensten geübte zuerst. Nach drei Runden war jeder Buchstabe einmal dran. (Seit Version 6.3 anders, siehe unten.) |
 | Schlafenszeit | Drei statt zwei Runden. Der Wecker-Knopf sagt und zeigt, wie ein Erwachsener das Einhorn weckt. |
 | Suchauftrag | Das Kind tippt eins von drei Dingen an, die App prüft die Antwort. Der Pfeil zum Weitergehen ist immer zu sehen. |
 | Vogel | Eigenes Bild mit Körper statt Emoji, im Wald und auf den Karten. |
 | Entfernt | Rose, Limo und Angel (Stimme spricht sie englisch aus) und Öl (Bild unklar). |
 | Nachaufnahme (Version 6.2) | 75 neue Sätze mit derselben deutschen Stimme: die Fragen der Stufen Einfach und Mittel, der Suchauftrag, „Wie klingt das?“ und der Weck-Satz. X lernt das Kind jetzt mit dem Xylofon statt mit dem Taxi. |
+
+## Aus dem zweiten Council (Version 6.3)
+
+| Thema | Entscheidung |
+|---|---|
+| Sofort tippen | Das Bildwort ist immer ganz zu hören. Danach darf das Kind tippen, auch mitten in der Frage. Dieselbe Runde dauert damit 105 statt 134 Sekunden. Bei English bleibt die Frage ganz zu hören, weil das Wort am Ende steht („Touch the cat!“). |
+| Stille | Nach acht Sekunden fragt das Einhorn noch einmal, höchstens dreimal. Beim dritten Mal leuchtet die Antwort, dann zählt der Tipp nicht mehr als Treffer. Das gilt auch beim Suchauftrag am Abend. Ein Lautsprecher am Einhorn zeigt, dass man es antippen kann. |
+| Haken und X | Erscheinen erst, wenn das Kind gesprochen und sich selbst gehört hat. Sagt es nichts, fragt das Einhorn einmal nach, dann kommen sie trotzdem. Ohne Mikrofon nach vier Sekunden. |
+| Auswahl der Buchstaben | Etwa sechs unsichere, zwei neue und zwei sichere pro Runde, nach einer Goldrunde vier neue. Zuletzt Falsches kommt zuerst, dann was am längsten zurückliegt. Reihenfolge der neuen: Buchstaben des Namens, dehnbare Laute, die anderen, zuletzt C, Y, X und Q. |
+| Körbchen | Leert sich auch in normalen Runden: zweimal richtig oder als sicher erkannt, dann ist die Karte draußen. Ein neuer Fehler beginnt von vorn. Im Training kommt jede Karte aus dem Körbchen bis zu zweimal dran. |
+| Silbenbilder | 38 Bilder passten im Klang nicht zu ihrer Silbe („ba“ bei Baby, „so“ bei Sonne) und sind weg. Zehn Silben haben kein passendes Bild und entfallen vorerst. |
+| Größe | Bild und Buchstaben füllen die Karte. Ihre Maße hängen an der Karte selbst (ab iPadOS 16, ältere Geräte behalten die alten Maße). Bei English stehen die drei Bilder im Hochformat in zwei Reihen. |
+| Wochenblick | Steht oben im Elternmenü: was neu sitzt, was wackelt, ein Tipp für unterwegs. Der Tipp wechselt täglich. |
+| Berg | Verlässt das Kind den Berg während der Wanderung, hört sie sofort auf. Vorher ging das Stationsfenster über der nächsten Runde auf. Der Berg springt nicht mehr, wenn die Knöpfe erscheinen, und die Namen der Stationen liegen über dem Einhorn. |
+| Haus-Knopf bei Haken und X | Wurde er direkt nach dem Haken gedrückt, ließ sich die nächste Karte nicht mehr bewerten. Behoben. |
+| Kommt noch | Eigene Zeichnungen statt Emojis, Sticker-Album, danach „T, T, T, Tiger!“ und Buchstaben auf Papier am Abend. |
 
 ## Für später vorgemerkt
 

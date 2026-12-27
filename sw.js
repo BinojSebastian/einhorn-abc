@@ -10,7 +10,7 @@
    - Seit Version 5: Kommt eine neue App-Version an, lädt sich die App von
      selbst neu (sobald das Kind wieder im Hauptmenü ist).
    CACHE_VERSION nur bei einer neuen App-Version erhöhen. */
-const CACHE_VERSION = 10;
+const CACHE_VERSION = 11;
 const CACHE_NAME = "einhorn-abc-v" + CACHE_VERSION;
 const STIMMEN_CACHE = "einhorn-abc-stimmen";   // Stimmenpakete (bleiben über Versionen erhalten)
 const DATEIEN = ["./", "./index.html", "./einstellungen.js", "./inhalte-abc.js", "./inhalte-english.js",

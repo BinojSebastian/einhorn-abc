@@ -1,14 +1,15 @@
 # Einhorn-ABC – Prüfung der Lerninhalte
 
-Stand: 26. Dezember 2026 (Version 6.2) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
+Stand: 27. Dezember 2026 (Version 6.3) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
 
 ## Kurzfazit
 
 - **Lautieren statt Buchstabennamen, Anlaute hören, Silben**: Das passt zu dem, was Vorschulprogramme in Deutschland trainieren. Die App bleibt dabei.
 - **Einfach** übt seit Version 6.1 auf Wunsch der Familie das ganze ABC. Bei den lang ziehbaren Lauten (A E I U M L S N R F) hört das Kind den Laut, bei allen anderen den Anlaut im Wort („Womit fängt Tiger an?“). So muss niemand Stopp-Laute wie „t“ einzeln vorsprechen.
 - **Mittel** übt erste Laute (Ei, Au, Eu, Sch, St, Sp, Pf, Ch) und schwierige Buchstaben. **Schwer** ist Stoff der 1. Klasse: Silben und Laute selbst sprechen. Beides sind Angebote, kein Muss.
+- **Auswahl**: Seit Version 6.3 kommen unsichere Buchstaben deutlich öfter dran als sichere, neue nach und nach. Sind von 26 Buchstaben vier unsicher, geht gut die Hälfte der Aufgaben an diese vier (vorher ein Viertel).
 - **English** setzt jetzt auf Alltagswortschatz (Essen und Trinken, Zuhause, Anziehen, Familie) und kurze Alltagssätze („I am hungry.“, „Water, please!“) ab Mittel. Das Hören steht im Vordergrund.
-- **Spielzeit**: Drei Runden (Vorgabe der Schlafenszeit) dauern zusammen rund acht Minuten. Das liegt gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
+- **Spielzeit**: Drei Runden (Vorgabe der Schlafenszeit) dauern zusammen rund sieben Minuten. Das liegt gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
 
 ## 1. Was Vorschulkinder lernen sollen
 
@@ -26,11 +27,15 @@ Stand: 26. Dezember 2026 (Version 6.2) · geprüft für Kinder von 4 bis 6 Jahre
 
 | Stufe | Buchstaben | Laute und Silben |
 |---|---|---|
-| **Einfach** | A bis Z (26), 10 pro Runde | keine |
+| **Einfach** | A bis Z (26), 10 Aufgaben pro Runde: etwa sechs unsichere, zwei neue, zwei sichere | keine |
 | **Mittel** | Ä Ö Ü ß C J Q V X Y (10) | EI, AU, EU, SCH, ST, SP, PF, CH (8) |
 | **Schwer** | keine | Silben (ma, lo, te …), Silben im Wort (Te·le·fon, Ra·ke·te), dazu ÄU, IE, NG, NK, CK und die Laute von Mittel, alles zum Sprechen |
 
-Insgesamt 30 Buchstaben und 99 Laut-Karten.
+Insgesamt 30 Buchstaben und 89 Laut-Karten.
+
+**Reihenfolge neuer Buchstaben auf Einfach:** zuerst die Buchstaben des eigenen Namens (falls eingetragen), dann die lang ziehbaren Laute A M S I L E U N R F, dann O T K B H D P G W J Z V, zuletzt C Y X Q. Die Liste steht in `einstellungen.js` › `reihenfolge`.
+
+**Silbenbilder (Version 6.3):** Das Bildwort muss mit genau dieser Silbe anfangen, auch vom Klang her. „ba“ passt zu Ba-na-ne, aber nicht zu Baby (klingt wie „be“) und nicht zu Ball (kurzer Laut). Deshalb sind 38 Bilder weg, zum Beispiel Sonne bei „so“, Tasse bei „ta“ und Birne bei „bi“. Für lo, ri, ru, fi, ta, tu, du, po, wi und wo gibt es vorerst keine Karte. Es bleiben 53 Silben.
 
 **Frühere Abweichung vom Fibel-Vorschlag (bis Version 6.0):** Ich hatte vorgeschlagen, Einfach genau nach der Fibel zu bauen (A L O M I S T E N D U P). Die Vorschul-Quellen sprechen dagegen, D, P und T schon bei Einfach zu bringen. Stopp-Laute lassen sich nicht dehnen und schwer heraushören, und die Computerstimme kann sie nicht einzeln vorsprechen. Deshalb: Einfach nach Vorschul-Forschung, Mittel und Schwer nach der Fibel-Reihenfolge.
 
@@ -55,7 +60,7 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
 | Ö | Möhre | Flöte | siehe M |
 | B | Ball ⚽ | Ball 🏀 | ⚽ heißt „Fußball“, also F |
 | CH | Milch | (gestrichen) | Milch hat den ich-Laut, Buch/Kuchen/Drache den ach-Laut. Eine Karte, ein Laut. |
-| ma | Mais | Maler, Magnet | „Mais“ klingt nicht wie „ma“ |
+| ma | Mais | Maler | „Mais“ klingt nicht wie „ma“ |
 
 ## 4. Vorlesen und Hilfe
 
@@ -74,7 +79,7 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
   - **Mittel** = 5 Wörter + 5 Sätze, dazu gehören jetzt auch die übrigen Alltagswörter und kurzen Sätze („Hello!“, „Water, please!“) sowie Alltagsroutinen: „Wash your hands!“, „Brush your teeth!“, „Time for bed!“, „It is raining.“, „How are you?“, „My name is …“.
   - **Schwer** = 10 längere Sätze: „Can I have some water, please?“, „Where are my shoes?“, „Can you help me, please?“ …
 - Insgesamt 92 Wörter und 50 Sätze in britischem Englisch (z. B. „biscuit“, „mum“, „colour“). Gleich klingende Antworten zählen mit („to“ für „two“, „I“ für „eye“), ebenso Varianten wie „cookie“ für „biscuit“.
-- Auf Mittel und Schwer wird jede Karte beim Erscheinen einmal auf Englisch vorgelesen, danach ist das Kind dran. Pro Stufe abschaltbar in CONFIG (`enAutoVorlesen`).
+- Auf Mittel und Schwer wird jede Karte beim Erscheinen einmal auf Englisch vorgelesen (pro Stufe abschaltbar in CONFIG, `enAutoVorlesen`). Danach spricht das Kind sie nach und hört sich selbst. Erst dann erscheinen Haken und X.
 
 ## 6. Leseblätter und Urheberrecht
 
@@ -90,6 +95,7 @@ Die Leseblätter (Frau Locke / musicmeetstereisa) dürfen nur im Unterricht genu
 - Deutscher Bildungsserver (DIPF): [Förderung der Schriftsprache – vorschulische Förder- und Präventivprogramme](https://www.bildungsserver.de/Foerderung-der-Schriftsprache-3654-de.html)
 - E. Plume, W. Schneider: [Hören, lauschen, lernen 2 – Leseprobe](https://content.e-bookshelf.de/media/reading/L-8122848-ac2800a209.pdf)
 - Universität des Saarlandes: [Kurzbeschreibung „Hören, lauschen, lernen“](https://www.uni-saarland.de/fileadmin/upload/fakultaet-p/gutenberg/Projekte/HLL_SW_und_Schule.pdf)
+- C. D. Jones, S. K. Clark, D. R. Reutzel (2012): [Enhancing Alphabet Knowledge Instruction](https://core.ac.uk/download/32549463.pdf). Mehrere Durchgänge durchs ABC, mehr Zeit für schwierige Buchstaben, Start mit den Buchstaben des Namens
 - LegaKids Stiftung: [Buchstabenname und Laut](https://www.legakids.net/fileadmin/user_upload/Downloads/Lurs-Akademie/8_Info.pdf)
 - kindergesundheit-info.de (BIÖG, früher BZgA): [Empfehlungen zur Dauer der Mediennutzung](https://www.kindergesundheit-info.de/fileadmin/user_upload/kindergesundheit-info.de/Download/Medienumgang/Empfehlungen-Dauer-Mediennutzung_BZgA_kindergesundheit-info.pdf)
 - Schrift: [Playwrite DE Grund (Fontsource, SIL OFL 1.1)](https://fontsource.org/fonts/playwrite-de-grund/about)

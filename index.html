@@ -167,6 +167,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; font: in
 button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
 svg { display: block; }
 .versteckt { display: none !important; }
+.unsichtbar { visibility: hidden; }
 
 #app {
   position: absolute; inset: 0; overflow: hidden;
@@ -408,12 +409,13 @@ svg { display: block; }
 .berg-svg .station.gesperrt .schloss { display: inline; }
 .berg-svg .station.gesperrt .symbol { opacity: 0; }
 .berg-svg .station.gesperrt circle.ring { fill: #EFEAF6; stroke: #B9ABD3; stroke-dasharray: 5 4; }
-.berg-svg .station.gesperrt .label { opacity: .6; }
+.berg-svg .namen { pointer-events: none; }
+.berg-svg .label.gesperrt { opacity: .6; }
 .berg-svg .station.aufschliessen .schloss { display: inline; animation: schlossAuf .9s ease forwards; transform-box: fill-box; transform-origin: center; }
 .berg-svg .station.aufschliessen .symbol { animation: symbolDa 1s ease; transform-box: fill-box; transform-origin: center; }
 @keyframes schlossAuf { 0% { transform: scale(1) rotate(0); opacity: 1; } 35% { transform: scale(1.45) rotate(-16deg); opacity: 1; } 100% { transform: translateY(-18px) scale(.3) rotate(24deg); opacity: 0; } }
 @keyframes symbolDa { 0%, 35% { transform: scale(0); opacity: 0; } 75% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-.berg-svg .station.wackeln > circle.ring, .berg-svg .station.wackeln > text:not(.label) { animation: wackeln .45s ease; transform-box: fill-box; transform-origin: center; }
+.berg-svg .station.wackeln > circle.ring, .berg-svg .station.wackeln > text { animation: wackeln .45s ease; transform-box: fill-box; transform-origin: center; }
 @keyframes wackeln { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 .hinweisliste { margin: 4px 0 8px; padding-left: 22px; }
 .aufn-reihe { gap: 10px; }
@@ -532,7 +534,16 @@ select.feld { -webkit-appearance: none; appearance: none; }
   70% { box-shadow: 0 6px 0 #D98BA2, 0 0 0 28px rgba(232, 111, 142, 0); }
   100% { box-shadow: 0 6px 0 #D98BA2, 0 0 0 0 rgba(232, 111, 142, 0); }
 }
+.mikro { --pegel: 0; }
+.mikro.hoert { transform: scale(calc(1 + var(--pegel) * .16)); }
+.mikro.spielt { background: #FFF1C9; box-shadow: 0 6px 0 #DCC27A; animation: antippen .6s ease infinite; }
+.mikro.ohne { background: var(--mint); box-shadow: 0 6px 0 #6FBFA2; animation: antippen 1s ease infinite; }
 .bewertung { align-items: center; }
+/* Erst sprechen, dann bewerten: Haken und X kommen dazu, ihr Platz ist von Anfang an frei */
+.bewertung .k-ja, .bewertung .k-nein { animation: knopfRein .4s cubic-bezier(.34, 1.56, .64, 1); }
+.bewertung.erst-sprechen .k-ja, .bewertung.erst-sprechen .k-nein { visibility: hidden; animation: none; }
+.bewertung:not(.erst-sprechen):not(.mit-sr) .mikro:not(.hoert):not(.spielt) { transform: scale(.72); }
+@keyframes knopfRein { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 .bewertung.mit-sr .k-ja, .bewertung.mit-sr .k-nein { width: 76px; height: 76px; font-size: 40px; opacity: .85; }
 
 .en-text .wort { border-radius: 12px; padding: 0 .08em; transition: background .15s; }
@@ -813,8 +824,15 @@ select.feld { -webkit-appearance: none; appearance: none; }
 @media (orientation: portrait) {
   #s-runde.einfach .spielfeld { flex-direction: column; gap: 6px; }
   #s-runde.einfach .karte { height: auto; flex: 1 1 auto; max-height: 720px; }
-  #s-runde.einfach .runde-einhorn { position: static; align-self: center; width: clamp(110px, 24vmin, 230px); }
+  #s-runde.einfach .runde-einhorn { position: relative; right: auto; bottom: auto; align-self: center; width: clamp(110px, 24vmin, 230px); }
 }
+#s-runde.einfach .runde-einhorn { position: relative; }
+/* Lautsprecher am Einhorn: Antippen wiederholt die Aufgabe */
+.hoer { position: absolute; right: -6%; top: -2%; width: clamp(46px, 7.6vmin, 68px); height: clamp(46px, 7.6vmin, 68px); border-radius: 50%; background: var(--weiss); border: 4px solid var(--gold); box-shadow: 0 4px 0 rgba(201,138,147,.45); display: grid; place-items: center; pointer-events: none; z-index: 2; }
+.hoer svg { width: 62%; height: 62%; }
+.hoer.ruft { animation: hoerRuft .55s ease 3; }
+@keyframes hoerRuft { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.28); } }
+.nacht-einhorn { position: relative; }
 /* „Wirklich aufhören?“ mit Bildknöpfen statt Haken und X */
 .frage-icon.einhorn-frage { width: 150px; height: 150px; }
 .frage-knoepfe .knopf.bild-knopf { background: var(--weiss); box-shadow: var(--schatten); border: 4px solid var(--flieder); }
@@ -891,6 +909,58 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
 .e-knopf.laeuft { background: #F7B8CA; }
 .e-knopf[disabled] { opacity: .4; }
 .kz-ton { flex-basis: 100%; width: 100%; grid-column: 1 / -1; }
+.wochenblick h3 { flex-wrap: wrap; } .wochenblick h3 .info { font-weight: 600; opacity: .7; }
+.wochenblick p { margin: 8px 0 0; font-size: 18px; line-height: 1.5; } .wochenblick .lk-b { font-size: 1.25em; line-height: 1; color: var(--markierung); }
+
+/* ===================== Version 6.3: Bild und Buchstaben füllen die Karte =====================
+   Die Maße hängen an der Karte selbst (cqh, cqw = Hundertstel ihrer Höhe und Breite). Safari kann das
+   ab iPadOS 16, ältere Geräte behalten die Maße oben. */
+@supports (width: 1cqh) {
+  #s-runde.einfach .karte { width: min(100%, 980px); max-height: 800px; }
+  .karte.ef { container-type: size; }
+  .ef-bild { font-size: min(64cqh, 66cqw); }
+  /* ABC: solange gesucht wird, gehört der Platz Bild und Buchstaben. Das Wort kommt erst mit der Lösung. */
+  .ef-abc .ef-wort { font-size: min(10.5cqh, 14cqw); }
+  .ef-abc.mit-wahl .ef-wort { display: none; }
+  .ef-abc.mit-wahl .ef-bild { font-size: min(45cqh, 60cqw); }
+  .ef-abc.mit-wahl.geloest .ef-wort, .ef-abc.mit-luecke .ef-wort, .ef-abc.mit-luecke.mit-wahl .ef-wort { display: block; min-height: 0; }
+  .ef-abc.mit-luecke .ef-bild { font-size: min(54cqh, 60cqw); }
+  .ef-abc.mit-wahl.geloest .ef-bild, .ef-abc.mit-luecke.mit-wahl .ef-bild { font-size: min(32cqh, 50cqw); }
+  .ef-abc .ef-knopf { max-width: 310px; min-height: min(42cqh, 46cqw); }
+  .ef-abc .ef-knopf span { font-size: min(31cqh, 24cqw); }
+  .ef-abc .ef-knopf.umlaut span { font-size: min(27cqh, 21cqw); }
+  .ef-abc .ef-knopf.lang2 span { font-size: min(24cqh, 16.5cqw); }
+  .ef-abc .ef-knopf.lang3 span { font-size: min(19cqh, 13.5cqw); }
+  /* English: drei große Bilder, nach der Lösung eins ganz groß */
+  .ef-en .ef-knopf { max-width: 310px; min-height: min(60cqh, 46cqw); }
+  .ef-en .ef-knopf span { font-size: min(44cqh, 23cqw); }
+  .ef-en .ef-knopf img { width: min(50cqh, 27cqw); height: min(50cqh, 27cqw); }
+  .ef-gross .ef-bild { font-size: min(57cqh, 66cqw); }
+  /* ABC Schwer: Silbe und Bild nebeneinander, im Hochformat und bei ganzen Wörtern (Schla-ng-e) das Bild darüber */
+  .karte:not(.ef):not(.en-karte) { container-type: size; }
+  .karte:not(.ef):not(.en-karte) .zeile { flex-wrap: nowrap; gap: 5cqw; }
+  .karte:not(.ef):not(.en-karte) .lern { font-size: min(46cqh, 24cqw); }
+  .karte:not(.ef):not(.en-karte) .bild { font-size: min(48cqh, 26cqw); }
+  .karte:not(.ef):not(.en-karte) .bild img { width: min(52cqh, 30cqw); height: min(52cqh, 30cqw); }
+  .karte:not(.ef):not(.en-karte) .bildwort { font-size: min(14cqh, 8cqw); }
+  .karte:not(.ef):not(.en-karte) .wortzeile { flex-direction: column-reverse; gap: 1cqh; }
+  .karte:not(.ef):not(.en-karte) .wortzeile .lern { font-size: min(32cqh, 14.5cqw); }
+  .karte:not(.ef):not(.en-karte) .wortzeile .bild { font-size: min(44cqh, 60cqw); }
+  @container (max-aspect-ratio: 140/100) {
+    .karte:not(.ef):not(.en-karte) .zeile { flex-direction: column-reverse; gap: 1cqh; }
+    .karte:not(.ef):not(.en-karte) .zeile:not(.wortzeile) .lern { font-size: min(27cqh, 34cqw); }
+    .karte:not(.ef):not(.en-karte) .zeile:not(.wortzeile) .bild { font-size: min(38cqh, 56cqw); }
+    .karte:not(.ef):not(.en-karte) .bild img { width: min(40cqh, 60cqw); height: min(40cqh, 60cqw); }
+    .karte:not(.ef):not(.en-karte) .bildwort { font-size: min(11cqh, 11cqw); }
+  }
+  /* English im Hochformat: zwei Bilder oben, eins unten, so wird jedes deutlich größer */
+  @container (max-aspect-ratio: 140/100) {
+    .ef-en .ef-wahl { flex-wrap: wrap; }
+    .ef-en .ef-knopf { flex: 0 0 calc(50% - 2.2cqw); max-width: none; min-height: 45cqh; }
+    .ef-en .ef-knopf span { font-size: min(34cqh, 35cqw) !important; }
+    .ef-en .ef-knopf img { width: min(38cqh, 40cqw) !important; height: min(38cqh, 40cqw) !important; }
+  }
+}
 .ek-titel .badge { background: var(--gold); color: #5B430C; font-size: 13px; padding: 3px 9px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
 </style>
 </head>
@@ -1047,18 +1117,22 @@ if (window.INHALT_FATAL) throw new Error("Einhorn-ABC: Inhaltsdateien fehlerhaft
    Einhorn-ABC – Programm
    (Inhalte und Einstellungen stehen oben in CONFIG und BIBLIOTHEK)
    ===================================================================== */
-const APP_VERSION = "Version 6.2";
-const DATEN_STAND = 5;
+const APP_VERSION = "Version 6.3";
+const DATEN_STAND = 6;
 const SPEICHER_SCHLUESSEL = "einhornABC.v1";
 const TESTMODUS = /[?&]test\b/.test(location.search);
 const WENIG_BEWEGUNG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Werte der Stufe Einfach. Fehlt etwas in einstellungen.js (ältere Datei), gelten diese Vorgaben.
 const EINFACH = Object.assign({
   medaillen: [{ ab: 9, platz: 1, punkte: 4, szene: "gold" }, { ab: 7, platz: 2, punkte: 3, szene: "silber" }, { ab: 5, platz: 3, punkte: 2, szene: "bronze" }, { ab: 0, platz: 4, punkte: 1, szene: "wiese" }],
-  stickerTreffer: 3, dehnbar: ["A", "E", "I", "U", "M", "L", "S", "N", "R", "F"], nachsprechenMs: 4000, pauseMs: 700,
-  nieZusammen: ["M N", "E F", "I L", "O U", "F S"], nieZusammenMittel: ["Sch St Sp Ch", "Ei Eu", "Ö Ü"]
+  stickerTreffer: 3, dehnbar: ["A", "E", "I", "U", "M", "L", "S", "N", "R", "F"], nachsprechenMs: 4000, pauseMs: 700, nachfragenMs: 8000,
+  nieZusammen: ["M N", "E F", "I L", "O U", "F S"], nieZusammenMittel: ["Sch St Sp Ch", "Ei Eu", "Ö Ü"], reihenfolge: [..."AMSILEUNRFOTKBHDPGWJZVCYXQ"], reihenfolgeMittel: []
 }, (window.CONFIG && CONFIG.einfach) || {});
+EINFACH.runde = Object.assign({ unsicher: 6, neu: 2, sicher: 2, neuNachGold: 4, ersteRunde: 6 }, EINFACH.runde);
+// Karten mit Haken und X: erst sprechen, dann bewerten
+const SPRECHEN = { ms: (window.CONFIG && CONFIG.sprechenMs) || 6000, hakenNachMs: (window.CONFIG && CONFIG.hakenNachMs) || 4000 };
 const ZUHAUSE = (window.CONFIG && CONFIG.zuhause) || {};
+const UNTERWEGS = (window.CONFIG && CONFIG.unterwegs) || {};
 const SUCHAUFTRAEGE = (window.CONFIG && CONFIG.suchauftraege) || {};
 const SATZ = {
   muede: (window.CONFIG && CONFIG.muedeSatz) || "Uaah, ich bin müde. Schlaf gut, bis bald!",
@@ -1103,7 +1177,10 @@ function standardZustand() {
     letzteRunde: { abc: [], en: [] },
     fehler: { abc: [], en: [] },     // [{ id, seit, richtig }]
     ausgeblendet: {},                // id -> true
-    statistik: {},                   // Stufe Einfach: id -> { n: Aufgaben, t: Treffer beim ersten Tipp, l: letzte drei, s: Tag des Stickers }
+    statistik: {},                   // Wo das Kind allein tippt: id -> { n: Aufgaben, t: Treffer beim ersten Tipp, l: letzte drei, r: zuletzt in Runde Nr., si: sicher seit (Tag), s: Tag des Stickers }
+    rundenNr: 0,                     // zählt diese Runden (für „lange nicht geübt“)
+    letztesErgebnis: {},             // "abcE" -> Anteil der Treffer beim ersten Tipp in der letzten Runde
+    silbenUmzug: false,              // einmalig ab Version 6.3: eigene Fotos auf Silbenkarten neu zuordnen
     tage: {},                        // "2026-12-31" -> beendete Runden
     rundenLimit: Number.isInteger(CONFIG.rundenBisSchlafenszeit) ? CONFIG.rundenBisSchlafenszeit : 3,   // Runden bis zur Schlafenszeit, 0 = aus
     geweckt: { tag: "", bis: 0 },    // „Einhorn wecken“: an diesem Tag sind so viele Runden frei
@@ -1127,7 +1204,27 @@ function zustandAktualisieren(roh) {
   }
   // Version 6.1: Das Einhorn schläft erst nach drei Runden (vorher zwei). Eine eigene Wahl bleibt.
   if (stand === 4 && S.rundenLimit === 2) S.rundenLimit = 3;
+  if (stand < 6) {
+    // Version 6.3: Was sicher sitzt, liegt nicht mehr im Körbchen
+    for (const sp of ["abc", "en"]) S.fehler[sp] = S.fehler[sp].filter((e) => !sitztUeberall(e.id));
+    S.silbenUmzug = Object.keys(S.fotos).some((k) => k.startsWith("s-"));
+  }
   S.datenStand = DATEN_STAND;
+}
+/* Version 6.3: 38 Bilder passten nicht zu ihrer Silbe („ba“ bei Baby) und sind weg, eigene Fotos dazu auch.
+   Stand das passende Bild an zweiter Stelle, rückt sein Foto an die erste. */
+async function silbenfotosUmziehen() {
+  const weg = async (key) => { await DB.del(key); delete S.fotos[key]; fotoCacheLeeren(key); };
+  for (const id of ["s-su", "s-ne", "s-fu", "s-bu", "s-zi"]) {
+    const zweites = S.fotos[id + "|1"] ? await DB.get(id + "|1") : null;
+    await weg(id + "|0");
+    if (zweites) { await DB.put(id + "|0", zweites); S.fotos[id + "|0"] = true; }
+  }
+  for (const key of Object.keys(S.fotos)) {
+    const [id, i] = key.split("|"), k = karteNachId(id);
+    if (id.startsWith("s-") && !(k && k.woerter[+i])) await weg(key);
+  }
+  S.silbenUmzug = false; speichere();
 }
 function mischeZustand(basis, neu) {
   if (!neu || typeof neu !== "object") return basis;
@@ -1700,7 +1797,7 @@ const Mikro = {
       quelle = c.createMediaStreamSource(stream); knoten = c.createScriptProcessor(2048, 1, 1);
       stumm = c.createGain(); stumm.gain.value = 0;
       grund = await new Promise((res) => {
-        const stueckMs = 2048 / c.sampleRate * 1000; let gesprochen = 0, still = 0, boden = 1;
+        const stueckMs = 2048 / c.sampleRate * 1000; let gesprochen = 0, still = 0, boden = 1, ab = 0;   // ab = hier ging das Sprechen los
         this.beenden = res;
         knoten.onaudioprocess = (e) => {
           const d = new Float32Array(e.inputBuffer.getChannelData(0)); let q = 0;
@@ -1710,8 +1807,9 @@ const Mikro = {
           const laut = p > Math.max(0.012, boden * 4);
           if (laut) { gesprochen += stueckMs; still = 0; } else still += stueckMs;
           if (opt.beiPegel) opt.beiPegel(Math.min(1, p * 8));
-          if (gesprochen > 180 && still > (opt.stilleMs || 900)) res("stille");
-          else if (stuecke.length * stueckMs >= ms) res("zeit");
+          const geredet = gesprochen > (opt.sprechMs || 180); if (geredet && !ab) ab = stuecke.length;
+          if (geredet && still > (opt.stilleMs || 900)) res("stille");
+          else if (stuecke.length * stueckMs >= ms || (ab && opt.redeMs && (stuecke.length - ab) * stueckMs >= opt.redeMs)) res("zeit");
         };
         quelle.connect(knoten); knoten.connect(stumm); stumm.connect(c.destination);
         if (opt.beiStart) opt.beiStart();
@@ -1921,10 +2019,10 @@ function flaggeUK(id) {
 /* =====================================================================
    Navigation
    ===================================================================== */
-let aktuellerScreen = null;
+let aktuellerScreen = null, screenNr = 0;   // screenNr zählt jeden Wechsel: Was auf einem verlassenen Bildschirm noch läuft, hört dann auf
 function zeige(id) {
   $$(".screen").forEach((s) => s.classList.toggle("aktiv", s.id === id));
-  aktuellerScreen = id;
+  aktuellerScreen = id; screenNr++;
   if (id === "s-start" && updateWartet) setTimeout(updateAnwenden, 300);
 }
 function frage(text, icon = "🏠", sprechen = true, bilder = false) {
@@ -1943,7 +2041,7 @@ function frage(text, icon = "🏠", sprechen = true, bilder = false) {
 }
 function nachHause() {
   EF.nr++; EF.pause = false; EF.phase = ""; if (EF.loesen) { const f = EF.loesen; EF.loesen = null; f(null); }
-  Mikro.abbrechen(); Sprache.stop(); R.aktiv = false; zeige("s-start"); startZeichnen();
+  Mikro.abbrechen(); Sprache.stop(); R.aktiv = false; R.pause = false; H.karte++; SPR.nr++; hoerenStoppen(); zeige("s-start"); startZeichnen();
 }
 
 /* =====================================================================
@@ -2299,21 +2397,74 @@ function akzeptiert(k, texte) {
    ===================================================================== */
 const H = { rec: null, laeuft: false, versuche: 0, stille: 0, manuell: false, karte: 0, erledigt: false, perTipp: false };
 function srAktiv() { return S.spracherkennung && srStatus().ok && !H.manuell; }
+// Zustand des Mikrofon-Knopfs: aus · wartet · hoert · spielt (eigene Stimme) · ohne (kein Mikrofon, einfach sprechen)
 function mikroZustand(z) {
   const m = $("#mikro"); if (!m) return;
+  m.dataset.z = z; m.textContent = z === "spielt" ? "🔊" : z === "ohne" ? "🗣️" : "🎤";
   m.classList.toggle("versteckt", z === "aus");
-  m.classList.toggle("hoert", z === "hoert");
-  $("#bewertung").classList.toggle("mit-sr", z !== "aus");
+  ["hoert", "spielt", "ohne"].forEach((a) => m.classList.toggle(a, z === a));
+  $("#bewertung").classList.toggle("mit-sr", z !== "aus" && srAktiv());
+}
+function mikroDa() { return S.nachsprechen && !Mikro.verweigert && Mikro.gibtEs(); }
+function mikroRuhe() { mikroZustand(srAktiv() || mikroDa() ? "wartet" : "aus"); }
+
+/* ---------- Erst sprechen, dann bewerten (ABC auf Schwer, English auf Mittel und Schwer) ----------
+   Das Kind spricht ins Mikrofon und hört sich selbst. Erst dann erscheinen Haken und X.
+   Ohne Mikrofon (aus, nicht erlaubt, keins da) erscheinen sie nach ein paar Sekunden von selbst. */
+const SPR = { nr: 0, frei: false };
+function bewertungZeigen(an) { SPR.frei = an; $("#bewertung").classList.toggle("erst-sprechen", !an); }
+function sprechenStoppen() { SPR.nr++; if (Mikro.an) Mikro.abbrechen(); }
+// nochmal = Tipp aufs Mikrofon, wenn Haken und X schon da sind
+async function sprechenLassen(nochmal = false) {
+  const item = R.aktuell; if (!item) return;
+  const lauf = ++SPR.nr, nr = H.karte, en = item.k.teil === "en";
+  const gilt = () => lauf === SPR.nr && nr === H.karte && R.aktiv && !R.einfach && !R.gesperrt && !R.pause;
+  const fertig = () => { mikroRuhe(); bewertungZeigen(true); };
+  let leise = 0, belegt = 0, ohne = false;
+  for (;;) {
+    // App im Hintergrund, oder das Mikrofon räumt noch die vorige Aufnahme auf
+    while (gilt() && (document.hidden || (Mikro.an && belegt++ < 40))) await warte(100);
+    if (!gilt()) return;
+    if (ohne || !mikroDa()) { mikroZustand("ohne"); await warte(SPRECHEN.hakenNachMs); if (gilt()) fertig(); return; }
+    mikroZustand("wartet");
+    const erg = await Mikro.aufnehmen(leise ? SPRECHEN.hakenNachMs : SPRECHEN.ms, { sprechMs: en ? 180 : 110, redeMs: en ? 4500 : 2500, beiStart: () => { if (gilt()) mikroZustand("hoert"); }, beiPegel: (p) => $("#mikro").style.setProperty("--pegel", p.toFixed(2)) });
+    if (!gilt()) return;
+    if (erg.puffer) {
+      mikroZustand("spielt"); await eigeneStimme(erg.puffer, gilt); if (!gilt()) return;
+      fertig();
+      if (!en) await hilfeSprechen(item.k, item.w);   // ABC: zum Vergleichen noch das ganze Wort
+      return;
+    }
+    if (erg.fehler === "abbruch") { await warte(150); continue; }   // App war kurz weg: noch einmal zuhören
+    if (erg.fehler) { ohne = true; continue; }
+    if (nochmal || ++leise >= 2) { fertig(); return; }
+    // Nichts gehört: einmal nachfragen
+    if (en ? Aufnahmen.hat("en", "Now you!") : Aufnahmen.hat("de", SATZ.sprechen)) { await Sprache.sprich(en ? "Now you!" : SATZ.sprechen, { sprache: en ? "en" : "de" }); if (!gilt()) return; }
+  }
+}
+// Spielt die eigene Aufnahme einmal ab
+async function eigeneStimme(puffer, gilt) {
+  await warte(250);                         // iPad: Tonausgabe nach dem Mikrofon kurz umschalten lassen
+  await freieBahn(); if (!gilt()) return;
+  if (Ton.ctx && Ton.ctx.state !== "running") { try { await Promise.race([Ton.ctx.resume(), warte(800)]); } catch (e) { } }
+  await Aufnahmen.spielePuffer(puffer);
+}
+// Nach einer Unterbrechung (Haus-Knopf, App im Hintergrund): Satz noch einmal hören, dann weiter
+function karteFortsetzen() {
+  if (!R.aktiv || R.einfach || R.pause || R.gesperrt || !R.aktuell) return;
+  const k = R.aktuell.k;
+  if (srAktiv() && SPR.frei) hoerenStarten();
+  else if (srAktiv() || !SPR.frei) mitPauseImHoeren(() => (k.teil === "en" ? enVorlesen(k, false) : Promise.resolve()));
 }
 function hoerenStoppen() {
   H.erledigt = true; H.laeuft = false;
   if (H.rec) { try { H.rec.abort(); } catch (e) { } H.rec = null; }
 }
 function hoerenStarten(perTipp = false) {
-  if (!R.aktiv || R.gesperrt || !srAktiv()) { mikroZustand(srAktiv() ? "wartet" : "aus"); return; }
+  if (!R.aktiv || R.gesperrt || R.pause || !srAktiv()) { mikroRuhe(); return; }
   hoerenStoppen();
   const nr = H.karte, k = R.aktuell && R.aktuell.k; if (!k) return;
-  let rec; try { rec = new SR_KLASSE(); } catch (e) { H.manuell = true; mikroZustand("aus"); return; }
+  let rec; try { rec = new SR_KLASSE(); } catch (e) { H.manuell = true; sprechenLassen(); return; }
   rec.lang = k.teil === "en" ? "en-GB" : "de-DE";
   rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
   const texte = []; let fehler = null;
@@ -2337,9 +2488,9 @@ function hoerenStarten(perTipp = false) {
     H.laeuft = false; H.rec = null;
     if (fehler && !["no-speech", "aborted"].includes(fehler)) {
       if ((fehler === "not-allowed" || fehler === "service-not-allowed") && !H.perTipp) {
-        mikroZustand("wartet"); hinweis("Bitte einmal auf das Mikrofon tippen."); return;
+        mikroZustand("wartet"); bewertungZeigen(true); hinweis("Bitte einmal auf das Mikrofon tippen."); return;
       }
-      H.manuell = true; mikroZustand("aus");
+      H.manuell = true; mikroRuhe(); bewertungZeigen(true);
       const verweigert = fehler === "not-allowed" || fehler === "service-not-allowed";
       hinweis(verweigert && IST_HOMESCREEN ? "Spracherkennung startet nicht – bitte in Safari öffnen."
         : verweigert ? "Mikrofon nicht erlaubt – bitte tippen. Tipp: Elternmenü › Spiel."
@@ -2348,25 +2499,26 @@ function hoerenStarten(perTipp = false) {
       return;
     }
     if (!texte.length) {                     // Stille: einmal neu zuhören, zählt nicht
-      if (H.stille < 1) { H.stille++; hoerenStarten(); } else mikroZustand("wartet");
+      if (H.stille < 1) { H.stille++; hoerenStarten(); } else { mikroZustand("wartet"); bewertungZeigen(true); }
       return;
     }
     H.versuche++;
     if (H.versuche >= CONFIG.sprechversuche) { bewerte(false); return; }
-    // Nicht erkannt: nur ein sanfter Ton, dann wird wieder zugehört (Ansage nur, wenn in CONFIG eingeschaltet)
+    // Nicht erkannt: Haken und X kommen dazu, ein sanfter Ton, dann wird wieder zugehört (Ansage nur, wenn in CONFIG eingeschaltet)
+    bewertungZeigen(true);
     mikroZustand("wartet"); Ton.spiele("nochmal");
     if (CONFIG.nochmalAnsagen) await Sprache.sprich(k.teil === "en" ? CONFIG.nochmalSprechenEn : CONFIG.nochmalSprechenDe, { sprache: k.teil === "en" ? "en" : "de" });
     await warte(CONFIG.pauseNachNochmalMs);
-    if (nr === H.karte && R.aktiv && !R.gesperrt) hoerenStarten();
+    if (nr === H.karte && R.aktiv && !R.gesperrt && !R.pause) hoerenStarten();
   };
   mikroZustand("hoert");
-  try { rec.start(); } catch (e) { H.laeuft = false; mikroZustand("wartet"); }
+  try { rec.start(); } catch (e) { H.laeuft = false; mikroZustand("wartet"); bewertungZeigen(true); }
 }
 
 /* =====================================================================
    Spielrunde (gemeinsamer Ablauf für beide Spiele)
    ===================================================================== */
-const R = { aktiv: false, spiel: "abc", stufe: "E", training: false, warteschlange: [], wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, phase: "haupt", gesamt: 10 };
+const R = { aktiv: false, spiel: "abc", stufe: "E", training: false, warteschlange: [], wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: 10 };
 
 function wortIndexWaehlen(k) {
   if (!k.woerter || !k.woerter.length) return 0;
@@ -2380,16 +2532,16 @@ function starteRunde(spiel, stufe, training = false) {
   if (spieltAllein(spiel, stufe)) return starteEinfach(spiel, training, stufe);
   const karten = training ? trainingsAuswahl(spiel) : kartenAuswahl(spiel, stufe);
   if (!karten.length) { hinweis("Keine Karten vorhanden – bitte im Elternmenü › Bibliothek einblenden."); return; }
-  Object.assign(R, { aktiv: true, einfach: false, gezeigt: karten, spiel, stufe, training, warteschlange: karten.map((k) => ({ k, w: wortIndexWaehlen(k), silbe: k.art === "silbenwort" ? Math.floor(Math.random() * k.zeichen.split("|").length) : -1 })), wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, phase: "haupt", gesamt: karten.length });
-  H.manuell = false;
+  Object.assign(R, { aktiv: true, einfach: false, gezeigt: karten, spiel, stufe, training, warteschlange: karten.map((k) => ({ k, w: wortIndexWaehlen(k), silbe: k.art === "silbenwort" ? Math.floor(Math.random() * k.zeichen.split("|").length) : -1 })), wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: karten.length });
+  H.manuell = false; const start = ++H.karte;
   if (!training) { S.letzteRunde[spiel] = karten.map((k) => k.id); speichere(); }
   rundeAufbauen(karten.length, false);
-  mikroZustand(srAktiv() ? "wartet" : "aus");
-  setTimeout(naechsteKarte, 350);
+  bewertungZeigen(false); mikroZustand("aus");
+  setTimeout(() => { if (start === H.karte) naechsteKarte(); }, 350);
 }
 function rundeAufbauen(anzahl, einfach) {
   $("#s-runde").classList.toggle("einfach", einfach);
-  $("#runde-einhorn").innerHTML = einhornBildHTML("listen", krone());
+  $("#runde-einhorn").innerHTML = einhornBildHTML("listen", krone()) + (einfach ? HOER : "");
   $("#fortschritt").innerHTML = Array.from({ length: anzahl }, () => `<span class="st">★</span>`).join("");
   $("#korb-zahl").classList.add("versteckt");
   $("#karte").innerHTML = ""; $("#karte").className = "karte";
@@ -2400,6 +2552,8 @@ function sterneZeigen() {
   const z = $("#korb-zahl"); z.textContent = R.wdh.length; z.classList.toggle("versteckt", R.wdh.length === 0);
 }
 async function naechsteKarte() {
+  const vorher = H.karte;
+  while (R.aktiv && R.pause) { await warte(120); if (vorher !== H.karte) return; }   // „Wirklich aufhören?“ ist gerade offen
   if (!R.aktiv) return;
   if (!R.warteschlange.length) {
     if (R.wdh.length) { R.warteschlange = mische(R.wdh); R.wdh = []; R.phase = "wdh"; }
@@ -2407,20 +2561,20 @@ async function naechsteKarte() {
   }
   R.aktuell = R.warteschlange.shift();
   R.versuche++;
-  H.karte++; H.versuche = 0; H.stille = 0; hoerenStoppen();
-  sterneZeigen();
-  const nr = H.karte;
-  await karteZeichnen(R.aktuell);
-  R.gesperrt = false;
+  H.karte++; H.versuche = 0; H.stille = 0; hoerenStoppen(); sprechenStoppen();
+  sterneZeigen(); bewertungZeigen(false); mikroRuhe();
+  const nr = H.karte, dran = () => nr === H.karte && R.aktiv && !R.gesperrt && !R.pause;
+  await karteZeichnen(R.aktuell); if (nr !== H.karte || !R.aktiv) return;
+  R.gesperrt = false; if (R.pause) return;   // „Wirklich aufhören?“ ist offen: danach macht karteFortsetzen weiter
   // ABC Schwer: Das Kind sagt den Laut. Bei der ersten Karte fragt das Einhorn danach.
-  if (R.spiel === "abc" && R.versuche === 1 && Aufnahmen.hat("de", SATZ.sprechen)) { const v0 = vorleseNr; await Sprache.sprich(SATZ.sprechen); if (v0 !== vorleseNr || nr !== H.karte || !R.aktiv) return; }
+  if (R.spiel === "abc" && R.versuche === 1 && Aufnahmen.hat("de", SATZ.sprechen)) { const v0 = vorleseNr; await Sprache.sprich(SATZ.sprechen); if (v0 !== vorleseNr || !dran()) return; }
   const k = R.aktuell.k, v = vorleseNr;
-  if (k.teil === "en" && CONFIG.enAutoVorlesen[anzeigeStufe()]) await enVorlesen(k, false);
-  if (v !== vorleseNr) return;   // Karte wurde währenddessen angetippt – das Antippen übernimmt das Zuhören
-  if (nr === H.karte && R.aktiv && !R.gesperrt) {
-    if (srAktiv()) { await warte(300); if (nr === H.karte && !R.gesperrt) hoerenStarten(); }
-    else mikroZustand("aus");
-  }
+  if (k.teil === "en" && CONFIG.enAutoVorlesen[anzeigeStufe()]) await enVorlesen(k, false); else await warte(350);
+  if (v !== vorleseNr || !dran()) return;   // Karte wurde währenddessen angetippt – das Antippen übernimmt das Zuhören
+  if (srAktiv()) { await warte(300); if (dran() && v === vorleseNr) hoerenStarten(); }
+  else sprechenLassen();
+  // Sicherheitsnetz: Haken und X kommen in jedem Fall (die Uhr steht, solange die App im Hintergrund ist)
+  setTimeout(() => { if (nr === H.karte && R.aktiv && !SPR.frei && !R.pause && !document.hidden) bewertungZeigen(true); }, 30000);
 }
 function anzeigeStufe() { return R.training ? S.stufe[R.spiel] : R.stufe; }
 function silbenHTML(zeichen) {
@@ -2491,7 +2645,7 @@ async function karteZeichnen(item) {
     } else if (pos > 0) {
       // Der Laut steht nicht am Wortanfang: Bildwort groß und gegliedert zeigen (Dra-ch-e),
       // damit das Bild nicht als Anlaut missverstanden wird
-      html = `${hilfe}<div class="zeile"><div class="lern wortlaut">${gegliedert(wort, pos, zielLaenge(k))}</div><div class="bild">${await bildHTML(k, item.w)}</div></div>`;
+      html = `${hilfe}<div class="zeile wortzeile"><div class="lern wortlaut">${gegliedert(wort, pos, zielLaenge(k))}</div><div class="bild">${await bildHTML(k, item.w)}</div></div>`;
     } else {
       html = `${hilfe}<div class="zeile"><div class="lern${lang ? " lang" : ""}">${anzeigeText(k, stufe)}</div><div class="bild">${await bildHTML(k, item.w)}</div></div>`;
       if (k.art !== "silbenwort" && wort) html += `<div class="bildwort">${markiert(wort, k)}</div>`;
@@ -2522,12 +2676,13 @@ async function karteZeichnen(item) {
 // Während etwas vorgelesen wird, ist das Mikrofon aus – danach wird wieder zugehört (zählt nicht als Versuch)
 let vorleseNr = 0;
 async function mitPauseImHoeren(fn) {
-  if (!R.aktiv || R.gesperrt) return;
-  const nr = H.karte, meine = ++vorleseNr, warAn = H.laeuft || srAktiv();
-  hoerenStoppen(); mikroZustand(srAktiv() ? "wartet" : "aus");
+  if (!R.aktiv || R.gesperrt || R.pause) return;
+  const nr = H.karte, meine = ++vorleseNr, dran = () => meine === vorleseNr && nr === H.karte && R.aktiv && !R.gesperrt && !R.pause;
+  hoerenStoppen(); sprechenStoppen(); mikroRuhe();
   await fn();
-  if (meine !== vorleseNr) return;   // inzwischen erneut angetippt – dieser Durchgang startet das Mikrofon nicht
-  if (warAn && nr === H.karte && R.aktiv && !R.gesperrt && srAktiv()) { await warte(300); if (nr === H.karte && !R.gesperrt && meine === vorleseNr) hoerenStarten(); }
+  if (!dran()) return;   // inzwischen erneut angetippt – dieser Durchgang startet das Mikrofon nicht
+  await warte(300); if (!dran()) return;
+  if (srAktiv()) hoerenStarten(); else if (!SPR.frei) sprechenLassen();
 }
 async function enVorlesen(k, langsam) {
   const text = ersetze(k.text);
@@ -2546,13 +2701,15 @@ function naechstesLob() {
 }
 function fehlerMerken(k) {
   const liste = S.fehler[spielVonKarte(k)];
-  if (!liste.some((e) => e.id === k.id)) liste.push({ id: k.id, seit: Date.now(), richtig: 0 });
+  const e = liste.find((x) => x.id === k.id);
+  if (e) e.richtig = 0; else liste.push({ id: k.id, seit: Date.now(), richtig: 0 });
 }
-function trainingRichtig(k) {
+// Richtig: Das Körbchen leert sich von selbst, im Training und in normalen Runden. „sitzt“ = die Karte ist jetzt sicher.
+function trainingRichtig(k, sitzt = false) {
   const sp = spielVonKarte(k), e = S.fehler[sp].find((x) => x.id === k.id);
   if (!e) return;
   e.richtig = (e.richtig || 0) + 1;
-  if (e.richtig >= CONFIG.trainingRichtigBisFertig) S.fehler[sp] = S.fehler[sp].filter((x) => x.id !== k.id);
+  if (sitzt || e.richtig >= CONFIG.trainingRichtigBisFertig) S.fehler[sp] = S.fehler[sp].filter((x) => x.id !== k.id);
 }
 function korbAnimation() {
   const karte = $("#karte"), korb = $("#koerbchen");
@@ -2564,12 +2721,12 @@ function korbAnimation() {
   setTimeout(() => korb.classList.add("wackeln"), 650); setTimeout(() => korb.classList.remove("wackeln"), 1200);
 }
 async function bewerte(richtig) {
-  if (!R.aktiv || R.gesperrt || !R.aktuell) return;
-  R.gesperrt = true; hoerenStoppen(); mikroZustand(srAktiv() ? "wartet" : "aus");
+  if (!R.aktiv || R.gesperrt || R.pause || !R.aktuell) return;
+  R.gesperrt = true; hoerenStoppen(); sprechenStoppen(); Sprache.stop(); mikroRuhe();
   const item = R.aktuell, k = item.k, nr = H.karte;
   if (richtig) {
     R.richtig++; sterneZeigen(); Ton.spiele("richtig");
-    if (R.training) trainingRichtig(k);
+    if (R.training || R.phase === "haupt") trainingRichtig(k);
     speichere();
     einhornAnim($("#runde-einhorn .einhorn"), "huepfen", 900);
     const lob = S.lobVorlesen ? Sprache.sprich(naechstesLob(), { sprache: k.teil === "en" ? "en" : "de" }) : Promise.resolve();
@@ -2589,24 +2746,30 @@ async function bewerte(richtig) {
   if (nr === H.karte) naechsteKarte();
 }
 function rundeEinrichten() {
-  $("#b-ja").onclick = () => bewerte(true);
-  $("#b-nein").onclick = () => bewerte(false);
-  $("#mikro").onclick = () => { if (!R.aktiv || R.gesperrt) return; entsperren(); H.stille = 0; Sprache.stop(); hoerenStarten(true); };
+  $("#b-ja").onclick = () => { if (SPR.frei) bewerte(true); };
+  $("#b-nein").onclick = () => { if (SPR.frei) bewerte(false); };
+  $("#mikro").onclick = () => {
+    if (!R.aktiv || R.gesperrt || R.pause) return; entsperren();
+    if (srAktiv()) { H.stille = 0; Sprache.stop(); hoerenStarten(true); return; }
+    const z = $("#mikro").dataset.z;
+    if (z === "hoert") Mikro.fertig();                  // fertig gesprochen
+    else if (z === "spielt") Aufnahmen.stop();          // genug gehört
+    else if (SPR.frei) { Sprache.stop(); sprechenLassen(true); }   // noch einmal sprechen
+  };
   $("#runde-home").onclick = async () => {
     if (!R.aktiv) return nachHause();
-    const warGesperrt = R.gesperrt;
-    if (R.einfach) einfachPause(true); else { R.gesperrt = true; hoerenStoppen(); }
+    if (R.einfach) einfachPause(true); else { R.pause = true; hoerenStoppen(); sprechenStoppen(); }
     Sprache.stop();
     const auf = await frage(SATZ.aufhoeren, "🏠", true, true);
     Sprache.stop();
     if (auf) { speichere(); nachHause(); }
     else if (R.einfach) einfachPause(false);
-    else { R.gesperrt = warGesperrt; if (!R.gesperrt && srAktiv()) hoerenStarten(); }
+    else { R.pause = false; karteFortsetzen(); }
   };
 }
 function ergebnisFuer(versuche) { return CONFIG.bewertung.find((b) => versuche <= b.bis); }
 async function rundeEnde() {
-  R.aktiv = false; hoerenStoppen(); mikroZustand("aus");
+  R.aktiv = false; hoerenStoppen(); sprechenStoppen(); mikroZustand("aus");
   const erg = ergebnisFuer(R.versuche);
   rundeZaehlen();
   await belohnenUndBerg(erg, R.spiel);
@@ -2621,7 +2784,7 @@ async function belohnenUndBerg(erg, spiel) {
   else S.berg.punkte = neu;
   speichere();
   await zeigeSzene(erg, spiel);
-  await bergNachRunde(alt, erg.punkte, krone);
+  if (aktuellerScreen === "s-szene") await bergNachRunde(alt, erg.punkte, krone);
 }
 
 /* =====================================================================
@@ -2632,7 +2795,9 @@ async function belohnenUndBerg(erg, spiel) {
    English:     „Touch the cat!“ – Bild antippen – „It's a cat!“ – nachsprechen.
    Gezählt wird nur der erste Tipp. Werte stehen in einstellungen.js › einfach.
    ===================================================================== */
-const EF = { nr: 0, phase: "", pause: false, unterbrochen: false, loesen: null, wdhNr: 0, wiederholen: null, platz: -1, platzOft: 0, jetztDu: false, tippWeiter: null };
+const EF = { nr: 0, phase: "", pause: false, unterbrochen: false, redet: false, loesen: null, wdhNr: 0, wiederholen: null, platz: -1, platzOft: 0, jetztDu: false, tippWeiter: null };
+// Lautsprecher am Einhorn: Antippen wiederholt die Aufgabe
+const HOER = `<span class="hoer" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#7A4A35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8,19 h8 l11,-9 v28 l-11,-9 h-8 z" fill="#D9C8EE"/><path d="M33,17 q5,7 0,14 M38,11 q9,13 0,26"/></svg></span>`;
 
 function wortNr(k, wort) { const i = (k.woerter || []).findIndex((w) => w[0] === wort); return i < 0 ? 0 : i; }
 function spieltAllein(spiel, stufe) { return stufe === "E" || (spiel === "abc" && stufe === "M"); }
@@ -2651,37 +2816,76 @@ function standId(k, stufe) { return stufe === "M" ? "m:" + k.id : k.id; }
 const THEMA_NAME = { tiere: "Tiere", essen: "Essen", familie: "Familie", anziehen: "Anziehen" };
 // Themen in der Reihenfolge aus einstellungen.js › suchauftraege, danach eventuelle weitere
 function themen(karten) { const l = new Set(karten.map((k) => k.thema)), fest = Object.keys(SUCHAUFTRAEGE); return fest.filter((t) => l.has(t)).concat(Array.from(l).filter((t) => t && !fest.includes(t))); }
-// Füllt auf n Aufgaben auf: erst alle Karten einmal, dann ein Teil noch einmal, nie zweimal direkt hintereinander
-function aufgabenListe(karten, n) {
-  const aus = [];
-  while (karten.length && aus.length < n) {
-    const teil = mische(karten).slice(0, n - aus.length);
-    if (aus.length && teil.length > 1 && teil[0].id === aus[aus.length - 1].id) teil.push(teil.shift());
-    aus.push(...teil);
+/* ---------- Welche Karten kommen dran? ----------
+   Eine Runde mischt unsichere, neue und sichere Karten (einstellungen.js › einfach › runde).
+   Unsicher zuerst: was zuletzt falsch war, dann was am längsten zurückliegt. Sichere Karten kommen zur Auffrischung. */
+function istSicher(st) { return !!st && st.l.length >= 3 && st.l.every((x) => x); }
+function sitztUeberall(id) { const l = [id, "m:" + id].map((x) => S.statistik[x]).filter(Boolean); return l.length > 0 && l.every(istSicher); }
+// 0 = zuletzt dreimal richtig, 1 = dreimal falsch, dazwischen nach den letzten drei Antworten
+function schwaeche(st) { return st ? 1 - (st.l.reduce((a, b) => a + b, 0) + (3 - st.l.length) * .5) / 3 : .5; }
+function absteigend(liste, wert) { return liste.map((k) => [wert(k), k]).sort((a, b) => b[0] - a[0]).map((x) => x[1]); }
+// Neue Buchstaben: erst die aus dem Namen des Kindes, dann nach der Liste in einstellungen.js
+function neuRang(stufe) {
+  const folge = [...grossForm(S.kindName || "")].concat((stufe === "M" ? EINFACH.reihenfolgeMittel : EINFACH.reihenfolge).map(grossForm));
+  return (k) => { const i = folge.indexOf(grossForm(k.zeichen)); return i < 0 ? 999 : i; };
+}
+function rundeMischen(alle, spiel, stufe, n) {
+  const zahl = EINFACH.runde, st = (k) => S.statistik[standId(k, stufe)], her = (k) => Math.max(0, S.rundenNr - ((st(k) || {}).r || 0));
+  const teil = { neu: [], uebt: [], sicher: [] }; alle.forEach((k) => teil[lernStand(k, stufe)].push(k));
+  const rang = neuRang(stufe), neu = teil.neu.sort((a, b) => rang(a) - rang(b));
+  const uebt = absteigend(teil.uebt, (k) => schwaeche(st(k)) * 2 + (st(k).l[st(k).l.length - 1] ? 0 : 1) + Math.min(4, her(k)) * .35 + Math.random() * .5);
+  const sicher = absteigend(teil.sicher, (k) => her(k) + Math.random() * 1.5);
+  const aus = [], mal = new Map();
+  const nimm = (liste, wieViele, hoechstens = 1) => {
+    for (const k of liste) {
+      if (wieViele <= 0 || aus.length >= n) return;
+      const m = mal.get(k.id) || 0; if (m >= hoechstens) continue;
+      mal.set(k.id, m + 1); aus.push(k); wieViele--;
+    }
+  };
+  const nNeu = Math.min(neu.length, (S.letztesErgebnis[spiel + stufe] || 0) >= .9 ? zahl.neuNachGold : zahl.neu), nSicher = Math.min(sicher.length, zahl.sicher);
+  // Höchstens sechs Unsichere, damit genug gelingt. Mehr nur, solange es noch kaum Sichere gibt.
+  const nUebt = Math.max(0, Math.min(n - nNeu - nSicher, Math.max(zahl.unsicher, n - nNeu - sicher.length)));
+  nimm(neu, nNeu); nimm(sicher, nSicher); nimm(uebt, nUebt);
+  // Noch Platz? Unsichere ein zweites Mal, in den ersten Runden mehr Neue, Neue zweimal, dann Sichere
+  const dran = (liste) => liste.filter((k) => mal.has(k.id)), schwach = absteigend(dran(uebt), (k) => schwaeche(st(k)) + Math.random() * .1);
+  nimm(schwach, Math.min(nUebt, zahl.unsicher) - schwach.length, 2);
+  nimm(neu, zahl.ersteRunde - mal.size); nimm(dran(neu), n, 2);
+  nimm(sicher, n); nimm(schwach, n, 2); nimm(neu, n); nimm(mische(alle), n, 2);
+  while (alle.length && aus.length < n) aus.push(...mische(alle).slice(0, n - aus.length));   // nur wenn fast alles ausgeblendet ist
+  return verteilen(aus, new Set(neu.map((k) => k.id)));
+}
+// Reihenfolge: nie zweimal dasselbe kurz hintereinander und möglichst nicht mit etwas Neuem anfangen
+function verteilen(liste, neue = new Set()) {
+  let beste = liste, wenigste = Infinity;
+  for (let v = 0; v < 80 && wenigste > 0; v++) {
+    const l = mische(liste); let strafe = l.length && neue.has(l[0].id) && l.some((k) => !neue.has(k.id)) ? 1 : 0;
+    l.forEach((k, i) => { if (i > 0 && l[i - 1].id === k.id) strafe += 10; if (i > 1 && l[i - 2].id === k.id) strafe += 3; });
+    if (strafe < wenigste) { wenigste = strafe; beste = l; }
   }
-  return aus;
+  return beste;
 }
 function einfachAuswahl(spiel, training, stufe = "E") {
   const alle = tippKarten(spiel, stufe), n = CONFIG.kartenProRunde;
   if (training) {
+    // Das Körbchen: jede Karte daraus bis zu zweimal, dazu andere
     const offen = S.fehler[spiel].slice().sort((a, b) => a.seit - b.seit).map((e) => alle.find((k) => k.id === e.id)).filter(Boolean).slice(0, n);
-    const rest = mische(alle.filter((k) => !offen.includes(k)));
-    return aufgabenListe(offen.concat(rest.slice(0, n - offen.length)), n);
+    const aus = offen.concat(offen, mische(alle.filter((k) => !offen.includes(k)))).slice(0, n);
+    while (alle.length && aus.length < n) aus.push(...mische(alle).slice(0, n - aus.length));
+    return verteilen(aus);
   }
-  if (spiel === "abc") {
-    if (alle.length < 3) return [];
-    // Am seltensten geübte zuerst: So ist nach drei Runden jeder Buchstabe einmal dran gewesen
-    const letzte = new Set(S.letzteRunde.abc || []);
-    const wert = (k) => { const st = S.statistik[standId(k, stufe)]; return (st ? st.n - (st.l.every((x) => x) ? 0 : 0.6) : 0) + (letzte.has(k.id) ? 0.8 : 0) + Math.random() * 0.5; };
-    return aufgabenListe(alle.map((k) => [wert(k), k]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]), n);
-  }
+  if (spiel === "abc") return alle.length < 3 ? [] : rundeMischen(alle, spiel, stufe, n);
   // English: ein Thema pro Runde, die Themen wechseln reihum
   const namen = themen(alle).filter((t) => alle.filter((k) => k.thema === t).length >= 3);
   if (!namen.length) return [];
   const alleNamen = themen(BIBLIOTHEK.filter((k) => k.thema)), start = alleNamen.indexOf(S.letztesThema);
   const thema = alleNamen.map((_, i) => alleNamen[(start + 1 + i) % alleNamen.length]).find((t) => namen.includes(t)) || namen[0];
   S.letztesThema = thema;
-  return aufgabenListe(alle.filter((k) => k.thema === thema), n);
+  const karten = alle.filter((k) => k.thema === thema); if (karten.length > n) return rundeMischen(karten, spiel, stufe, n);
+  // Jedes Wort einmal, die unsichersten zweimal
+  const aus = karten.slice();
+  while (aus.length < n) aus.push(...absteigend(karten, (k) => schwaeche(S.statistik[k.id]) + Math.random() * .1).slice(0, n - aus.length));
+  return verteilen(aus);
 }
 // Zwei falsche Antworten dazu – ohne ähnlich aussehende oder ähnlich klingende Paare und
 // ohne Zeichen, die im Wort selbst vorkommen
@@ -2729,15 +2933,34 @@ async function sage(text, sp, gilt) {
     return gilt();
   }
 }
-// Tipp aufs Einhorn: die Aufgabe noch einmal hören, beliebig oft und ohne Einfluss auf die Wertung
-async function aufgabeWiederholen(nurErstes = false) {
-  if (EF.phase !== "bereit" || !EF.wiederholen) return;
-  const nr = ++EF.wdhNr, u = $("#runde-einhorn .einhorn"); einhornAnim(u, "nicken");
-  for (const [sp, t] of nurErstes ? EF.wiederholen.slice(0, 1) : EF.wiederholen) {
-    await Sprache.sprich(ersetze(t), { sprache: sp });
+// Spricht nebenbei: Das Kind darf dabei schon tippen. Ein Tipp, eine Pause oder die nächste Ansage beendet es.
+async function nebenbei(texte) {
+  const nr = ++EF.wdhNr, u = $("#runde-einhorn .einhorn"); EF.redet = true; einhornAnim(u, "nicken");
+  for (const [sp, text] of texte) {
+    await Sprache.sprich(ersetze(text), { sprache: sp });
     if (nr !== EF.wdhNr || EF.phase !== "bereit") return;
   }
-  einhornAnim(u, null);
+  EF.redet = false; einhornAnim(u, null);
+}
+// Tipp aufs Einhorn: die Aufgabe noch einmal hören, beliebig oft und ohne Einfluss auf die Wertung
+async function aufgabeWiederholen(nurErstes = false) {
+  if (EF.phase === "bereit" && EF.wiederholen) await nebenbei(nurErstes ? EF.wiederholen.slice(0, 1) : EF.wiederholen);
+}
+/* Stille: Meldet sich das Kind nicht, fragt das Einhorn nach ein paar Sekunden noch einmal, höchstens dreimal.
+   Beim dritten Mal leuchtet die Antwort. Die Uhr beginnt nach jeder Ansage neu und steht in der Pause.
+   Ergebnis: Funktion zum Beenden */
+function beiStille({ redet, angehalten, fragen, zeigen }) {
+  if (!(EINFACH.nachfragenMs > 0)) return () => { };
+  let still = 0, mal = 0;
+  const uhr = setInterval(() => {
+    if (redet()) { still = 0; return; }
+    if (angehalten() || mal >= 3) return;
+    still += 250; if (still < EINFACH.nachfragenMs) return;
+    still = 0; mal++; if (mal === 3) zeigen();
+    $$(".hoer").forEach((h) => { h.classList.remove("ruft"); void h.offsetWidth; h.classList.add("ruft"); });
+    fragen();
+  }, 250);
+  return () => clearInterval(uhr);
 }
 function aufTipp() {
   return new Promise((res) => {
@@ -2750,33 +2973,40 @@ function ergebnisMerken(item, treffer) {
   const k = item.k;
   item.treffer = treffer;
   if (R.phase !== "haupt") return;           // Wiederholungen am Ende zählen nirgends
-  const sid = standId(k, R.stufe), st = S.statistik[sid] || { n: 0, t: 0, l: [] };
+  const sid = standId(k, R.stufe), st = S.statistik[sid] || { n: 0, t: 0, l: [] }, vorher = istSicher(st);
   st.n++; if (treffer) st.t++;
-  st.l = st.l.concat(treffer ? 1 : 0).slice(-3);
+  st.l = st.l.concat(treffer ? 1 : 0).slice(-3); st.r = S.rundenNr;
+  if (!istSicher(st)) delete st.si; else if (!vorher) st.si = heute();   // sitzt seit heute (für den Wochenblick)
   if (!st.s && st.t >= EINFACH.stickerTreffer) st.s = heute();   // verdienter Sticker (Album folgt)
   S.statistik[sid] = st;
-  if (treffer) { R.treffer++; if (R.training) trainingRichtig(k); }
+  if (treffer) { R.treffer++; trainingRichtig(k, istSicher(st)); }
   else { fehlerMerken(k); if (!R.wdh.some((x) => x.k.id === k.id)) R.wdh.push({ k }); }
   speichere();
 }
-// Frage stellen und tippen lassen, mit sanfter Hilfe. Ergebnis: true = gelöst, false = abgebrochen
-async function tippenLassen(item, frage, hilfe, gilt) {
-  if (!(await sage(frage[1], frage[0], gilt))) return false;
-  let falsch = 0;
+/* Frage stellen und tippen lassen, mit sanfter Hilfe. sofort = das Kind darf schon tippen, während das
+   Einhorn noch fragt (ABC: das Wort war da schon ganz zu hören). Ergebnis: true = gelöst, false = abgebrochen */
+async function tippenLassen(item, frage, hilfe, gilt, sofort) {
+  if (!sofort && !(await sage(frage[1], frage[0], gilt))) return false;
+  let falsch = 0, gezeigt = false, sagen = sofort ? frage : null;
+  const zeigen = () => $$("#karte .ef-knopf").forEach((b) => { if (b.dataset.id === item.k.id) b.classList.add("leuchtet"); });
   for (;;) {
-    const knopf = await aufTipp();
+    await freieBahn(); if (!gilt()) return false;
+    const tipp = aufTipp();
+    EF.redet = false; if (sagen) nebenbei([sagen]);
+    const ruhig = beiStille({ redet: () => EF.redet, angehalten: () => EF.pause || document.hidden, fragen: () => aufgabeWiederholen(), zeigen: () => { gezeigt = true; zeigen(); } });
+    const knopf = await tipp; ruhig();
     $("#karte").classList.remove("bereit"); EF.wdhNr++;
     if (!knopf || !gilt()) return false;
     Sprache.stop();
     const richtig = knopf.dataset.id === item.k.id;
-    if (item.treffer == null) ergebnisMerken(item, richtig);
+    if (item.treffer == null) ergebnisMerken(item, richtig && !gezeigt);   // hat die Antwort schon geleuchtet, zählt der Tipp nicht als Treffer
     if (richtig) return true;
     // Falsch: wackeln und blass werden, kein Fehlerton. Beim zweiten Mal leuchtet die richtige Antwort.
     falsch++;
     knopf.classList.add("falsch"); knopf.disabled = true;
-    if (falsch >= 2) $$("#karte .ef-knopf").forEach((b) => { if (b.dataset.id === item.k.id) b.classList.add("leuchtet"); });
+    if (falsch >= 2) zeigen();
     await warte(350); if (!gilt()) return false;
-    if (!(await sage(hilfe[1], hilfe[0], gilt))) return false;
+    sagen = hilfe;
   }
 }
 function einfachSterne() {
@@ -2819,8 +3049,8 @@ async function aufgabeAbc(item, gilt) {
   if (!(await sage(a.zeigen, "de", gilt))) return false;
   karte.querySelector(".ef-wahl").innerHTML = wahlFuer(k, "abc", stufe, a.wort).map((x) => { const t = knopfText(x, a.luecke, stufe); return `<button class="ef-knopf${t.length > 1 ? " lang" + t.length : /[ÄÖÜ]/.test(t) ? " umlaut" : ""}" data-id="${esc(x.id)}" aria-label="${esc(t)}" disabled><span>${esc(t)}</span></button>`; }).join("");
   karte.classList.add("mit-wahl");
-  await warte(450); if (!gilt()) return false;
-  if (!(await tippenLassen(item, ["de", a.frage], ["de", a.hilfe], gilt))) return false;
+  await warte(400); if (!gilt()) return false;
+  if (!(await tippenLassen(item, ["de", a.frage], ["de", a.hilfe], gilt, true))) return false;
   // Richtig: Der Buchstabe hüpft, das Wort erscheint mit farbigem Laut
   EF.phase = "geloest"; karte.classList.add("geloest");
   $$(".ef-knopf", karte).forEach((b) => b.classList.add(b.dataset.id === k.id ? "richtig" : "weg"));
@@ -2837,7 +3067,7 @@ async function aufgabeEn(item, gilt) {
   EF.phase = "zeigen"; EF.wiederholen = [["en", k.aufgabe]];
   const karte = karteAufbauen("ef-en mit-wahl", `<div class="ef-wahl">${wahl.map((x, i) => `<button class="ef-knopf" data-id="${esc(x.id)}" aria-label="Bild ${i + 1}" disabled><span>${bilder[i]}</span></button>`).join("")}</div>`);
   await warte(500); if (!gilt()) return false;
-  if (!(await tippenLassen(item, ["en", k.aufgabe], ["en", k.aufgabe], gilt))) return false;
+  if (!(await tippenLassen(item, ["en", k.aufgabe], ["en", k.aufgabe], gilt, false))) return false;   // „Touch the cat!“: das Wort kommt am Ende, also erst ganz hören
   // Richtig: Das Bild wird groß, dann spricht das Kind den Satz nach
   EF.phase = "geloest";
   const i = wahl.findIndex((x) => x.id === k.id);
@@ -2865,10 +3095,7 @@ async function nachsprechen(gilt) {
   }
   if (erg.puffer) {
     zeichen("🔊", "spielt"); EF.tippWeiter = () => Aufnahmen.stop();
-    await warte(250);                         // iPad: Tonausgabe nach dem Mikrofon kurz umschalten lassen
-    await freieBahn(); if (!gilt()) return false;
-    if (Ton.ctx && Ton.ctx.state !== "running") { try { await Promise.race([Ton.ctx.resume(), warte(800)]); } catch (e) { } }
-    await Aufnahmen.spielePuffer(erg.puffer); erg.puffer = null;
+    await eigeneStimme(erg.puffer, gilt); erg.puffer = null; if (!gilt()) return false;
   } else if (erg.fehler && erg.fehler !== "abbruch") {
     // Kein Mikrofon oder keine Erlaubnis: einfach Zeit zum Sprechen lassen, ohne Fehlermeldung
     zeichen("🗣️", "hoert ohne");
@@ -2888,10 +3115,10 @@ async function starteEinfach(spiel, training, stufe = "E") {
   if (!da) { hinweis("Die Stimmen sind noch nicht geladen. Bitte die App einmal mit Internet öffnen.", 5000); return; }
   const karten = einfachAuswahl(spiel, training, stufe);
   if (!karten.length) { hinweis("Zu wenige Karten für diese Stufe – bitte im Elternmenü › Bibliothek prüfen.", 5000); return; }
-  Object.assign(R, { aktiv: true, einfach: true, spiel, stufe, training, warteschlange: karten.map((k) => ({ k })), wdh: [], aktuell: null, versuche: 0, richtig: 0, treffer: 0, gesperrt: true, phase: "haupt", gesamt: karten.length, gezeigt: karten });
-  Object.assign(EF, { phase: "", pause: false, unterbrochen: false, loesen: null, platz: -1, platzOft: 0, jetztDu: true, tippWeiter: null, wiederholen: null });
+  Object.assign(R, { aktiv: true, einfach: true, spiel, stufe, training, warteschlange: karten.map((k) => ({ k })), wdh: [], aktuell: null, versuche: 0, richtig: 0, treffer: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: karten.length, gezeigt: karten });
+  Object.assign(EF, { phase: "", pause: false, unterbrochen: false, redet: false, loesen: null, platz: -1, platzOft: 0, jetztDu: true, tippWeiter: null, wiederholen: null });
   if (!training) S.letzteRunde[spiel] = Array.from(new Set(karten.map((k) => k.id)));
-  speichere();
+  S.rundenNr++; speichere();
   rundeAufbauen(karten.length, true);
   await warte(350);
   einfachRunde(nr);
@@ -2908,6 +3135,7 @@ async function einfachRunde(nr) {
     if (!(await (R.spiel === "en" ? aufgabeEn : aufgabeAbc)(R.aktuell, gilt))) return;
   }
   EF.phase = "";
+  if (!R.training) S.letztesErgebnis[R.spiel + R.stufe] = R.treffer / Math.max(1, R.gesamt);
   rundeZaehlen();
   await belohnenUndBerg(medailleFuer(R.treffer, R.gesamt), R.spiel);
 }
@@ -2977,15 +3205,17 @@ async function tagesAbschluss() {
   zeige("s-nacht"); $("#s-nacht").classList.remove("dunkel");
   if (a) {
     box.innerHTML = `<div class="nacht-oben">
-        <button class="nacht-einhorn" aria-label="Nochmal hören">${einhornBildHTML("listen", krone())}</button>
+        <button class="nacht-einhorn" aria-label="Nochmal hören">${einhornBildHTML("listen", krone())}${HOER}</button>
         <button class="nacht-karte" aria-label="Nochmal hören">${a.bild}<span class="nacht-haus">🔍🏠</span></button>
       </div>
       <div class="nacht-wahl">${a.wahl.map((w, i) => `<button class="ef-knopf" data-i="${i}" aria-label="${esc(w.wort || "Bild " + (i + 1))}"><span>${bildZeichen(w.bild)}</span></button>`).join("")}</div>
       <button class="knopf rund k-ja nacht-weiter" aria-label="Weiter"><span class="pfeil">▶</span></button>`;
     const u = () => box.querySelector(".einhorn");
-    let fertig = () => { }, falsch = 0, gesperrt = false, sprichtNr = 0;
+    let fertig = () => { }, falsch = 0, gesperrt = false, sprichtNr = 0, redet = false;
     const weiter = new Promise((res) => { fertig = res; });
-    const frage = () => { sprichtNr++; einhornAnim(u(), "nicken", 2500); return Sprache.sprich(a.satz, { sprache: a.sp }); };
+    const sagen = async (text) => { const meine = sprichtNr; redet = true; await Sprache.sprich(text, { sprache: a.sp }); if (meine === sprichtNr) redet = false; };
+    const frage = () => { sprichtNr++; einhornAnim(u(), "nicken", 2500); return sagen(a.satz); };
+    const zeigen = () => $$(".ef-knopf", box).forEach((x) => { if (a.wahl[+x.dataset.i].richtig) x.classList.add("leuchtet"); });
     box.querySelector(".nacht-weiter").onclick = () => fertig();
     box.querySelector(".nacht-einhorn").onclick = frage; box.querySelector(".nacht-karte").onclick = frage;
     $$(".nacht-wahl .ef-knopf", box).forEach((b) => b.onclick = async () => {
@@ -2994,19 +3224,20 @@ async function tagesAbschluss() {
       if (w.richtig) {
         gesperrt = true; b.classList.remove("leuchtet"); b.classList.add("richtig"); $$(".ef-knopf", box).forEach((x) => { if (x !== b) x.classList.add("weg"); });
         Ton.spiele("richtig"); einhornAnim(u(), "huepfen", 900); konfettiStreuen(box, 30);
-        await warte(500); if (gilt() && w.wort) await Sprache.sprich(w.wort, { sprache: a.sp });
+        await warte(500); if (gilt() && w.wort) await sagen(w.wort);
         await warte(1300); fertig(); return;
       }
       // Falsch: wie im Spiel – blass werden, Wort hören, beim zweiten Mal leuchtet die Antwort
       falsch++; b.classList.add("falsch");
-      if (falsch >= 2) $$(".ef-knopf", box).forEach((x) => { if (a.wahl[+x.dataset.i].richtig) x.classList.add("leuchtet"); });
-      if (w.wort) await Sprache.sprich(w.wort, { sprache: a.sp });
+      if (falsch >= 2) zeigen();
+      if (w.wort) await sagen(w.wort);
       await warte(250); if (gilt() && meine === sprichtNr && !gesperrt) frage();
     });
     setTimeout(() => fertig(), 120000);        // Kind ist weggelaufen: von selbst weiter
     await warte(500); if (!gilt()) return;
     if (!sprichtNr) frage();
-    await weiter; if (!gilt()) return;
+    const ruhig = beiStille({ redet: () => redet, angehalten: () => gesperrt || document.hidden || !gilt(), fragen: frage, zeigen });
+    await weiter; ruhig(); if (!gilt()) return;
     Sprache.stop();
   }
   $("#s-nacht").classList.add("dunkel");
@@ -3145,12 +3376,13 @@ function bergSVG(id) {
   const stationen = st.map((s, i) => {
     const [x, y] = BERG_PUNKTE[i] || [150, 54];
     return `<g class="station" data-i="${i}" transform="translate(${x},${y})">
-      <circle class="treffer" r="30" fill="transparent"/>
+      <circle class="treffer" r="30" fill="transparent"/><rect class="treffer" x="-44" y="16" width="88" height="24" fill="transparent"/>
       <circle class="ring" r="19" fill="#fff" stroke="#C7B0EC" stroke-width="3.5"/>
       <text class="symbol" y="7" text-anchor="middle" font-size="19">${s.symbol}</text>
-      <text class="schloss" y="7" text-anchor="middle" font-size="19">🔒</text>
-      <text class="label" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4A3A48" stroke="#fff" stroke-width="3.5" paint-order="stroke">${esc(s.name)}</text></g>`;
+      <text class="schloss" y="7" text-anchor="middle" font-size="19">🔒</text></g>`;
   }).join("");
+  // Die Namen liegen über dem Einhorn, damit es sie beim Wandern nicht verdeckt
+  const namen = st.map((s, i) => { const [x, y] = BERG_PUNKTE[i] || [150, 54]; return `<text class="label" data-i="${i}" x="${x}" y="${y + 34}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4A3A48" stroke="#fff" stroke-width="3.5" paint-order="stroke">${esc(s.name)}</text>`; }).join("");
   const farben = ["#F2A9BF", "#F6C99A", "#F3E39A", "#A8E2C0", "#9CCBF0", "#C7B0EC"];
   const regenbogen = farben.map((f, i) => { const r = 120 - i * 8; return `<path d="M${150 - r},132 A${r},${r} 0 0 1 ${150 + r},132" stroke="${f}" stroke-width="8" fill="none" opacity=".75"/>`; }).join("");
   return `<svg class="berg-svg" id="berg-${id}" viewBox="0 0 300 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -3172,6 +3404,7 @@ function bergSVG(id) {
     ${BERG_SEGMENTE.map((d, i) => `<path class="seg" data-i="${i}" d="${d}" fill="none" stroke="none"/>`).join("")}
     ${stationen}
     <g class="reiter"><g class="einhorn${krone()}"><g class="u-ganz"><svg x="-24" y="-54" width="48" height="60" viewBox="0 0 336 422" preserveAspectRatio="xMidYMax meet" overflow="visible"><image href="${EINHORN_POSEN.wave}" width="336" height="422"/>${S.trophaeen.kronen > 0 ? posenKrone("wave") : ""}</svg></g></g></g>
+    <g class="namen">${namen}</g>
   </svg>`;
 }
 function bergPosition(svg, p) {
@@ -3198,6 +3431,7 @@ function bergReiterSetzen(svg, p) {
     s.classList.toggle("erreicht", erreicht);
     s.classList.toggle("gesperrt", !erreicht);
   });
+  $$(".label", svg).forEach((l) => l.classList.toggle("gesperrt", +l.dataset.i > idx));
 }
 function schlossAufmachen(st) {
   const schloss = st.querySelector(".schloss"); if (schloss) schloss.textContent = "🔓";
@@ -3211,7 +3445,7 @@ function bergAnsehen() {
   $("#berg-gross").innerHTML = bergSVG("gross");
   const svg = $("#berg-gross svg");
   bergReiterSetzen(svg, S.berg.punkte); bergInfo(S.berg.punkte);
-  $("#berg-knoepfe").classList.add("versteckt");
+  $("#berg-knoepfe").className = "berg-knoepfe versteckt";
   stationenAntippbar(svg);
 }
 /* ---------- Stationen nochmal ansehen ----------
@@ -3239,7 +3473,7 @@ function stationenAntippbar(svg) {
     finally { stationSpieltGerade = false; }
   });
 }
-function animiereReiter(svg, von, bis) {
+function animiereReiter(svg, von, bis, gilt = () => true) {
   return new Promise((res) => {
     const dauer = WENIG_BEWEGUNG ? 50 : Math.max(900, Math.min(3200, (bis - von) * 700));
     const reiter = svg.querySelector(".reiter .einhorn");
@@ -3247,6 +3481,7 @@ function animiereReiter(svg, von, bis) {
     svg.dataset.animiert = "1";
     const t0 = performance.now();
     const schritt = (t) => {
+      if (!gilt()) { svg.dataset.animiert = ""; res(); return; }   // der Berg wurde verlassen
       const a = Math.max(0, Math.min(1, (t - t0) / dauer)), e = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
       bergReiterSetzen(svg, von + (bis - von) * e);
       if (a < 1) requestAnimationFrame(schritt); else { einhornAnim(reiter, null); svg.dataset.animiert = ""; res(); }
@@ -3386,40 +3621,45 @@ async function stationFeiern(i) { await stationPopup(i, false); }
 async function zielFeiern() { await stationPopup(CONFIG.stationen.length - 1, true); }
 async function bergNachRunde(alt, plus, krone) {
   zeige("s-berg");
-  $("#berg-knoepfe").classList.add("versteckt");
+  // Verlässt das Kind den Berg (Haus-Knopf), hört die Wanderung sofort auf. Der Stand ist längst gespeichert.
+  const nr = screenNr, gilt = () => nr === screenNr;
+  // Die Knöpfe sind noch unsichtbar, ihr Platz ist aber schon frei: So springt der Berg nicht, wenn sie erscheinen
+  $("#berg-knoepfe").className = "berg-knoepfe unsichtbar";
   $("#berg-gross").innerHTML = bergSVG("gross");
   const svg = $("#berg-gross svg");
   const ziel = bergZiel();
   bergReiterSetzen(svg, alt); bergInfo(alt);
-  await warte(500);
+  await warte(500); if (!gilt()) return;
   const ende = Math.min(alt + plus, ziel);
   // Stationen auf dem Weg einzeln feiern
   let p = alt;
   for (let i = 1; i < CONFIG.stationen.length; i++) {
     const sp = CONFIG.stationen[i].punkte;
     if (sp > alt && sp <= ende) {
-      await animiereReiter(svg, p, sp); p = sp; bergInfo(p);
+      await animiereReiter(svg, p, sp, gilt); if (!gilt()) return;
+      p = sp; bergInfo(p);
       // Das Schloss springt gerade auf – kurz zuschauen lassen, dann die Szene
-      await warte(WENIG_BEWEGUNG ? 300 : 1150);
+      await warte(WENIG_BEWEGUNG ? 300 : 1150); if (!gilt()) return;
       const st = svg.querySelector(`.station[data-i="${i}"]`); if (st) { st.classList.add("puls"); }
       if (i === CONFIG.stationen.length - 1) await zielFeiern(); else await stationFeiern(i);
+      if (!gilt()) return;
     }
   }
-  if (p < ende) { await animiereReiter(svg, p, ende); bergInfo(ende); }
+  if (p < ende) { await animiereReiter(svg, p, ende, gilt); if (!gilt()) return; bergInfo(ende); }
   if (krone) {
     // neue Tour beginnt (mit Überschuss)
     $("#berg-gross").innerHTML = bergSVG("gross");
     const neuSvg = $("#berg-gross svg"); bergReiterSetzen(neuSvg, 0); bergInfo(0);
-    if (S.berg.punkte > 0) { await warte(400); await animiereReiter(neuSvg, 0, S.berg.punkte); }
+    if (S.berg.punkte > 0) { await warte(400); if (!gilt()) return; await animiereReiter(neuSvg, 0, S.berg.punkte, gilt); if (!gilt()) return; }
     bergInfo(S.berg.punkte);
   }
   // Letzte Runde des Tages: Suchauftrag, dann schläft das Einhorn
   if (schlaeft() && !(TESTMODUS && R.test)) {
     await warte(WENIG_BEWEGUNG ? 600 : 1400);
-    if (aktuellerScreen === "s-berg") await tagesAbschluss();
+    if (gilt()) await tagesAbschluss();
     return;
   }
-  $("#berg-knoepfe").classList.remove("versteckt");
+  $("#berg-knoepfe").classList.remove("unsichtbar");
   stationenAntippbar($("#berg-gross svg"));
 }
 function bergEinrichten() {
@@ -3483,6 +3723,7 @@ function einstellungenZeichnen(seite = einstSeite) {
   if (seite === "sichern") return einstSichern(box);
   const fehlt = Aufnahmen.liste.length ? fehlendeTexte().filter((t) => !t.eigen).length : 0, sich = sicherungsStand();
   box.innerHTML = `${schlaeft() ? `<div class="einst-hinweis">😴 <span>Das Einhorn schläft bis morgen.</span><button class="e-knopf" id="e-wecken-start">Einhorn wecken</button></div>` : ""}
+    ${wochenblickHTML()}
     ${sich.faellig ? `<div class="einst-hinweis">💾 <span>${esc(sich.text)}</span><button class="e-knopf" id="e-sichern-start">Jetzt sichern</button></div>` : ""}
     <div class="einst-kacheln">${EINST_SEITEN.map((s) => `
       <button class="einst-kachel" data-seite="${s.id}"><span class="ek-icon">${s.icon}</span><span class="ek-titel">${s.titel}${s.id === "sounds" && fehlt ? ` <span class="badge">${fehlt} fehlen</span>` : ""}</span><span class="ek-text">${s.text}</span></button>`).join("")}
@@ -3497,8 +3738,7 @@ function einstellungenZeichnen(seite = einstSeite) {
 /* ---------- Was kann sie schon? ---------- */
 function lernStand(k, stufe = "E") {
   const st = S.statistik[standId(k, stufe)];
-  if (!st || !st.n) return "neu";
-  return st.l.length >= 3 && st.l.every((x) => x) ? "sicher" : "uebt";
+  return !st || !st.n ? "neu" : istSicher(st) ? "sicher" : "uebt";
 }
 const STAND_BILD = { sicher: ["✓", "sicher"], uebt: ["●", "übt noch"], neu: ["", "neu"] };
 function rundenLetzteTage(n) {
@@ -3506,11 +3746,37 @@ function rundenLetzteTage(n) {
   for (let i = 0; i < n; i++) { summe += S.tage[tagText(d)] || 0; d.setDate(d.getDate() - 1); }
   return summe;
 }
+// Alles, was das Kind allein übt, mit der Stufe: das ABC, die Laute auf Mittel und die englischen Wörter
+function lernKarten() { return BIBLIOTHEK.filter((k) => k.anker || k.thema).map((k) => [k, "E"]).concat(BIBLIOTHEK.filter(aufMittel).map((k) => [k, "M"])); }
 function schwersteKarten() {
-  const alle = BIBLIOTHEK.filter((k) => k.anker || k.thema).map((k) => [k, "E"]).concat(BIBLIOTHEK.filter(aufMittel).map((k) => [k, "M"]));
-  return alle.filter(([k, st]) => lernStand(k, st) === "uebt" && S.statistik[standId(k, st)].l.some((x) => !x)).map(([k, stufe]) => {
+  return lernKarten().filter(([k, st]) => lernStand(k, st) === "uebt" && S.statistik[standId(k, st)].l.some((x) => !x)).map(([k, stufe]) => {
     const st = S.statistik[standId(k, stufe)]; return { k, stufe, wert: st.l.filter(Boolean).length / st.l.length + st.t / st.n };
   }).sort((a, b) => a.wert - b.wert).slice(0, 3);
+}
+/* ---------- Wochenblick: was neu sitzt, was noch wackelt und ein Tipp für unterwegs ---------- */
+function aufzaehlen(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
+function tageHer(tag) { return Math.round((Date.parse(heute() + "T12:00:00") - Date.parse(tag + "T12:00:00")) / 864e5); }
+function kurzName(k) { return k.teil === "en" ? `„${esc(k.text)}“` : `<b class="lk-b">${esc(knopfText(k, false, "E"))}</b>`; }
+function unterwegsTipp(k) {
+  if (k.teil === "en") return `Sagt zwischendurch „${esc(k.text)}“ für ${esc(ersetze(k.de))}, am besten als Satz: „${esc(k.nachsprechen)}“`;
+  const z = grossForm(k.zeichen), l = UNTERWEGS[z] || (k.woerter || []).map((w) => w[0]).slice(0, 2), bsp = aufzaehlen(l.map(esc)).replace(" und ", " oder ");
+  if (!l.length) return "";
+  return l.every((w) => grossForm(w).startsWith(z)) ? `Sucht Dinge mit ${kurzName(k)}, zum Beispiel ${bsp}.` : `Sucht Wörter, in denen ein ${kurzName(k)} steckt, zum Beispiel ${bsp}.`;
+}
+function wochenblickHTML() {
+  const runden = rundenLetzteTage(7), alle = lernKarten(), st = ([k, stufe]) => S.statistik[standId(k, stufe)];
+  const neu = absteigend(alle.filter((x) => istSicher(st(x)) && st(x).si && tageHer(st(x).si) < 7), (x) => Date.parse(st(x).si)).map((x) => x[0]);
+  const wackelt = schwersteKarten().map((x) => x.k), nurEinmal = (l) => Array.from(new Set(l.map(kurzName)));
+  const namen = nurEinmal(neu), kurz = namen.length > 7 ? namen.slice(0, 6).concat(`${namen.length - 6} weitere`) : namen;
+  const saetze = [];
+  if (kurz.length) saetze.push(`<b>Sitzt neu:</b> ${aufzaehlen(kurz)}.`);
+  if (wackelt.length) saetze.push(`<b>Wackelt noch:</b> ${aufzaehlen(nurEinmal(wackelt))}.`);
+  if (!saetze.length) saetze.push(runden ? "Alles auf gutem Weg. Ein Buchstabe sitzt, wenn er dreimal hintereinander beim ersten Tipp richtig war." : "Noch keine Runde in den letzten sieben Tagen. Drei kurze Runden am Tag reichen völlig.");
+  // Tipp zu etwas, das noch wackelt, sonst zu etwas, das gerade geübt wird. Er wechselt jeden Tag.
+  const uebt = alle.filter(([k, stufe]) => k.teil === "de" && lernStand(k, stufe) === "uebt").map((x) => x[0]), abc = alle.filter(([k, stufe]) => k.anker && stufe === "E").map((x) => x[0]);
+  const auswahl = wackelt.length ? wackelt : uebt.length ? uebt : abc, tag = Math.floor(Date.parse(heute() + "T12:00:00") / 864e5), tipp = auswahl.length ? unterwegsTipp(auswahl[tag % auswahl.length]) : "";
+  return `<div class="abschnitt wochenblick" id="wochenblick"><h3>🌱 Diese Woche <span class="info">${runden} ${runden === 1 ? "Runde" : "Runden"} in 7 Tagen</span></h3>
+    <p>${saetze.join(" ")}</p>${tipp ? `<p>💡 <b>Für unterwegs:</b> ${tipp}</p>` : ""}</div>`;
 }
 function einstStand(box) {
   const abc = BIBLIOTHEK.filter((k) => k.teil === "de" && k.anker).sort((a, b) => a.zeichen.localeCompare(b.zeichen, "de")), mittel = BIBLIOTHEK.filter(aufMittel), en = BIBLIOTHEK.filter((k) => k.teil === "en" && k.thema);
@@ -3556,14 +3822,15 @@ function einstSpiel(box) {
     <div class="reihe"><span class="titel-l">${wach}</span>${schlaeft() ? `<button class="e-knopf gruen" id="e-wecken">Einhorn wecken</button>` : ""}</div>
     <p class="info">Danach schläft das Einhorn bis zum nächsten Tag. „Einhorn wecken“ gibt für heute noch einmal dieselbe Zahl an Runden frei. Berg und Trophäen bleiben offen.</p>
   </div>
-  <div class="abschnitt"><h3>🎤 Nachsprechen im Spiel English</h3>
+  <div class="abschnitt"><h3>🎤 Nachsprechen</h3>
     <div class="reihe"><label class="titel-l" for="e-nach">Kind aufnehmen und einmal abspielen</label>${schalterHTML("e-nach", S.nachsprechen)}</div>
     <div class="reihe"><button class="e-knopf" id="e-mikro-test">🎤 Mikrofon erlauben und testen</button><span class="info" id="e-mikro-erg"></span></div>
-    <p class="info">Die Aufnahme bleibt im Arbeitsspeicher, wird nicht bewertet und danach gelöscht. Damit Safari nicht jedes Mal fragt: in der Adresszeile auf das Seitenmenü tippen, dann Website-Einstellungen › Mikrofon › Erlauben. Ausgeschaltet oder ohne Mikrofon wartet das Einhorn einfach kurz, damit euer Kind sprechen kann.</p>
+    <p class="info">English ★: Euer Kind spricht jeden Satz nach und hört sich selbst. ABC ★★★ und English ★★ und ★★★: Es spricht zuerst, dann erscheinen Haken und X.</p>
+    <p class="info">Die Aufnahme bleibt im Arbeitsspeicher, wird nicht bewertet und danach gelöscht. Damit Safari nicht jedes Mal fragt: in der Adresszeile auf das Seitenmenü tippen, dann Website-Einstellungen › Mikrofon › Erlauben. Ausgeschaltet oder ohne Mikrofon wartet das Einhorn einfach vier Sekunden, damit euer Kind sprechen kann.</p>
   </div>
   <div class="abschnitt"><h3>🦄 Einhorn &amp; Kind</h3>
     <div class="reihe"><label class="titel-l" for="e-einhorn">Name des Einhorns</label><select class="feld" id="e-einhorn">${namensListe().map((n) => `<option ${n === S.einhornName ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
-    <div class="reihe"><label class="titel-l" for="e-kind">Name des Kindes (optional, für „My name is …“)</label><input class="feld" id="e-kind" maxlength="20" value="${esc(S.kindName)}"></div>
+    <div class="reihe"><label class="titel-l" for="e-kind">Name des Kindes (optional: Seine Buchstaben kommen zuerst dran)</label><input class="feld" id="e-kind" maxlength="20" value="${esc(S.kindName)}"></div>
     <p class="info" id="e-kind-info"></p>
     <div class="reihe"><button class="e-knopf" id="e-kennenlernen">🦄 Einhorn neu kennenlernen</button><span class="info">Die Namensgebung vom ersten Start noch einmal erleben. Spielstand und Einstellungen bleiben.</span></div>
     <div class="reihe"><label class="titel-l" for="e-lob">Lob vorlesen („Super!“, „Toll geübt!“ …)</label>${schalterHTML("e-lob", S.lobVorlesen)}</div>
@@ -3917,6 +4184,7 @@ function importieren() {
     S = mischeZustand(standardZustand(), daten.zustand); zustandAktualisieren(daten.zustand); S.fotos = {}; S.eigeneToene = {};
     await DB.leeren(); fotoCacheLeeren(); Aufnahmen.puffer.clear();
     for (const [key, url] of Object.entries(daten.fotos || {})) { try { await DB.put(key, await dataURLZuBlob(url)); (key.startsWith("ton|") ? S.eigeneToene : S.fotos)[key] = true; } catch (e) { } }
+    if (S.silbenUmzug) await silbenfotosUmziehen();
     speichere(); einstellungenZeichnen(); hinweis("Sicherung geladen");
   };
   inp.click();
@@ -3948,6 +4216,7 @@ function testmodusEinrichten() {
    ===================================================================== */
 function init() {
   laden();
+  if (S.silbenUmzug) silbenfotosUmziehen();
   Aufnahmen.laden();
   // Kein Gummiband-Scrollen und kein Zoomen
   document.addEventListener("touchmove", (e) => { if (!e.target.closest(".scroll")) e.preventDefault(); }, { passive: false });
@@ -3985,7 +4254,7 @@ function init() {
     }
     // Zurück in der App: neuer Tag? Laufende Aufgabe noch einmal ansagen
     if (aktuellerScreen === "s-start") startZeichnen();
-    if (R.aktiv && R.einfach && !EF.pause) aufgabeWiederholen();
+    if (R.aktiv && R.einfach && !EF.pause) aufgabeWiederholen(); else karteFortsetzen();
     if (S.musik && entsperrt) Ton.musikStart();
     // App nach längerer Pause wieder geöffnet: Start-Jingle (sofort oder beim nächsten Tipp)
     if (verstecktSeit && Date.now() - verstecktSeit > 20000 && aktuellerScreen === "s-start") { jingleGespielt = false; if (entsperrt) startJingle(); }

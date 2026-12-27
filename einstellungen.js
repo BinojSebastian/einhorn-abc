@@ -42,6 +42,17 @@ var CONFIG = {
       "B P R", "B D", "D T", "V W F", "V U Y", "K X"],
     // Dasselbe für die Laute und schwierigen Buchstaben auf Mittel
     nieZusammenMittel: ["Sch St Sp Ch", "Ei Eu", "Ö Ü", "Ä Eu", "J Y", "C Q X", "V Pf", "Au Eu"],
+    // Diese Mischung kommt in einer Runde mit 10 Aufgaben dran: etwa so viele unsichere, neue und
+    // sichere Buchstaben. Nach einer Goldrunde kommen mehr neue. Die allererste Runde hat
+    // „ersteRunde“ verschiedene Buchstaben, einige davon zweimal.
+    runde: { unsicher: 6, neu: 2, sicher: 2, neuNachGold: 4, ersteRunde: 6 },
+    // In dieser Reihenfolge kommen neue Buchstaben dazu. Davor kommen die Buchstaben des Namens,
+    // wenn er im Elternmenü unter „Spiel“ eingetragen ist.
+    reihenfolge: ["A", "M", "S", "I", "L", "E", "U", "N", "R", "F", "O", "T", "K", "B", "H", "D", "P", "G", "W", "J", "Z", "V", "C", "Y", "X", "Q"],
+    reihenfolgeMittel: ["Ei", "Au", "Sch", "St", "Eu", "Sp", "Ö", "Ä", "Ü", "J", "V", "Ch", "Pf", "ß", "C", "Y", "X", "Q"],
+    // Tippt das Kind so lange nicht, fragt das Einhorn noch einmal, höchstens dreimal. Beim dritten
+    // Mal leuchtet die Antwort (Millisekunden, 0 = nie).
+    nachfragenMs: 8000,
     // So lange hört das Einhorn beim Nachsprechen höchstens zu (Millisekunden).
     nachsprechenMs: 4000,
     // Pause nach einer gelösten Aufgabe (Millisekunden).
@@ -78,11 +89,28 @@ var CONFIG = {
     Z: [["Zahnbürste", "🪥"], ["Zitrone", "🍋"]]
   },
 
+  // ---------- Tipp für unterwegs (Wochenblick im Elternmenü) ----------
+  // Wird nur angezeigt, nicht gesprochen. Beginnt ein Wort nicht mit dem Zeichen, heißt der Tipp
+  // „Wörter, in denen ein … steckt“.
+  unterwegs: {
+    A: ["Ampel", "Ast"], B: ["Baum", "Bus"], C: ["Camper", "Clown"], D: ["Dach", "Dorf"], E: ["Ente", "Erde"], F: ["Fahrrad", "Feder"],
+    G: ["Gras", "Garten"], H: ["Hund", "Haus"], I: ["Igel", "Insel"], J: ["Jacke", "Junge"], K: ["Kran", "Katze"], L: ["Laterne", "Leiter"],
+    M: ["Mauer", "Motorrad"], N: ["Nest", "Nuss"], O: ["Obst", "Ohr"], P: ["Park", "Pilz"], Q: ["Quark", "Quadrat"], R: ["Rutsche", "Rad"],
+    S: ["Sand", "Sonne"], T: ["Tür", "Taube"], U: ["Uhr", "Ufer"], V: ["Vogel", "Vater"], W: ["Wolke", "Wasser"], X: ["Taxi", "Hexe"],
+    Y: ["Pony", "Baby"], Z: ["Zaun", "Zebrastreifen"],
+    "Ä": ["Käfer", "Bär"], "Ö": ["Löwe", "Vögel"], "Ü": ["Tür", "Brücke"], "ß": ["Fuß", "Straße"],
+    EI: ["Eis", "Eimer"], AU: ["Auto", "Auge"], EU: ["Eule", "Euro"], SCH: ["Schaukel", "Schild"], CH: ["Buch", "Dach"],
+    ST: ["Stein", "Straße"], SP: ["Spielplatz", "Spinne"], PF: ["Pfütze", "Pferd"]
+  },
+
   // Schlafenszeit: Nach so vielen Runden am Tag schläft das Einhorn (0 = nie).
   // Das ist nur die Vorgabe – im Elternmenü unter „Spiel“ lässt sie sich ändern.
   rundenBisSchlafenszeit: 3,
 
   // ---------- Mit Haken und X: ABC auf Schwer, English auf Mittel und Schwer ----------
+  // Haken und X erscheinen erst, wenn das Kind gesprochen und sich selbst gehört hat.
+  sprechenMs: 6000,           // so lange hört das Einhorn dabei höchstens zu
+  hakenNachMs: 4000,          // ohne Mikrofon erscheinen Haken und X nach dieser Zeit
   // Bewertung nach Anzahl der Versuche (gezeigte Karten inkl. Wiederholungen).
   // "bis" = höchste Versuchszahl für diesen Platz.
   bewertung: [
@@ -116,7 +144,8 @@ var CONFIG = {
     enSchwerSaetzeAusM: 4    // … und aus M
   },
 
-  // Einhorntraining: so oft muss eine Karte im Training richtig sein, bis sie die Liste verlässt
+  // Körbchen (Einhorntraining): so oft muss eine Karte danach richtig sein, bis sie es verlässt.
+  // Das zählt im Training und in normalen Runden.
   trainingRichtigBisFertig: 2,
 
   // Spracherkennung
