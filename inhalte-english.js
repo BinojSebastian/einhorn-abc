@@ -18,11 +18,11 @@
    text    britisches Englisch – das liest die App vor
    de      deutsche Bedeutung (klein unter dem Bild)
    bild    Emoji oder Bilddatei ("assets/images/….svg")
-   stufe   "E" = Einfach (braucht thema, aufgabe, nachsprechen), "M" = Mittel,
-           "S" = Schwer
+   stufe   "E" = Stufe 1 (braucht thema, aufgabe, nachsprechen), "M" = Stufe 2,
+           "S" = Stufe 3
    varianten   weitere Schreibweisen, die die Spracherkennung gelten lässt (optional)
    thema, aufgabe, nachsprechen
-               nur bei den Wörtern der Stufe Einfach (alle drei zusammen):
+               nur bei den Wörtern der Stufe 1 (alle drei zusammen):
                thema        "tiere", "essen", "familie" oder "anziehen"
                aufgabe      das sagt das Einhorn: "Touch the cat!"
                nachsprechen der Satz zum Nachsprechen: "It's a cat!"
@@ -36,18 +36,18 @@
    ===================================================================== */
 var INHALTE_ENGLISH = [
 
-  /* ---------- English: Wörter des Alltags – Einfach (mit thema) und Mittel ---------- */
+  /* ---------- English: Wörter des Alltags – Stufe 1 (mit thema) und Stufe 2 ---------- */
   // Essen und Trinken
   { id: "en-water",   teil: "en", typ: "wort", text: "water",     de: "Wasser",  bild: "💧", stufe: "M" },
-  { id: "en-milk",    teil: "en", typ: "wort", text: "milk",      de: "Milch",   bild: "🥛", stufe: "E", thema: "essen", aufgabe: "Touch the milk!", nachsprechen: "It's milk!" },
+  { id: "en-milk",    teil: "en", typ: "wort", text: "milk",      de: "Milch",   bild: "assets/images/motiv-milch.svg", stufe: "E", thema: "essen", aufgabe: "Touch the milk!", nachsprechen: "It's milk!" },
   { id: "en-juice",   teil: "en", typ: "wort", text: "juice",     de: "Saft",    bild: "🧃", stufe: "M" },
-  { id: "en-bread",   teil: "en", typ: "wort", text: "bread",     de: "Brot",    bild: "🍞", stufe: "E", thema: "essen", aufgabe: "Touch the bread!", nachsprechen: "It's bread!", varianten: ["bred"] },
-  { id: "en-apple",   teil: "en", typ: "wort", text: "apple",     de: "Apfel",   bild: "🍎", stufe: "E", thema: "essen", aufgabe: "Touch the apple!", nachsprechen: "It's an apple!" },
-  { id: "en-banana",  teil: "en", typ: "wort", text: "banana",    de: "Banane",  bild: "🍌", stufe: "E", thema: "essen", aufgabe: "Touch the banana!", nachsprechen: "It's a banana!" },
+  { id: "en-bread",   teil: "en", typ: "wort", text: "bread",     de: "Brot",    bild: "assets/images/motiv-brot.svg", stufe: "E", thema: "essen", aufgabe: "Touch the bread!", nachsprechen: "It's bread!", varianten: ["bred"] },
+  { id: "en-apple",   teil: "en", typ: "wort", text: "apple",     de: "Apfel",   bild: "assets/images/motiv-apfel.svg", stufe: "E", thema: "essen", aufgabe: "Touch the apple!", nachsprechen: "It's an apple!" },
+  { id: "en-banana",  teil: "en", typ: "wort", text: "banana",    de: "Banane",  bild: "assets/images/motiv-banane.svg", stufe: "E", thema: "essen", aufgabe: "Touch the banana!", nachsprechen: "It's a banana!" },
   { id: "en-biscuit", teil: "en", typ: "wort", text: "biscuit",   de: "Keks",    bild: "🍪", stufe: "M", varianten: ["cookie"] },
   { id: "en-cake",    teil: "en", typ: "wort", text: "cake",      de: "Kuchen",  bild: "🍰", stufe: "M" },
-  { id: "en-cheese",  teil: "en", typ: "wort", text: "cheese",    de: "Käse",    bild: "🧀", stufe: "E", thema: "essen", aufgabe: "Touch the cheese!", nachsprechen: "It's cheese!" },
-  { id: "en-egg",     teil: "en", typ: "wort", text: "egg",       de: "Ei",      bild: "🥚", stufe: "E", thema: "essen", aufgabe: "Touch the egg!", nachsprechen: "It's an egg!" },
+  { id: "en-cheese",  teil: "en", typ: "wort", text: "cheese",    de: "Käse",    bild: "assets/images/motiv-kaese.svg", stufe: "E", thema: "essen", aufgabe: "Touch the cheese!", nachsprechen: "It's cheese!" },
+  { id: "en-egg",     teil: "en", typ: "wort", text: "egg",       de: "Ei",      bild: "assets/images/motiv-ei.svg", stufe: "E", thema: "essen", aufgabe: "Touch the egg!", nachsprechen: "It's an egg!" },
   { id: "en-icecream",teil: "en", typ: "wort", text: "ice cream", de: "Eis",     bild: "🍦", stufe: "M", varianten: ["icecream", "ice-cream"] },
   { id: "en-pizza",   teil: "en", typ: "wort", text: "pizza",     de: "Pizza",   bild: "🍕", stufe: "M" },
   // Zuhause und Alltag
@@ -63,30 +63,30 @@ var INHALTE_ENGLISH = [
   { id: "en-car",        teil: "en", typ: "wort", text: "car",        de: "Auto",       bild: "🚗", stufe: "M" },
   { id: "en-bus",        teil: "en", typ: "wort", text: "bus",        de: "Bus",        bild: "🚌", stufe: "M" },
   // Anziehen
-  { id: "en-shoes",  teil: "en", typ: "wort", text: "shoes",   de: "Schuhe", bild: "👟", stufe: "E", thema: "anziehen", aufgabe: "Touch the shoes!", nachsprechen: "They're shoes!", varianten: ["shoe"] },
-  { id: "en-socks",  teil: "en", typ: "wort", text: "socks",   de: "Socken", bild: "🧦", stufe: "E", thema: "anziehen", aufgabe: "Touch the socks!", nachsprechen: "They're socks!", varianten: ["sock"] },
-  { id: "en-hat",    teil: "en", typ: "wort", text: "hat",     de: "Hut",    bild: "👒", stufe: "E", thema: "anziehen", aufgabe: "Touch the hat!", nachsprechen: "It's a hat!" },
-  { id: "en-coat",   teil: "en", typ: "wort", text: "coat",    de: "Jacke",  bild: "🧥", stufe: "E", thema: "anziehen", aufgabe: "Touch the coat!", nachsprechen: "It's a coat!", varianten: ["jacket"] },
-  { id: "en-tshirt", teil: "en", typ: "wort", text: "T-shirt", de: "T-Shirt", bild: "👕", stufe: "E", thema: "anziehen", aufgabe: "Touch the T-shirt!", nachsprechen: "It's a T-shirt!", varianten: ["t shirt", "tshirt", "tee shirt"] },
+  { id: "en-shoes",  teil: "en", typ: "wort", text: "shoes",   de: "Schuhe", bild: "assets/images/motiv-schuhe.svg", stufe: "E", thema: "anziehen", aufgabe: "Touch the shoes!", nachsprechen: "They're shoes!", varianten: ["shoe"] },
+  { id: "en-socks",  teil: "en", typ: "wort", text: "socks",   de: "Socken", bild: "assets/images/motiv-socken.svg", stufe: "E", thema: "anziehen", aufgabe: "Touch the socks!", nachsprechen: "They're socks!", varianten: ["sock"] },
+  { id: "en-hat",    teil: "en", typ: "wort", text: "hat",     de: "Hut",    bild: "assets/images/motiv-hut.svg", stufe: "E", thema: "anziehen", aufgabe: "Touch the hat!", nachsprechen: "It's a hat!" },
+  { id: "en-coat",   teil: "en", typ: "wort", text: "coat",    de: "Jacke",  bild: "assets/images/motiv-mantel.svg", stufe: "E", thema: "anziehen", aufgabe: "Touch the coat!", nachsprechen: "It's a coat!", varianten: ["jacket"] },
+  { id: "en-tshirt", teil: "en", typ: "wort", text: "T-shirt", de: "T-Shirt", bild: "assets/images/motiv-tshirt.svg", stufe: "E", thema: "anziehen", aufgabe: "Touch the T-shirt!", nachsprechen: "It's a T-shirt!", varianten: ["t shirt", "tshirt", "tee shirt"] },
   // Familie
-  { id: "en-mum",     teil: "en", typ: "wort", text: "mum",     de: "Mama",      bild: "👩", stufe: "E", thema: "familie", aufgabe: "Find mum!", nachsprechen: "This is my mum!", varianten: ["mummy", "mom", "mam"] },
-  { id: "en-dad",     teil: "en", typ: "wort", text: "dad",     de: "Papa",      bild: "👨", stufe: "E", thema: "familie", aufgabe: "Find dad!", nachsprechen: "This is my dad!", varianten: ["daddy"] },
+  { id: "en-mum",     teil: "en", typ: "wort", text: "mum",     de: "Mama",      bild: "assets/images/motiv-mama.svg", stufe: "E", thema: "familie", aufgabe: "Find mum!", nachsprechen: "This is my mum!", varianten: ["mummy", "mom", "mam"] },
+  { id: "en-dad",     teil: "en", typ: "wort", text: "dad",     de: "Papa",      bild: "assets/images/motiv-papa.svg", stufe: "E", thema: "familie", aufgabe: "Find dad!", nachsprechen: "This is my dad!", varianten: ["daddy"] },
   { id: "en-baby",    teil: "en", typ: "wort", text: "baby",    de: "Baby",      bild: "👶", stufe: "M" },
-  { id: "en-sister",  teil: "en", typ: "wort", text: "sister",  de: "Schwester", bild: "👧", stufe: "E", thema: "familie", aufgabe: "Find the sister!", nachsprechen: "This is my sister!" },
-  { id: "en-brother", teil: "en", typ: "wort", text: "brother", de: "Bruder",    bild: "👦", stufe: "E", thema: "familie", aufgabe: "Find the brother!", nachsprechen: "This is my brother!" },
-  { id: "en-grandma", teil: "en", typ: "wort", text: "grandma", de: "Oma",       bild: "👵", stufe: "E", thema: "familie", aufgabe: "Find grandma!", nachsprechen: "This is my grandma!", varianten: ["granny", "nana"] },
-  { id: "en-grandpa", teil: "en", typ: "wort", text: "grandpa", de: "Opa",       bild: "👴", stufe: "E", thema: "familie", aufgabe: "Find grandpa!", nachsprechen: "This is my grandpa!", varianten: ["grandad", "granddad"] },
+  { id: "en-sister",  teil: "en", typ: "wort", text: "sister",  de: "Schwester", bild: "assets/images/motiv-schwester.svg", stufe: "E", thema: "familie", aufgabe: "Find the sister!", nachsprechen: "This is my sister!" },
+  { id: "en-brother", teil: "en", typ: "wort", text: "brother", de: "Bruder",    bild: "assets/images/motiv-bruder.svg", stufe: "E", thema: "familie", aufgabe: "Find the brother!", nachsprechen: "This is my brother!" },
+  { id: "en-grandma", teil: "en", typ: "wort", text: "grandma", de: "Oma",       bild: "assets/images/motiv-oma.svg", stufe: "E", thema: "familie", aufgabe: "Find grandma!", nachsprechen: "This is my grandma!", varianten: ["granny", "nana"] },
+  { id: "en-grandpa", teil: "en", typ: "wort", text: "grandpa", de: "Opa",       bild: "assets/images/motiv-opa.svg", stufe: "E", thema: "familie", aufgabe: "Find grandpa!", nachsprechen: "This is my grandpa!", varianten: ["grandad", "granddad"] },
   // Tiere
-  { id: "en-cat",     teil: "en", typ: "wort", text: "cat",     de: "Katze",   bild: "🐱", stufe: "E", thema: "tiere", aufgabe: "Touch the cat!", nachsprechen: "It's a cat!" },
-  { id: "en-dog",     teil: "en", typ: "wort", text: "dog",     de: "Hund",    bild: "🐶", stufe: "E", thema: "tiere", aufgabe: "Touch the dog!", nachsprechen: "It's a dog!" },
-  { id: "en-fish",    teil: "en", typ: "wort", text: "fish",    de: "Fisch",   bild: "🐟", stufe: "E", thema: "tiere", aufgabe: "Touch the fish!", nachsprechen: "It's a fish!" },
+  { id: "en-cat",     teil: "en", typ: "wort", text: "cat",     de: "Katze",   bild: "assets/images/motiv-katze.svg", stufe: "E", thema: "tiere", aufgabe: "Touch the cat!", nachsprechen: "It's a cat!" },
+  { id: "en-dog",     teil: "en", typ: "wort", text: "dog",     de: "Hund",    bild: "assets/images/motiv-hund.svg", stufe: "E", thema: "tiere", aufgabe: "Touch the dog!", nachsprechen: "It's a dog!" },
+  { id: "en-fish",    teil: "en", typ: "wort", text: "fish",    de: "Fisch",   bild: "assets/images/motiv-fisch.svg", stufe: "E", thema: "tiere", aufgabe: "Touch the fish!", nachsprechen: "It's a fish!" },
   { id: "en-bird",    teil: "en", typ: "wort", text: "bird",    de: "Vogel",   bild: "assets/images/motiv-vogel.svg", stufe: "M" },
-  { id: "en-horse",   teil: "en", typ: "wort", text: "horse",   de: "Pferd",   bild: "🐴", stufe: "E", thema: "tiere", aufgabe: "Touch the horse!", nachsprechen: "It's a horse!" },
+  { id: "en-horse",   teil: "en", typ: "wort", text: "horse",   de: "Pferd",   bild: "assets/images/motiv-pferd.svg", stufe: "E", thema: "tiere", aufgabe: "Touch the horse!", nachsprechen: "It's a horse!" },
   { id: "en-cow",     teil: "en", typ: "wort", text: "cow",     de: "Kuh",     bild: "🐮", stufe: "M" },
   { id: "en-pig",     teil: "en", typ: "wort", text: "pig",     de: "Schwein", bild: "🐷", stufe: "M" },
   { id: "en-duck",    teil: "en", typ: "wort", text: "duck",    de: "Ente",    bild: "🦆", stufe: "M" },
-  { id: "en-mouse",   teil: "en", typ: "wort", text: "mouse",   de: "Maus",    bild: "🐭", stufe: "E", thema: "tiere", aufgabe: "Touch the mouse!", nachsprechen: "It's a mouse!" },
-  { id: "en-rabbit",  teil: "en", typ: "wort", text: "rabbit",  de: "Hase",    bild: "🐰", stufe: "E", thema: "tiere", aufgabe: "Touch the rabbit!", nachsprechen: "It's a rabbit!", varianten: ["bunny"] },
+  { id: "en-mouse",   teil: "en", typ: "wort", text: "mouse",   de: "Maus",    bild: "assets/images/motiv-maus.svg", stufe: "E", thema: "tiere", aufgabe: "Touch the mouse!", nachsprechen: "It's a mouse!" },
+  { id: "en-rabbit",  teil: "en", typ: "wort", text: "rabbit",  de: "Hase",    bild: "assets/images/motiv-hase.svg", stufe: "E", thema: "tiere", aufgabe: "Touch the rabbit!", nachsprechen: "It's a rabbit!", varianten: ["bunny"] },
   { id: "en-bear",    teil: "en", typ: "wort", text: "bear",    de: "Bär",     bild: "🐻", stufe: "M" },
   { id: "en-unicorn", teil: "en", typ: "wort", text: "unicorn", de: "Einhorn", bild: "🦄", stufe: "M" },
   // Farben und Himmel
@@ -99,7 +99,7 @@ var INHALTE_ENGLISH = [
   { id: "en-moon",   teil: "en", typ: "wort", text: "moon",   de: "Mond",  bild: "🌙", stufe: "M" },
   { id: "en-star",   teil: "en", typ: "wort", text: "star",   de: "Stern", bild: "⭐", stufe: "M" },
 
-  /* ---------- English: weitere Wörter – Mittel ---------- */
+  /* ---------- English: weitere Wörter – Stufe 2 ---------- */
   // Körper
   { id: "en-hand",  teil: "en", typ: "wort", text: "hand",  de: "Hand",  bild: "✋", stufe: "M" },
   { id: "en-nose",  teil: "en", typ: "wort", text: "nose",  de: "Nase",  bild: "👃", stufe: "M", varianten: ["knows"] },
@@ -123,7 +123,7 @@ var INHALTE_ENGLISH = [
   { id: "en-boat",   teil: "en", typ: "wort", text: "boat",   de: "Boot",     bild: "⛵", stufe: "M" },
   { id: "en-plane",  teil: "en", typ: "wort", text: "plane",  de: "Flugzeug", bild: "✈️", stufe: "M", varianten: ["aeroplane", "airplane"] },
   // Anziehen
-  { id: "en-dress",  teil: "en", typ: "wort", text: "dress",  de: "Kleid",      bild: "👗", stufe: "E", thema: "anziehen", aufgabe: "Touch the dress!", nachsprechen: "It's a dress!" },
+  { id: "en-dress",  teil: "en", typ: "wort", text: "dress",  de: "Kleid",      bild: "assets/images/motiv-kleid.svg", stufe: "E", thema: "anziehen", aufgabe: "Touch the dress!", nachsprechen: "It's a dress!" },
   { id: "en-gloves", teil: "en", typ: "wort", text: "gloves", de: "Handschuhe", bild: "🧤", stufe: "M", varianten: ["glove"] },
   { id: "en-scarf",  teil: "en", typ: "wort", text: "scarf",  de: "Schal",      bild: "🧣", stufe: "M" },
   // Natur und Wetter
@@ -144,7 +144,7 @@ var INHALTE_ENGLISH = [
   { id: "en-four",   teil: "en", typ: "wort", text: "four",   de: "vier",    bild: "4️⃣", stufe: "M", varianten: ["for"] },
   { id: "en-five",   teil: "en", typ: "wort", text: "five",   de: "fünf",    bild: "5️⃣", stufe: "M" },
 
-  /* ---------- English: Sätze – Mittel (kurze Alltagssätze) ---------- */
+  /* ---------- English: Sätze – Stufe 2 (kurze Alltagssätze) ---------- */
   { id: "en-s-hello",     teil: "en", typ: "satz", text: "Hello!",          de: "Hallo!",           bild: "👋",   stufe: "M" },
   { id: "en-s-goodbye",   teil: "en", typ: "satz", text: "Goodbye!",        de: "Tschüss!",         bild: "🚶‍♀️👋", stufe: "M", varianten: ["bye", "bye bye"] },
   { id: "en-s-thankyou",  teil: "en", typ: "satz", text: "Thank you!",      de: "Danke!",           bild: "🙏",   stufe: "M", varianten: ["thanks"] },
@@ -164,7 +164,7 @@ var INHALTE_ENGLISH = [
   { id: "en-s-play",      teil: "en", typ: "satz", text: "Let's play!",     de: "Lass uns spielen!", bild: "🎲",  stufe: "M" },
   { id: "en-s-loveyou",   teil: "en", typ: "satz", text: "I love you.",     de: "Ich hab dich lieb.", bild: "❤️", stufe: "M" },
 
-  /* ---------- English: Sätze – Mittel ---------- */
+  /* ---------- English: Sätze – Stufe 2 ---------- */
   { id: "en-s-sad",       teil: "en", typ: "satz", text: "I am sad.",              de: "Ich bin traurig.",         bild: "😢", stufe: "M" },
   { id: "en-s-birthday",  teil: "en", typ: "satz", text: "Happy birthday!",        de: "Alles Gute zum Geburtstag!", bild: "🎂", stufe: "M" },
   { id: "en-s-howareyou", teil: "en", typ: "satz", text: "How are you?",           de: "Wie geht es dir?",         bild: "🙂", stufe: "M" },
@@ -182,7 +182,7 @@ var INHALTE_ENGLISH = [
   { id: "en-s-comehere",  teil: "en", typ: "satz", text: "Come here, please!",     de: "Komm bitte her!",          bild: "🤗", stufe: "M" },
   { id: "en-s-wantplay",  teil: "en", typ: "satz", text: "I want to play.",        de: "Ich will spielen.",        bild: "🪀", stufe: "M" },
 
-  /* ---------- English: Sätze – Schwer ---------- */
+  /* ---------- English: Sätze – Stufe 3 ---------- */
   { id: "en-s-water",     teil: "en", typ: "satz", text: "Can I have some water, please?", de: "Kann ich bitte Wasser haben?",  bild: "💧", stufe: "S" },
   { id: "en-s-breadhave", teil: "en", typ: "satz", text: "Can I have some bread, please?", de: "Kann ich bitte Brot haben?",    bild: "🍞", stufe: "S" },
   { id: "en-s-cake",      teil: "en", typ: "satz", text: "Can I have some cake, please?",  de: "Kann ich bitte Kuchen haben?",  bild: "🍰", stufe: "S" },

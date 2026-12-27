@@ -16,9 +16,10 @@
 <script>
 /* =====================================================================
    Inhalte: Die Wörter, Übungen und Einstellungen stehen in eigenen Dateien
-     einstellungen.js   – Stufe Einfach, Schlafenszeit, Punkte, Berg, Sätze des Einhorns
+     einstellungen.js   – Stufe 1, Schlafenszeit, Punkte, Berg, Sätze des Einhorns
      inhalte-abc.js     – alle Karten des Spiels ABC
      inhalte-english.js – alle Karten des Spiels English
+     motive.js          – Umrisse der gezeichneten Bilder (Sticker-Album)
    Hier werden Fehler beim Laden dieser Dateien gesammelt.
    ===================================================================== */
 window.INHALT_FEHLER = [];
@@ -35,6 +36,7 @@ window.addEventListener("error", function (e) {
 <script src="einstellungen.js"></script>
 <script src="inhalte-abc.js"></script>
 <script src="inhalte-english.js"></script>
+<script src="motive.js"></script>
 <script>
 /* Inhalte prüfen. Fehlerhafte Karten werden übersprungen; ist eine ganze Datei kaputt,
    spielt die App mit der zuletzt funktionierenden Fassung weiter (auf dem Gerät gesichert). */
@@ -109,7 +111,7 @@ window.INHALT_FATAL = false;
   window.INHALTE_ABC = karten(abc, "inhalte-abc.js", "de");
   window.INHALTE_ENGLISH = karten(en, "inhalte-english.js", "en");
   window.BIBLIOTHEK = INHALTE_ABC.concat(INHALTE_ENGLISH);
-  // Alte Inhaltsdateien neben neuer App: Auf Einfach gäbe es dann nichts zu spielen
+  // Alte Inhaltsdateien neben neuer App: Auf Stufe 1 gäbe es dann nichts zu spielen
   if (!INHALTE_ABC.some(function (k) { return k.anker; })) hin.push("inhalte-abc.js ist noch die Fassung vor Version 6 (das Feld anker fehlt). Bitte auch diese Datei neu hochladen.");
   if (!INHALTE_ENGLISH.some(function (k) { return k.thema; })) hin.push("inhalte-english.js ist noch die Fassung vor Version 6 (das Feld thema fehlt). Bitte auch diese Datei neu hochladen.");
   // Funktionierende Fassung auf dem Gerät sichern (nur wenn sich etwas geändert hat)
@@ -739,17 +741,25 @@ select.feld { -webkit-appearance: none; appearance: none; }
   backdrop-filter: blur(6px);
 }
 
-/* ===================== Version 6: Kacheln mit Sternen und Training ===================== */
+/* ===================== Kacheln mit Stufen-Schaltern und Training ===================== */
 .kachel-box { position: relative; display: flex; min-width: 0; min-height: 0; }
-.kachel-box .kachel { flex: 1; min-width: 0; padding-bottom: 82px; }
-.ksterne { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
-.kstern {
-  pointer-events: auto; width: 68px; height: 68px; border: none; background: none; padding: 0; border-radius: 50%;
-  font-size: 46px; line-height: 1; color: rgba(74, 58, 72, .16); display: grid; place-items: center; transition: color .2s;
+.kachel-box .kachel { flex: 1; min-width: 0; padding-bottom: 86px; }
+#kachel-box-abc { --stufe: #C2557F; --stufe-tief: #98395E; }
+#kachel-box-en { --stufe: #4779B0; --stufe-tief: #2F5A8C; }
+.kstufen {
+  position: absolute; left: 12px; right: 12px; bottom: 13px; max-width: 420px; margin: 0 auto; display: flex; gap: 5px; padding: 5px;
+  border-radius: 24px; background: rgba(255,255,255,.78); box-shadow: inset 0 2px 5px rgba(74,58,72,.13);
 }
-.kstern.an { color: var(--gold); text-shadow: 0 2px 0 #C9A44A; }
-.kstern:active { background: rgba(255,255,255,.6); }
-.kstern.hops { animation: antippen .45s cubic-bezier(.2,1.5,.4,1); }
+.kstufe {
+  position: relative; flex: 1 1 0; min-width: 0; height: 52px; border: none; border-radius: 19px; padding: 0; background: none;
+  color: rgba(74,58,72,.8); font-size: clamp(16px, 2.5vmin, 21px); font-weight: 700; white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; gap: .3em; transition: background .18s, color .18s, transform .18s;
+}
+.kstufe::before { content: ""; position: absolute; inset: -12px -2px; }   /* größere Tippfläche als der sichtbare Schalter */
+.kstufe b { font-size: 1.22em; font-weight: 800; }
+.kstufe.an { background: var(--stufe); color: #fff; box-shadow: 0 3px 0 var(--stufe-tief); }
+.kstufe:active { transform: translateY(2px); }
+.kstufe.hops { animation: antippen .45s cubic-bezier(.2,1.5,.4,1); }
 .ktraining {
   position: absolute; top: 12px; left: 12px; width: 92px; height: 92px; border: 4px solid var(--weiss); border-radius: 50%; padding: 0;
   background: linear-gradient(160deg, #F8F2FF, var(--flieder)); box-shadow: var(--schatten); display: grid; place-items: center;
@@ -760,16 +770,17 @@ select.feld { -webkit-appearance: none; appearance: none; }
 @media (orientation: portrait) { .buehne .start-einhorn { max-height: 580px; } .kachel-box .kachel { min-height: clamp(210px, 30vmin, 290px); } .ktraining { top: -26px; left: -6px; } }
 @media (orientation: portrait) and (max-width: 600px) {
   .ktraining { width: 66px; height: 66px; } .ktraining .ui-icon { width: 40px; height: 40px; }
-  .ksterne { gap: 0; } .kstern { width: 60px; height: 60px; flex: 0 1 60px; } .kachel .abc-buchstaben { letter-spacing: 1px; font-size: 48px; }
+  .kstufen { left: 7px; right: 7px; gap: 3px; padding: 4px; border-radius: 20px; } .kstufe { height: 54px; border-radius: 16px; flex-direction: column; gap: 1px; font-size: 12px; line-height: 1; } .kstufe b { font-size: 24px; }
+  .kachel .abc-buchstaben { letter-spacing: 1px; font-size: 48px; }
   .ef-en .ef-knopf span { font-size: 62px !important; } .ef-en .ef-knopf img { width: 88px !important; height: 88px !important; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .kachel-box .kachel { padding: 2px 8px 58px; } .kachel .abc-buchstaben { font-size: 38px; } .kachel .flagge { width: 58px; } .kachel .unter { font-size: 16px; }
-  .ksterne { bottom: 0; } .kstern { width: 60px; height: 60px; font-size: 36px; }
+  .kachel-box .kachel { padding: 2px 8px 54px; } .kachel .abc-buchstaben { font-size: 38px; } .kachel .flagge { width: 58px; } .kachel .unter { font-size: 16px; }
+  .kstufen { bottom: 6px; padding: 3px; border-radius: 17px; } .kstufe { height: 40px; border-radius: 14px; font-size: 16px; } .kstufe::before { inset: -8px -2px; }
   .ktraining { width: 66px; height: 66px; } .ktraining .ui-icon { width: 40px; height: 40px; }
 }
 /* Schlafendes Einhorn: Kacheln blass, Rest bleibt offen */
-#s-start.schlafenszeit .kachel, #s-start.schlafenszeit .ktraining, #s-start.schlafenszeit .ksterne { opacity: .42; filter: saturate(.5); box-shadow: none; }
+#s-start.schlafenszeit .kachel, #s-start.schlafenszeit .ktraining, #s-start.schlafenszeit .kstufen { opacity: .42; filter: saturate(.5); box-shadow: none; }
 #s-start.schlafenszeit .buehne .start-einhorn::before { content: "🌙"; position: absolute; left: 0; top: 0; font-size: clamp(34px, 7vmin, 60px); }
 .u-lider, .u-zzz { display: none; }
 #s-nacht.dunkel .u-zzz { filter: brightness(0) invert(1); }
@@ -782,7 +793,7 @@ select.feld { -webkit-appearance: none; appearance: none; }
 @keyframes zzz { 0% { transform: translateY(12px) scale(.7); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-22px) scale(1.15); opacity: 0; } }
 @keyframes gaehnen { 0%, 100% { transform: scale(1, 1); } 45%, 65% { transform: scale(.97, 1.06) rotate(-3deg); } }
 
-/* ===================== Version 6: Stufe Einfach (Kind spielt allein) ===================== */
+/* ===================== Stufe 1 (Kind spielt allein) ===================== */
 #s-runde.einfach .bewertung { display: none; }
 #runde-einhorn { cursor: pointer; }
 .karte.ef { justify-content: center; gap: clamp(8px, 2.4vmin, 24px); padding: clamp(10px, 2.4vmin, 26px); overflow: hidden; }
@@ -882,7 +893,8 @@ select.feld { -webkit-appearance: none; appearance: none; }
 .ef-knopf.lang2 span { font-size: clamp(54px, 13.5vmin, 122px); } .ef-knopf.umlaut span { font-size: clamp(60px, 16vmin, 144px); padding-top: .12em; } .ef-knopf.lang3 span { font-size: clamp(44px, 11.5vmin, 104px); }
 .luecke { display: inline-block; min-width: 1.15em; margin: 0 .06em; text-align: center; color: var(--markierung); border-bottom: .09em solid var(--markierung); line-height: 1.05; -webkit-text-stroke-color: var(--markierung); }
 .ef-abc.mit-luecke .ef-wort { display: block; }
-.ef-bild img.motiv, .bild img.motiv, .ef-knopf img.motiv, .kz-bild img.motiv { width: 1em !important; height: 1em !important; object-fit: contain; border-radius: 0; box-shadow: none; }
+.ef-bild img.motiv, .bild img.motiv, .ef-knopf img.motiv { --m: 1.14em; }
+.ef-bild img.motiv, .bild img.motiv, .ef-knopf img.motiv, .kz-bild img.motiv { width: var(--m, 1em) !important; height: var(--m, 1em) !important; object-fit: contain; border-radius: 0; box-shadow: none; }
 img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em; }
 .karte .silbenreihe .trenn { color: #C9B3BA; -webkit-text-stroke-color: #C9B3BA; margin: 0 .06em; }
 
@@ -936,7 +948,7 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
   .ef-en .ef-knopf span { font-size: min(44cqh, 23cqw); }
   .ef-en .ef-knopf img { width: min(50cqh, 27cqw); height: min(50cqh, 27cqw); }
   .ef-gross .ef-bild { font-size: min(57cqh, 66cqw); }
-  /* ABC Schwer: Silbe und Bild nebeneinander, im Hochformat und bei ganzen Wörtern (Schla-ng-e) das Bild darüber */
+  /* ABC Stufe 3: Silbe und Bild nebeneinander, im Hochformat und bei ganzen Wörtern (Schla-ng-e) das Bild darüber */
   .karte:not(.ef):not(.en-karte) { container-type: size; }
   .karte:not(.ef):not(.en-karte) .zeile { flex-wrap: nowrap; gap: 5cqw; }
   .karte:not(.ef):not(.en-karte) .lern { font-size: min(46cqh, 24cqw); }
@@ -962,6 +974,76 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
   }
 }
 .ek-titel .badge { background: var(--gold); color: #5B430C; font-size: 13px; padding: 3px 9px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+
+/* ===================== Version 6.4: Sticker-Album ===================== */
+.regal-oben { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 7vw, 80px); flex: 0 0 auto; margin-bottom: 18px; }
+.album-knopf { position: relative; border: none; background: none; padding: 0; width: min(36vw, 23vh, 230px); transition: transform .18s cubic-bezier(.34, 1.56, .64, 1); }
+.album-knopf img { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 9px rgba(74, 58, 72, .22)); }
+.album-knopf:active { transform: translateY(3px) scale(.95, .92); }
+.album-zahl {
+  position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); white-space: nowrap; background: var(--weiss); border-radius: 999px;
+  padding: 4px 16px; font-size: clamp(16px, 2.6vmin, 22px); font-weight: 700; box-shadow: var(--schatten);
+}
+#start-regal { position: relative; }
+#start-regal .zaehler, .album-knopf .zaehler, .reiter .zaehler { top: -6px; right: -6px; min-width: 34px; height: 34px; border-radius: 17px; font-size: 18px; padding: 0 8px; }
+
+#s-album .inhalt { flex: 1; min-height: 0; display: flex; padding-top: 10px; }
+.album-leiste { gap: 10px; }
+.album-reiter { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 8px; }
+.reiter {
+  position: relative; flex: 0 1 122px; min-width: 0; height: 80px; border: none; border-radius: 24px; padding: 4px 2px; background: rgba(255, 255, 255, .5); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), background .18s;
+}
+.reiter.an { background: var(--weiss); box-shadow: var(--schatten); }
+.reiter:active { transform: translateY(2px) scale(.96); }
+.reiter-bild { font-size: 46px; line-height: 1; height: 46px; display: grid; place-items: center; }
+.reiter-bild img.motiv { display: block; vertical-align: 0; }
+.reiter .abc-buchstaben { font-family: var(--lernschrift); font-size: 30px; line-height: 46px; height: 46px; letter-spacing: 1px; }
+.reiter .abc-buchstaben b { font-weight: 400; -webkit-text-stroke: .02em currentColor; }
+.reiter .abc-buchstaben b:nth-child(1) { color: #C2557F; } .reiter .abc-buchstaben b:nth-child(2) { color: #7E5CC4; } .reiter .abc-buchstaben b:nth-child(3) { color: #2F8A66; }
+.reiter-name { font-size: 14px; font-weight: 700; line-height: 1; opacity: .8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.album-buch {
+  position: relative; flex: 1; min-width: 0; min-height: 0; padding: clamp(8px, 1.8vmin, 18px); border-radius: 36px; box-shadow: var(--schatten);
+  background: radial-gradient(rgba(201, 138, 147, .17) 1.6px, transparent 1.8px) 0 0 / 22px 22px, #FFFBF4;
+}
+.album-buch.voll { box-shadow: 0 0 0 6px var(--gold), var(--schatten); }
+.album-seite { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(var(--sp, 5), minmax(0, 1fr)); grid-template-rows: repeat(var(--ze, 6), minmax(0, 1fr)); gap: clamp(3px, .8vmin, 8px); }
+.ap { position: relative; min-width: 0; min-height: 0; border: none; background: none; padding: 0; }
+.stk { position: absolute; inset: 0; display: block; transform: rotate(var(--dreh, 0deg)); }
+.stk > svg, .stk > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stk > img { object-fit: contain; transform: scale(.8955); }          /* 240 von 268 Einheiten: das Bild ohne den weißen Rand */
+.ap.leer .stk { transform: none; }
+.stk-rand { fill: #fff; } .stk-schatten { fill: rgba(74, 58, 72, .22); }
+.alb-leer { fill: #EFE6F3; stroke: #D3C5DE; stroke-width: 3.4; stroke-dasharray: 9 8; stroke-linecap: round; }
+.alb-b { font-family: var(--lernschrift); fill: #A793BA; }
+.alb-st { fill: #D9CCE3; letter-spacing: 2px; } .alb-st .an { fill: #E3B23F; }
+.ap.hops .stk { animation: stickerHops .6s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes stickerHops { 0% { transform: rotate(var(--dreh)) scale(1); } 40% { transform: rotate(calc(var(--dreh) * -1.4)) scale(1.2); } 100% { transform: rotate(var(--dreh)) scale(1); } }
+.ap.klebt .stk { animation: stickerKlebt .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes stickerKlebt { 0% { transform: rotate(var(--dreh)) scale(1.35); } 55% { transform: rotate(var(--dreh)) scale(.92); } 100% { transform: rotate(var(--dreh)) scale(1); } }
+.ap.wackelt .stk { animation: stickerWackelt .45s ease; }
+@keyframes stickerWackelt { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+.album-ecke { min-width: 0; min-height: 0; display: flex; align-items: flex-end; justify-content: flex-end; gap: clamp(6px, 1.6vmin, 16px); padding: 0 4px 2px; }
+.album-einhorn { position: relative; height: 100%; aspect-ratio: 289 / 399; flex: 0 0 auto; }
+.album-stand { flex: 0 1 auto; background: var(--weiss); border-radius: 999px; padding: .3em .8em; margin-bottom: 4%; font-size: clamp(15px, 3.1vmin, 28px); font-weight: 700; white-space: nowrap; box-shadow: var(--schatten); }
+.album-gross { position: absolute; left: 50%; top: 54%; width: min(62vmin, 500px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; z-index: 3; }
+.album-gross .stk { animation: stickerDa .5s cubic-bezier(.2, 1.5, .4, 1); filter: drop-shadow(0 10px 16px rgba(74, 58, 72, .25)); }
+@keyframes stickerDa { from { transform: scale(.2) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.album-glanz { position: absolute; inset: -34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 200, .98), rgba(255, 244, 200, .75) 45%, rgba(255, 244, 200, 0)); transition: opacity .4s; animation: einblenden .35s ease; }
+.album-glanz.weg { opacity: 0; }
+#album-konfetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+#s-album.feier .album-leiste .knopf { visibility: hidden; }
+@media (max-width: 600px) {
+  .album-leiste { flex-wrap: wrap; } .album-reiter { order: 3; flex: 1 0 100%; gap: 5px; } .reiter { height: 66px; border-radius: 18px; } .reiter-bild { font-size: 36px; height: 36px; } .reiter .abc-buchstaben { font-size: 21px; line-height: 36px; height: 36px; } .reiter-name { font-size: 12px; }
+  .album-buch { border-radius: 26px; }
+}
+@media (max-width: 480px) { .reiter-name { font-size: 11px; letter-spacing: -.2px; } .fach { min-width: 0; } .fach .was { font-size: 11px; } .regal { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px 6px 0; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .regal-oben { margin-bottom: 14px; } .album-knopf { width: 24vh; } .album-zahl { bottom: -10px; font-size: 14px; padding: 2px 10px; }
+  .reiter { height: 60px; border-radius: 18px; } .reiter-bild { font-size: 40px; height: 40px; } .reiter .abc-buchstaben { font-size: 24px; line-height: 40px; height: 40px; } .reiter-name { display: none; }
+  .album-buch { border-radius: 24px; } #s-album .inhalt { padding-top: 4px; }
+}
 </style>
 </head>
 <body>
@@ -984,7 +1066,7 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
   <!-- Startbildschirm -->
   <section class="screen" id="s-start">
     <div class="leiste">
-      <button class="knopf rund" id="start-regal" data-harfe><img class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"></button>
+      <button class="knopf rund" id="start-regal" data-harfe><img class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"><span class="zaehler versteckt" id="start-regal-neu"></span></button>
       <div class="mitte"></div>
       <button class="knopf rund" id="start-einst" data-harfe><img class="ui-icon" src="./assets/images/icon-settings.webp" alt="Elternmenü"></button>
     </div>
@@ -999,8 +1081,8 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
           <button class="kachel kachel-abc" id="kachel-abc" data-harfe aria-label="ABC spielen">
             <span class="abc-buchstaben"><b>A</b><b>B</b><b>C</b></span>
           </button>
-          <div class="ksterne">
-            <button class="kstern" data-stufe="E" aria-label="Einfach">★</button><button class="kstern" data-stufe="M" aria-label="Mittel">★</button><button class="kstern" data-stufe="S" aria-label="Schwer">★</button>
+          <div class="kstufen" role="group" aria-label="Stufe ABC">
+            <button class="kstufe" data-stufe="E">Stufe <b>1</b></button><button class="kstufe" data-stufe="M">Stufe <b>2</b></button><button class="kstufe" data-stufe="S">Stufe <b>3</b></button>
           </div>
           <button class="ktraining versteckt" aria-label="Einhorntraining ABC" data-harfe><img class="ui-icon" src="./assets/images/icon-basket.webp" alt=""><span class="zaehler">0</span></button>
         </div>
@@ -1008,8 +1090,8 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
           <button class="kachel kachel-en" id="kachel-en" data-harfe aria-label="English spielen">
             <span class="flagge" id="flagge-start"></span><span class="unter">English</span>
           </button>
-          <div class="ksterne">
-            <button class="kstern" data-stufe="E" aria-label="Einfach">★</button><button class="kstern" data-stufe="M" aria-label="Mittel">★</button><button class="kstern" data-stufe="S" aria-label="Schwer">★</button>
+          <div class="kstufen" role="group" aria-label="Stufe English">
+            <button class="kstufe" data-stufe="E">Stufe <b>1</b></button><button class="kstufe" data-stufe="M">Stufe <b>2</b></button><button class="kstufe" data-stufe="S">Stufe <b>3</b></button>
           </div>
           <button class="ktraining versteckt" aria-label="Einhorntraining English" data-harfe><img class="ui-icon" src="./assets/images/icon-basket.webp" alt=""><span class="zaehler">0</span></button>
         </div>
@@ -1066,7 +1148,25 @@ img.motiv { width: 1em; height: 1em; object-fit: contain; vertical-align: -.12em
       <div class="mitte"><img id="regal-pokal-icon" class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"></div>
       <div style="width:76px"></div>
     </div>
-    <div class="inhalt"><div class="regal-einhorn" id="regal-einhorn"></div><div class="regal" id="regal"></div></div>
+    <div class="inhalt">
+      <div class="regal-oben">
+        <div class="regal-einhorn" id="regal-einhorn"></div>
+        <button class="album-knopf" id="regal-album" data-harfe aria-label="Sticker-Album"><img src="./assets/images/icon-album.svg" alt=""><span class="album-zahl" id="regal-album-zahl"></span><span class="zaehler versteckt" id="regal-album-neu"></span></button>
+      </div>
+      <div class="regal" id="regal"></div>
+    </div>
+  </section>
+
+  <!-- Sticker-Album -->
+  <section class="screen" id="s-album">
+    <div class="leiste album-leiste">
+      <button class="knopf rund" data-home data-harfe><img class="ui-icon" src="./assets/images/icon-home.webp" alt="Start"></button>
+      <div class="album-reiter" id="album-reiter"></div>
+      <button class="knopf rund" id="album-zurueck" data-harfe><img class="ui-icon" src="./assets/images/icon-trophy.webp" alt="Trophäen"></button>
+    </div>
+    <div class="inhalt"><div class="album-buch"><div class="album-seite" id="album-seite"></div></div></div>
+    <div class="album-gross" id="album-gross"></div>
+    <div id="album-konfetti"></div>
   </section>
 
   <!-- Elternmenü -->
@@ -1117,12 +1217,12 @@ if (window.INHALT_FATAL) throw new Error("Einhorn-ABC: Inhaltsdateien fehlerhaft
    Einhorn-ABC – Programm
    (Inhalte und Einstellungen stehen oben in CONFIG und BIBLIOTHEK)
    ===================================================================== */
-const APP_VERSION = "Version 6.3";
-const DATEN_STAND = 6;
+const APP_VERSION = "Version 6.4";
+const DATEN_STAND = 7;
 const SPEICHER_SCHLUESSEL = "einhornABC.v1";
 const TESTMODUS = /[?&]test\b/.test(location.search);
 const WENIG_BEWEGUNG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Werte der Stufe Einfach. Fehlt etwas in einstellungen.js (ältere Datei), gelten diese Vorgaben.
+// Werte der Stufe 1. Fehlt etwas in einstellungen.js (ältere Datei), gelten diese Vorgaben.
 const EINFACH = Object.assign({
   medaillen: [{ ab: 9, platz: 1, punkte: 4, szene: "gold" }, { ab: 7, platz: 2, punkte: 3, szene: "silber" }, { ab: 5, platz: 3, punkte: 2, szene: "bronze" }, { ab: 0, platz: 4, punkte: 1, szene: "wiese" }],
   stickerTreffer: 3, dehnbar: ["A", "E", "I", "U", "M", "L", "S", "N", "R", "F"], nachsprechenMs: 4000, pauseMs: 700, nachfragenMs: 8000,
@@ -1141,8 +1241,7 @@ const SATZ = {
   wecken: (window.CONFIG && CONFIG.weckenSatz) || "Ein Erwachsener kann das Einhorn wecken.",
   sprechen: (window.CONFIG && CONFIG.sprechenSatz) || "Wie klingt das?"
 };
-const STUFE_RANG = { E: 0, M: 1, S: 2 };
-const STUFE_NAME = { E: "Einfach", M: "Mittel", S: "Schwer" };
+const STUFE_NAME = { E: "Stufe 1", M: "Stufe 2", S: "Stufe 3" };
 const SR_KLASSE = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 const IST_HOMESCREEN = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
 
@@ -1155,7 +1254,8 @@ function zufall(a) { return a[Math.floor(Math.random() * a.length)]; }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ersetze(t) { return String(t).replace(/\{einhorn\}/g, S.einhornName || "Dein Einhorn").replace(/\{name\}/g, S.kindName || ""); }
 // Ein Bild ist ein Emoji oder eine Bilddatei ("assets/images/….svg")
-function bildZeichen(b) { return /\.(svg|webp|png|jpe?g)$/i.test(b || "") ? `<img class="motiv" src="${esc(b)}" alt="">` : esc(b || ""); }
+function istBilddatei(b) { return /\.(svg|webp|png|jpe?g)$/i.test(b || ""); }
+function bildZeichen(b) { return istBilddatei(b) ? `<img class="motiv" src="${esc(b)}" alt="">` : esc(b || ""); }
 function grossForm(z) { return z === "ß" ? "ß" : String(z).toUpperCase(); }
 function tippWarten(el) { return new Promise((r) => { const f = (e) => { e.preventDefault(); el.removeEventListener("pointerdown", f); r("tipp"); }; el.addEventListener("pointerdown", f); }); }
 function hinweis(text, ms = 2600) {
@@ -1181,11 +1281,12 @@ function standardZustand() {
     rundenNr: 0,                     // zählt diese Runden (für „lange nicht geübt“)
     letztesErgebnis: {},             // "abcE" -> Anteil der Treffer beim ersten Tipp in der letzten Runde
     silbenUmzug: false,              // einmalig ab Version 6.3: eigene Fotos auf Silbenkarten neu zuordnen
+    stickerNeu: [],                  // verdiente Sticker, die das Kind im Album noch nicht gesehen hat (ids)
     tage: {},                        // "2026-12-31" -> beendete Runden
     rundenLimit: Number.isInteger(CONFIG.rundenBisSchlafenszeit) ? CONFIG.rundenBisSchlafenszeit : 3,   // Runden bis zur Schlafenszeit, 0 = aus
     geweckt: { tag: "", bis: 0 },    // „Einhorn wecken“: an diesem Tag sind so viele Runden frei
     nachsprechen: true,              // Kind beim Nachsprechen aufnehmen und einmal abspielen
-    letztesThema: "",                // English Einfach: die Themen wechseln reihum
+    letztesThema: "",                // English Stufe 1: die Themen wechseln reihum
     eigeneToene: {},                 // "ton|de|Text" -> true (selbst eingesprochen, liegt in IndexedDB)
     letzteSicherung: "",             // Tag der letzten Sicherung
     fotos: {},                       // "id|wortIndex" -> true
@@ -1199,7 +1300,7 @@ function standardZustand() {
 function zustandAktualisieren(roh) {
   const stand = roh && typeof roh.datenStand === "number" ? roh.datenStand : 1;
   if (stand < 4) {
-    // Version 6: Eigene Karten gibt es nur noch für Mittel und Schwer (Einfach spielt das Kind allein)
+    // Version 6: Eigene Karten gibt es nur noch für Stufe 2 und 3 (Stufe 1 spielt das Kind allein)
     S.eigeneKarten = S.eigeneKarten.map((k) => (k && k.stufe === "E" ? Object.assign({}, k, { stufe: "M" }) : k));
   }
   // Version 6.1: Das Einhorn schläft erst nach drei Runden (vorher zwei). Eine eigene Wahl bleibt.
@@ -1209,6 +1310,8 @@ function zustandAktualisieren(roh) {
     for (const sp of ["abc", "en"]) S.fehler[sp] = S.fehler[sp].filter((e) => !sitztUeberall(e.id));
     S.silbenUmzug = Object.keys(S.fotos).some((k) => k.startsWith("s-"));
   }
+  // Version 6.4: Die seit Version 6 gesammelten Sticker kleben beim ersten Öffnen des Albums
+  if (stand < 7) S.stickerNeu = Object.keys(S.statistik).filter((id) => !id.startsWith("m:") && S.statistik[id] && S.statistik[id].s);
   S.datenStand = DATEN_STAND;
 }
 /* Version 6.3: 38 Bilder passten nicht zu ihrer Silbe („ba“ bei Baby) und sind weg, eigene Fotos dazu auch.
@@ -1335,7 +1438,7 @@ function lautformen(k, wortIndex) {
 }
 // Hilfe: Die App spricht nur ganze Wörter und Sätze vor – nie einzelne Laute oder Buchstabennamen
 function hilfeTeile(k, wortIndex = 0) {
-  if (k.teil === "en") return [{ text: ersetze(k.text), sprache: "en" }];   // Ganze Laute gibt es nur auf Einfach (ABC_SATZ)
+  if (k.teil === "en") return [{ text: ersetze(k.text), sprache: "en" }];   // Ganze Laute gibt es nur auf Stufe 1 (ABC_SATZ)
   const w = (k.woerter && k.woerter[wortIndex]) || [k.zeichen.replace(/\|/g, "")];
   return [{ text: w[0] }];
 }
@@ -1757,7 +1860,7 @@ const Sprache = {
 
 /* =====================================================================
    Mikrofon: kurze Aufnahme im Arbeitsspeicher
-   Beim Nachsprechen (Spiel English, Einfach) und beim Einsprechen fehlender
+   Beim Nachsprechen (Spiel English, Stufe 1) und beim Einsprechen fehlender
    Texte im Elternmenü. Das Mikrofon ist nur während der Aufnahme an.
    ===================================================================== */
 const Mikro = {
@@ -1962,10 +2065,12 @@ const UI_BILDER = [
   "./assets/images/icon-trophy.webp",
   "./assets/images/icon-home.webp",
   "./assets/images/icon-settings.webp",
-  "./assets/images/motiv-vogel.svg",
-  "./assets/images/motiv-xylofon.svg"
+  "./assets/images/icon-album.svg"
 ];
-Object.values(EINHORN_POSEN).concat(UI_BILDER).forEach((src) => { const i = new Image(); i.src = src; });
+const vorladen = (l) => l.forEach((src) => { const i = new Image(); i.src = src; });
+vorladen(Object.values(EINHORN_POSEN).concat(UI_BILDER));
+// Die gezeichneten Bilder folgen, sobald die App steht
+window.addEventListener("load", () => setTimeout(() => vorladen(Array.from(new Set(BIBLIOTHEK.flatMap((k) => (k.woerter || []).map((w) => w[1]).concat(k.bild || [])).filter((b) => /\.svg$/.test(b || ""))))), 800));
 
 // Maße der Bilder und Platz der Krone (Mitte x/y, Drehung) – so passt sie in jeder Größe aufs Horn
 const POSEN_MASS = { wave: [336, 422, 200, 56, 2], listen: [292, 400, 132, 58, -17], jump: [349, 459, 165, 60, 0], smile: [289, 399, 103, 58, -6] };
@@ -2098,7 +2203,7 @@ function introStart(nochmal = false) {
 }
 
 /* =====================================================================
-   Startbildschirm: Kacheln mit Stufensternen und Einhorntraining
+   Startbildschirm: Kacheln mit Stufen-Schaltern und Einhorntraining
    ===================================================================== */
 function startZeichnen() {
   $("#start-logo").innerHTML = `<img class="logo-img" src="./assets/images/unicorn-wave.webp" alt="">`;
@@ -2116,10 +2221,11 @@ function startZeichnen() {
   $("#flagge-start").innerHTML = flaggeUK("start");
   ["abc", "en"].forEach(kachelZeichnen);
   $("#weck-knopf").classList.toggle("versteckt", !zzz);
+  neuZahl($("#start-regal-neu"), stickerNeu().length);
 }
 function kachelZeichnen(spiel) {
-  const box = $(`#kachel-box-${spiel}`), rang = STUFE_RANG[S.stufe[spiel]] || 0;
-  $$(".kstern", box).forEach((b) => { const an = STUFE_RANG[b.dataset.stufe] <= rang; b.classList.toggle("an", an); b.setAttribute("aria-pressed", String(b.dataset.stufe === S.stufe[spiel])); });
+  const box = $(`#kachel-box-${spiel}`);
+  $$(".kstufe", box).forEach((b) => { const an = b.dataset.stufe === S.stufe[spiel]; b.classList.toggle("an", an); b.setAttribute("aria-pressed", String(an)); });
   const n = trainingsKarten(spiel).length, t = box.querySelector(".ktraining");
   t.classList.toggle("versteckt", n === 0); t.querySelector(".zaehler").textContent = n;
 }
@@ -2168,12 +2274,13 @@ function startEinrichten() {
   $("#start-einst").onclick = () => { Sprache.stop(); zeige("s-einst"); einstellungenZeichnen("start"); };
   $("#einst-zurueck").onclick = () => einstellungenZeichnen("start");
   $("#start-regal").onclick = () => { zeige("s-regal"); regalZeichnen(); };
+  albumEinrichten();
   ["abc", "en"].forEach((spiel) => {
     const box = $(`#kachel-box-${spiel}`);
     box.querySelector(".kachel").onclick = () => spielStarten(spiel);
     box.querySelector(".ktraining").onclick = () => spielStarten(spiel, true);
-    // Sterne: ändern nur die Stufe, das Spiel startet dabei nicht
-    $$(".kstern", box).forEach((b) => b.onclick = () => {
+    // Schalter: ändern nur die Stufe, das Spiel startet dabei nicht
+    $$(".kstufe", box).forEach((b) => b.onclick = () => {
       S.stufe[spiel] = b.dataset.stufe; speichere(); kachelZeichnen(spiel); Ton.spiele("stern");
       b.classList.remove("hops"); void b.offsetWidth; b.classList.add("hops");
     });
@@ -2188,7 +2295,7 @@ function startEinrichten() {
 function fehlerListeAufraeumen(spiel) {
   S.fehler[spiel] = S.fehler[spiel].filter((e) => { const k = karteNachId(e.id); return k && spielVonKarte(k) === spiel; });
 }
-// Nur Karten der gewählten Stufe: auf Einfach (und ABC Mittel) solche, die das Kind allein spielen kann
+// Nur Karten der gewählten Stufe: auf Stufe 1 (und ABC Stufe 2) solche, die das Kind allein spielen kann
 function trainingsKarten(spiel) {
   fehlerListeAufraeumen(spiel);
   const stufe = S.stufe[spiel], offen = S.fehler[spiel].slice().sort((a, b) => a.seit - b.seit).map((e) => karteNachId(e.id)).filter((k) => k && istSpielbar(k));
@@ -2218,7 +2325,7 @@ function ziehe(vorrat, stufen, n, gewaehlt, letzte) {
   aus.forEach((k) => gewaehlt.add(k.id));
   return aus;
 }
-// ABC Schwer: alles, was das Kind laut sagen soll (Silben, Silbenwörter, Laute)
+// ABC Stufe 3: alles, was das Kind laut sagen soll (Silben, Silbenwörter, Laute)
 function zumSprechen(k) { return k.typ === "laut" || (k.eigen && k.stufe === "S"); }
 function zieheGemischt(vorrat, n, gewaehlt, letzte) {
   const frei = vorrat.filter((k) => !gewaehlt.has(k.id));
@@ -2408,7 +2515,7 @@ function mikroZustand(z) {
 function mikroDa() { return S.nachsprechen && !Mikro.verweigert && Mikro.gibtEs(); }
 function mikroRuhe() { mikroZustand(srAktiv() || mikroDa() ? "wartet" : "aus"); }
 
-/* ---------- Erst sprechen, dann bewerten (ABC auf Schwer, English auf Mittel und Schwer) ----------
+/* ---------- Erst sprechen, dann bewerten (ABC auf Stufe 3, English auf Stufe 2 und 3) ----------
    Das Kind spricht ins Mikrofon und hört sich selbst. Erst dann erscheinen Haken und X.
    Ohne Mikrofon (aus, nicht erlaubt, keins da) erscheinen sie nach ein paar Sekunden von selbst. */
 const SPR = { nr: 0, frei: false };
@@ -2518,7 +2625,7 @@ function hoerenStarten(perTipp = false) {
 /* =====================================================================
    Spielrunde (gemeinsamer Ablauf für beide Spiele)
    ===================================================================== */
-const R = { aktiv: false, spiel: "abc", stufe: "E", training: false, warteschlange: [], wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: 10 };
+const R = { aktiv: false, spiel: "abc", stufe: "E", training: false, warteschlange: [], wdh: [], aktuell: null, versuche: 0, richtig: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: 10, sticker: [] };
 
 function wortIndexWaehlen(k) {
   if (!k.woerter || !k.woerter.length) return 0;
@@ -2566,7 +2673,7 @@ async function naechsteKarte() {
   const nr = H.karte, dran = () => nr === H.karte && R.aktiv && !R.gesperrt && !R.pause;
   await karteZeichnen(R.aktuell); if (nr !== H.karte || !R.aktiv) return;
   R.gesperrt = false; if (R.pause) return;   // „Wirklich aufhören?“ ist offen: danach macht karteFortsetzen weiter
-  // ABC Schwer: Das Kind sagt den Laut. Bei der ersten Karte fragt das Einhorn danach.
+  // ABC Stufe 3: Das Kind sagt den Laut. Bei der ersten Karte fragt das Einhorn danach.
   if (R.spiel === "abc" && R.versuche === 1 && Aufnahmen.hat("de", SATZ.sprechen)) { const v0 = vorleseNr; await Sprache.sprich(SATZ.sprechen); if (v0 !== vorleseNr || !dran()) return; }
   const k = R.aktuell.k, v = vorleseNr;
   if (k.teil === "en" && CONFIG.enAutoVorlesen[anzeigeStufe()]) await enVorlesen(k, false); else await warte(350);
@@ -2784,14 +2891,17 @@ async function belohnenUndBerg(erg, spiel) {
   else S.berg.punkte = neu;
   speichere();
   await zeigeSzene(erg, spiel);
-  if (aktuellerScreen === "s-szene") await bergNachRunde(alt, erg.punkte, krone);
+  if (aktuellerScreen !== "s-szene") return;
+  const verdient = R.sticker; R.sticker = [];
+  if (!(await stickerKleben(verdient))) return;
+  await bergNachRunde(alt, erg.punkte, krone);
 }
 
 /* =====================================================================
-   Das Kind spielt allein: ABC auf Einfach und Mittel, English auf Einfach
-   ABC Einfach: das ganze ABC. „Mmmm wie Maus! Wo ist das Mmmm?“ oder
+   Das Kind spielt allein: ABC auf Stufe 1 und 2, English auf Stufe 1
+   ABC Stufe 1: das ganze ABC. „Mmmm wie Maus! Wo ist das Mmmm?“ oder
                 „Tiger! Womit fängt Tiger an?“ – einen von drei Buchstaben antippen.
-   ABC Mittel:  genauso mit Lauten (Ei, Sch …) und schwierigen Buchstaben (Ä, Q …).
+   ABC Stufe 2: genauso mit Lauten (Ei, Sch …) und schwierigen Buchstaben (Ä, Q …).
    English:     „Touch the cat!“ – Bild antippen – „It's a cat!“ – nachsprechen.
    Gezählt wird nur der erste Tipp. Werte stehen in einstellungen.js › einfach.
    ===================================================================== */
@@ -2802,7 +2912,7 @@ const HOER = `<span class="hoer" aria-hidden="true"><svg viewBox="0 0 48 48" fil
 function wortNr(k, wort) { const i = (k.woerter || []).findIndex((w) => w[0] === wort); return i < 0 ? 0 : i; }
 function spieltAllein(spiel, stufe) { return stufe === "E" || (spiel === "abc" && stufe === "M"); }
 function aufMittel(k) { return k.teil === "de" && k.art !== "silbenwort" && k.art !== "silbe" && (k.stufe === "M" || !!k.mittel); }
-// Bildwörter einer Karte für Mittel: aufgenommen, und das Zeichen kommt darin vor
+// Bildwörter einer Karte für Stufe 2: aufgenommen, und das Zeichen kommt darin vor
 function mittelWoerter(k) { return (k.woerter || []).map((w) => w[0]).filter((w) => w.toLowerCase().includes(k.zeichen.toLowerCase()) && w.length > k.zeichen.length && Aufnahmen.hat("de", w)); }
 // Alle Karten, die das Kind auf einer Stufe allein spielen kann
 function tippKarten(spiel, stufe) {
@@ -2811,7 +2921,7 @@ function tippKarten(spiel, stufe) {
   return stufe === "M" ? alleKarten().filter((k) => aufMittel(k) && istAktiv(k) && mittelWoerter(k).length) : [];
 }
 function einfachKarten(spiel) { return tippKarten(spiel, "E"); }
-// Lernstand getrennt nach Stufe: C, J, Q … kommen auf Einfach und auf Mittel vor
+// Lernstand getrennt nach Stufe: C, J, Q … kommen auf Stufe 1 und auf Stufe 2 vor
 function standId(k, stufe) { return stufe === "M" ? "m:" + k.id : k.id; }
 const THEMA_NAME = { tiere: "Tiere", essen: "Essen", familie: "Familie", anziehen: "Anziehen" };
 // Themen in der Reihenfolge aus einstellungen.js › suchauftraege, danach eventuelle weitere
@@ -2977,8 +3087,8 @@ function ergebnisMerken(item, treffer) {
   st.n++; if (treffer) st.t++;
   st.l = st.l.concat(treffer ? 1 : 0).slice(-3); st.r = S.rundenNr;
   if (!istSicher(st)) delete st.si; else if (!vorher) st.si = heute();   // sitzt seit heute (für den Wochenblick)
-  if (!st.s && st.t >= EINFACH.stickerTreffer) st.s = heute();   // verdienter Sticker (Album folgt)
   S.statistik[sid] = st;
+  if (!st.s && st.t >= EINFACH.stickerTreffer) { st.s = heute(); if (R.stufe === "E") { S.stickerNeu.push(k.id); R.sticker.push(k.id); } }   // verdienter Sticker fürs Album
   if (treffer) { R.treffer++; trainingRichtig(k, istSicher(st)); }
   else { fehlerMerken(k); if (!R.wdh.some((x) => x.k.id === k.id)) R.wdh.push({ k }); }
   speichere();
@@ -3115,7 +3225,7 @@ async function starteEinfach(spiel, training, stufe = "E") {
   if (!da) { hinweis("Die Stimmen sind noch nicht geladen. Bitte die App einmal mit Internet öffnen.", 5000); return; }
   const karten = einfachAuswahl(spiel, training, stufe);
   if (!karten.length) { hinweis("Zu wenige Karten für diese Stufe – bitte im Elternmenü › Bibliothek prüfen.", 5000); return; }
-  Object.assign(R, { aktiv: true, einfach: true, spiel, stufe, training, warteschlange: karten.map((k) => ({ k })), wdh: [], aktuell: null, versuche: 0, richtig: 0, treffer: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: karten.length, gezeigt: karten });
+  Object.assign(R, { aktiv: true, einfach: true, spiel, stufe, training, warteschlange: karten.map((k) => ({ k })), wdh: [], aktuell: null, versuche: 0, richtig: 0, treffer: 0, gesperrt: true, pause: false, phase: "haupt", gesamt: karten.length, gezeigt: karten, sticker: [] });
   Object.assign(EF, { phase: "", pause: false, unterbrochen: false, redet: false, loesen: null, platz: -1, platzOft: 0, jetztDu: true, tippWeiter: null, wiederholen: null });
   if (!training) S.letzteRunde[spiel] = Array.from(new Set(karten.map((k) => k.id)));
   S.rundenNr++; speichere();
@@ -3550,7 +3660,7 @@ function stationSzeneSVG(i) {
         ${hinten}${mitteReihe}${boden}
         <path d="M184,220 C178,204 190,192 206,186 L220,186 C206,194 200,206 214,220 Z" fill="#E6D3A8" opacity=".7"/>
         ${buesche}${vorne}${pilz(150, 206, 1)}${pilz(162, 210, .7)}${pilz(252, 208, .85)}
-        <image href="./assets/images/motiv-vogel.svg" x="283" y="105" width="30" height="30"/><text x="84" y="176" font-size="18">🐿️</text><text x="318" y="206" font-size="18">🦔</text><text x="150" y="104" font-size="14">🦋</text>`;
+        <image href="./assets/images/motiv-vogel.svg" x="283" y="105" width="30" height="30"/><text x="84" y="176" font-size="18">🐿️</text><image href="./assets/images/motiv-igel.svg" x="315" y="184" width="28" height="28"/><text x="150" y="104" font-size="14">🦋</text>`;
       break;
     }
     case 2: // Bergfuß
@@ -3683,6 +3793,9 @@ function regalZeichnen() {
     { svg: kroneSVG(), n: T.kronen, was: "Kronen" }
   ];
   $("#regal-einhorn").innerHTML = einhornBildHTML("jump", "mit-medaille" + krone());
+  const plaetze = albumSeiten().flatMap((x) => x.karten);
+  $("#regal-album-zahl").innerHTML = `<b>${plaetze.filter(hatSticker).length}</b> von ${plaetze.length}`;
+  neuZahl($("#regal-album-neu"), stickerNeu().length);
   const pokal = $("#regal-pokal-icon"); if (pokal) { pokal.classList.remove("pokal-win"); void pokal.offsetWidth; pokal.classList.add("pokal-win"); }
   const box = $("#regal"); box.innerHTML = "";
   faecher.forEach((f) => {
@@ -3691,6 +3804,152 @@ function regalZeichnen() {
     b.onclick = () => { b.classList.remove("hops"); void b.offsetWidth; b.classList.add("hops"); };
     box.appendChild(b);
   });
+}
+
+/* =====================================================================
+   Sticker-Album
+   Ein Bild, das dreimal beim ersten Tipp gefunden wurde (einstellungen.js ›
+   einfach › stickerTreffer), klebt hier als Sticker: eine Seite fürs ABC und
+   eine je English-Thema. Einmal verdiente Sticker gehen nie verloren.
+   ===================================================================== */
+const ALBUM = { seite: "abc", nr: 0, feier: false };
+const REITER_BILD = { essen: "en-apple", anziehen: "en-tshirt" };   // sonst das erste Bild der Seite
+const STICKER_DREHUNG = [-7, 5, -3, 7, -5, 4, -6, 6];
+function hatSticker(k) { const st = S.statistik[k.id]; return !!(st && st.s); }
+// Ausgeblendete Karten haben keinen Platz, außer ihr Sticker klebt schon
+function albumSeiten() {
+  const da = (k) => istAktiv(k) || hatSticker(k);
+  const abc = BIBLIOTHEK.filter((k) => k.typ === "buchstabe" && k.anker && da(k)).sort((a, b) => a.zeichen.localeCompare(b.zeichen, "de"));
+  const en = BIBLIOTHEK.filter((k) => k.teil === "en" && k.thema && k.aufgabe && k.nachsprechen && da(k));
+  return [{ id: "abc", karten: abc }].concat(themen(en).map((t) => ({ id: t, karten: en.filter((k) => k.thema === t) }))).filter((x) => x.karten.length);
+}
+// Verdient, aber im Album noch nicht gesehen
+function stickerNeu() {
+  const da = new Set(albumSeiten().flatMap((x) => x.karten).filter(hatSticker).map((k) => k.id));
+  return Array.from(new Set(S.stickerNeu)).filter((id) => da.has(id));
+}
+function neuZahl(el, n) { el.textContent = n; el.classList.toggle("versteckt", !n); }
+function stickerFoto(k) { return k.id + "|" + (k.teil === "en" ? 0 : wortNr(k, ankerWort(k))); }
+function stickerSatz(k) { return k.teil === "en" ? Sprache.sprich(k.nachsprechen, { sprache: "en" }) : Sprache.sprich(mitLaut(k) ? ABC_SATZ.wie(k) : ankerWort(k)); }
+
+/* Ein Sticker mit weißem Rand. leer = nur der graue Umriss, beim ABC mit Buchstabe, dazu Sternchen für die
+   ersten Treffer. Eigene Fotos werden viereckige Sticker, Emojis runde. */
+function stickerHTML(k, leer) {
+  const bild = k.teil === "en" ? k.bild : k.woerter[wortNr(k, ankerWort(k))][1], foto = fotoCache[stickerFoto(k)];
+  const name = foto ? "" : (/motiv-([a-z0-9-]+)\.svg$/.exec(bild || "") || [])[1], u = (name && window.MOTIV_UMRISS && MOTIV_UMRISS[name]) || ["", 120, 120, 75];
+  const form = (mehr) => (u[0] ? `<path d="${u[0]}" ${mehr}/>` : foto ? `<rect x="0" y="0" width="240" height="240" rx="34" ${mehr}/>` : `<circle cx="120" cy="120" r="124" ${mehr}/>`);
+  const svg = (innen) => `<svg viewBox="-14 -14 268 268" aria-hidden="true">${innen}</svg>`;
+  if (leer) {
+    const st = S.statistik[k.id], ziel = EINFACH.stickerTreffer, t = Math.min(ziel - 1, (st && st.t) || 0), [, x, y, platz] = u, abc = k.teil !== "en";
+    const gross = Math.min(100, platz * 1.4), mitte = y - (abc && t ? 15 : 0);
+    const b = abc ? `<text class="alb-b" x="${x}" y="${mitte + gross * .36}" font-size="${gross}" text-anchor="middle">${esc(knopfText(k, false, "E"))}</text>` : "";
+    const sterne = t ? `<text class="alb-st" x="${x}" y="${abc ? mitte + gross * .36 + 33 : y + 16}" font-size="${abc ? 30 : 46}" text-anchor="middle">${Array.from({ length: ziel }, (_, i) => `<tspan${i < t ? ' class="an"' : ""}>★</tspan>`).join("")}</text>` : "";
+    return svg(form('class="alb-leer"') + b + sterne);
+  }
+  const grund = form('class="stk-schatten" transform="translate(0,5)"') + form('class="stk-rand"');
+  if (foto) return svg(`${grund}<clipPath id="stk-${esc(k.id)}"><rect x="13" y="13" width="214" height="214" rx="24"/></clipPath><image href="${foto}" x="13" y="13" width="214" height="214" preserveAspectRatio="xMidYMid slice" clip-path="url(#stk-${esc(k.id)})"/>`);
+  return istBilddatei(bild) ? `${svg(grund)}<img src="${esc(bild)}" alt="">` : svg(`${grund}<text x="120" y="178" font-size="164" text-anchor="middle">${esc(bild)}</text>`);
+}
+// So viele Spalten, dass die Sticker möglichst groß werden. Zwei Plätze am Ende gehören dem Einhorn.
+function albumRaster(n, breite, hoehe) {
+  let best = null;
+  for (let sp = 2; sp <= 14; sp++) { const ze = Math.ceil((n + 2) / sp), g = Math.min(breite / sp, hoehe / ze); if (!best || g > best.g) best = { sp, ze, g }; }
+  return best;
+}
+function albumStand(s) {
+  const neu = stickerNeu(), da = s.karten.filter((k) => hatSticker(k) && !neu.includes(k.id)).length;
+  $("#album-stand").innerHTML = `${da === s.karten.length ? "🏆" : "⭐"} <b>${da}</b> von ${s.karten.length}`;
+  $(".album-buch").classList.toggle("voll", da === s.karten.length);
+}
+async function albumZeichnen(seite = ALBUM.seite) {
+  const nr = ++ALBUM.nr, seiten = albumSeiten(), s = seiten.find((x) => x.id === seite) || seiten[0]; if (!s) return null;
+  ALBUM.seite = s.id;
+  await Promise.all(s.karten.map((k) => fotoURL(stickerFoto(k))));   // eigene Fotos in den Zwischenspeicher
+  if (nr !== ALBUM.nr) return null;
+  const neu = stickerNeu(), box = $("#album-seite"), { sp, ze } = albumRaster(s.karten.length, box.clientWidth, box.clientHeight);
+  $("#album-reiter").innerHTML = seiten.map((x) => {
+    const n = x.karten.filter((k) => neu.includes(k.id)).length, k = x.karten.find((y) => y.id === REITER_BILD[x.id]) || x.karten[0], name = x.id === "abc" ? "Buchstaben" : THEMA_NAME[x.id] || x.id;
+    return `<button class="reiter${x === s ? " an" : ""}" data-seite="${esc(x.id)}" aria-label="${esc(name)}" aria-pressed="${x === s}">${x.id === "abc" ? `<span class="abc-buchstaben"><b>A</b><b>B</b><b>C</b></span>` : `<span class="reiter-bild">${bildZeichen(k.bild)}</span>`}<span class="reiter-name">${esc(name)}</span><span class="zaehler${n ? "" : " versteckt"}">${n}</span></button>`;
+  }).join("");
+  box.style.setProperty("--sp", sp); box.style.setProperty("--ze", ze);
+  box.innerHTML = s.karten.map((k, i) => {
+    const da = hatSticker(k) && !neu.includes(k.id);
+    return `<button class="ap ${da ? "da" : "leer"}" data-id="${esc(k.id)}" style="--dreh:${STICKER_DREHUNG[i % STICKER_DREHUNG.length]}deg" aria-label="${esc(k.teil === "en" ? k.text : ankerWort(k))}${da ? "" : ", noch leer"}"><span class="stk">${stickerHTML(k, !da)}</span></button>`;
+  }).join("") + `<div class="album-ecke" style="grid-row:${ze};grid-column:${Math.max(0, s.karten.length - sp * (ze - 1)) + 1} / -1"><div class="album-stand" id="album-stand"></div><div class="album-einhorn" id="album-einhorn">${einhornBildHTML("smile", krone().trim())}</div></div>`;
+  albumStand(s);
+  return s;
+}
+function albumPlatz(id) { return $$("#album-seite .ap").find((b) => b.dataset.id === id); }
+function platzKleben(id) {
+  const b = albumPlatz(id), k = karteNachId(id), s = albumSeiten().find((x) => x.id === ALBUM.seite); if (!b || !k || !s) return;
+  b.className = "ap da klebt"; b.setAttribute("aria-label", k.teil === "en" ? k.text : ankerWort(k)); b.querySelector(".stk").innerHTML = stickerHTML(k, false);
+  S.stickerNeu = S.stickerNeu.filter((x) => x !== id); speichere(); albumStand(s);
+  const z = $(".reiter.an .zaehler"); if (z) neuZahl(z, stickerNeu().filter((x) => s.karten.some((y) => y.id === x)).length);
+  if ($(".album-buch").classList.contains("voll")) { Ton.spiele("fanfare"); konfettiStreuen($("#album-konfetti"), 50); }
+}
+// Mehrere auf einmal: Sie kleben schnell nacheinander auf
+async function albumAufkleben(ids, gilt) {
+  for (const id of ids) { if (!gilt()) return; platzKleben(id); Ton.spiele("stern"); await warte(ids.length > 8 ? 130 : 240); }
+  if (ids.length && gilt()) einhornAnim($("#album-einhorn .einhorn"), "huepfen", 900);
+}
+async function albumSeite(id) {
+  const s = await albumZeichnen(id); if (!s) return;
+  const nr = ALBUM.nr, gilt = () => nr === ALBUM.nr && aktuellerScreen === "s-album" && !ALBUM.feier, neu = stickerNeu().filter((x) => s.karten.some((k) => k.id === x));
+  if (!neu.length) return;
+  await warte(500); await albumAufkleben(neu, gilt);
+}
+function albumOeffnen() {
+  const neu = stickerNeu(), s = albumSeiten().find((x) => x.karten.some((k) => neu.includes(k.id)));
+  zeige("s-album"); $("#album-konfetti").innerHTML = ""; albumSeite(s ? s.id : ALBUM.seite);
+}
+
+/* ---------- Nach der Medaille ----------
+   Bis zu drei neue Sticker erscheinen nacheinander groß, das Einhorn sagt den Satz dazu, dann fliegt jeder auf
+   seinen Platz. Ein Tipp kürzt ab. Ergebnis: false, wenn inzwischen ein anderer Bildschirm offen ist. */
+async function stickerKleben(ids) {
+  const offen = stickerNeu(), neu = ids.filter((id) => offen.includes(id)), s = albumSeiten().find((x) => x.karten.some((k) => neu.includes(k.id)));
+  if (!s) return true;
+  const box = $("#s-album"), vorn = neu.filter((id) => s.karten.some((k) => k.id === id)).slice(0, 3);
+  zeige("s-album"); const nr = screenNr, gilt = () => nr === screenNr;
+  ALBUM.feier = true; box.classList.add("feier"); $("#album-konfetti").innerHTML = "";
+  try {
+    if (!(await albumZeichnen(s.id)) || !gilt()) return gilt();
+    for (const id of vorn) { await stickerFliegt(id, gilt); if (!gilt()) return false; }
+    await albumAufkleben(stickerNeu().filter((id) => s.karten.some((k) => k.id === id)), gilt); if (!gilt()) return false;
+    await Promise.race([warte(1500), tippWarten(box)]);
+    return gilt();
+  } finally { ALBUM.feier = false; box.classList.remove("feier"); $("#album-gross").innerHTML = ""; }
+}
+async function stickerFliegt(id, gilt) {
+  const k = karteNachId(id), gross = $("#album-gross");
+  gross.innerHTML = `<div class="album-glanz"></div><div class="stk">${stickerHTML(k, false)}</div>`;
+  const stk = gross.querySelector(".stk"), tipp = tippWarten($("#s-album")); Ton.spiele("funkeln");
+  await Promise.race([warte(WENIG_BEWEGUNG ? 200 : 550), tipp]); if (!gilt()) return;
+  await Promise.race([Promise.all([stickerSatz(k), warte(900)]), tipp]); if (!gilt()) return;
+  Sprache.stop();
+  const platz = albumPlatz(id);
+  if (platz && stk.animate && !WENIG_BEWEGUNG) {
+    const v = stk.getBoundingClientRect(), z = platz.getBoundingClientRect(), f = Math.min(z.width, z.height) / Math.max(1, stk.offsetWidth);
+    const x = z.left + z.width / 2 - v.left - v.width / 2, y = z.top + z.height / 2 - v.top - v.height / 2, dreh = platz.style.getPropertyValue("--dreh") || "0deg";
+    gross.querySelector(".album-glanz").classList.add("weg");
+    const flug = stk.animate([{ transform: "none" }, { transform: `translate(${x * .45}px, ${y * .45 - 40}px) scale(${(1 + f) / 2}) rotate(-12deg)`, offset: .5 }, { transform: `translate(${x}px, ${y}px) scale(${f}) rotate(${dreh})` }], { duration: 800, easing: "cubic-bezier(.45,0,.35,1)", fill: "forwards" });
+    await Promise.race([flug.finished.catch(() => { }), warte(1100)]); if (!gilt()) return;
+  }
+  gross.innerHTML = ""; platzKleben(id); Ton.spiele("stern"); einhornAnim($("#album-einhorn .einhorn"), "huepfen", 900);
+  await warte(650);
+}
+function albumEinrichten() {
+  $("#regal-album").onclick = albumOeffnen;
+  $("#album-zurueck").onclick = () => { Sprache.stop(); zeige("s-regal"); regalZeichnen(); };
+  $("#album-reiter").onclick = (e) => { const b = e.target.closest(".reiter"); if (b && !ALBUM.feier) { Sprache.stop(); $("#album-konfetti").innerHTML = ""; albumSeite(b.dataset.seite); } };
+  $("#album-seite").onclick = (e) => {
+    if (ALBUM.feier) return;
+    const b = e.target.closest(".ap"); if (!b) { if (e.target.closest(".album-einhorn")) einhornAnim($("#album-einhorn .einhorn"), "huepfen", 900); return; }
+    const da = b.classList.contains("da");
+    b.classList.remove("hops", "wackelt", "klebt"); void b.offsetWidth; b.classList.add(da ? "hops" : "wackelt");
+    Sprache.stop(); Ton.spiele(da ? "pop" : "tipp"); if (da) stickerSatz(karteNachId(b.dataset.id));
+  };
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (aktuellerScreen === "s-album" && !ALBUM.feier) albumSeite(); }, 200); });
 }
 
 /* =====================================================================
@@ -3746,7 +4005,7 @@ function rundenLetzteTage(n) {
   for (let i = 0; i < n; i++) { summe += S.tage[tagText(d)] || 0; d.setDate(d.getDate() - 1); }
   return summe;
 }
-// Alles, was das Kind allein übt, mit der Stufe: das ABC, die Laute auf Mittel und die englischen Wörter
+// Alles, was das Kind allein übt, mit der Stufe: das ABC, die Laute auf Stufe 2 und die englischen Wörter
 function lernKarten() { return BIBLIOTHEK.filter((k) => k.anker || k.thema).map((k) => [k, "E"]).concat(BIBLIOTHEK.filter(aufMittel).map((k) => [k, "M"])); }
 function schwersteKarten() {
   return lernKarten().filter(([k, st]) => lernStand(k, st) === "uebt" && S.statistik[standId(k, st)].l.some((x) => !x)).map(([k, stufe]) => {
@@ -3795,16 +4054,16 @@ function einstStand(box) {
     </div>
     <p class="info legende"><span class="lk-mini sicher">✓</span> sicher: die letzten drei Aufgaben beim ersten Tipp gelöst · <span class="lk-mini uebt">●</span> übt noch · <span class="lk-mini neu"></span> neu</p>
   </div>
-  <div class="abschnitt"><h3>🔤 Das ABC <span class="info">★ Einfach · ${zahl(abc, "E")} von ${abc.length} sicher</span></h3>
+  <div class="abschnitt"><h3>🔤 Das ABC <span class="info">Stufe 1 · ${zahl(abc, "E")} von ${abc.length} sicher</span></h3>
     <div class="lk-gitter">${abc.map((k) => feld(k, `<span class="lk-b">${esc(z(k))}</span>`, esc(ankerWort(k)))).join("")}</div>
   </div>
-  <div class="abschnitt"><h3>🔡 Laute und schwierige Buchstaben <span class="info">★★ Mittel · ${zahl(mittel, "M")} von ${mittel.length} sicher</span></h3>
+  <div class="abschnitt"><h3>🔡 Laute und schwierige Buchstaben <span class="info">Stufe 2 · ${zahl(mittel, "M")} von ${mittel.length} sicher</span></h3>
     <div class="lk-gitter">${mittel.map((k) => feld(k, `<span class="lk-b">${esc(z(k))}</span>`, esc(beispiel(k)), "M")).join("")}</div>
   </div>
-  <div class="abschnitt"><h3>🇬🇧 Englische Wörter <span class="info">★ Einfach · ${zahl(en, "E")} von ${en.length} sicher</span></h3>
+  <div class="abschnitt"><h3>🇬🇧 Englische Wörter <span class="info">Stufe 1 · ${zahl(en, "E")} von ${en.length} sicher</span></h3>
     ${themen(en).map((t) => `<h4>${esc(THEMA_NAME[t] || t)}</h4><div class="lk-gitter">${en.filter((k) => k.thema === t).map((k) => feld(k, bildZeichen(k.bild), esc(k.text))).join("")}</div>`).join("")}
   </div>
-  <p class="info">Gezählt wird überall, wo euer Kind allein tippt. ABC auf ★★★ bewertet ihr selbst mit Haken und X.</p>`;
+  <p class="info">Gezählt wird überall, wo euer Kind allein tippt. ABC auf Stufe 3 bewertet ihr selbst mit Haken und X.</p>`;
 }
 
 /* ---------- Spiel ---------- */
@@ -3825,7 +4084,7 @@ function einstSpiel(box) {
   <div class="abschnitt"><h3>🎤 Nachsprechen</h3>
     <div class="reihe"><label class="titel-l" for="e-nach">Kind aufnehmen und einmal abspielen</label>${schalterHTML("e-nach", S.nachsprechen)}</div>
     <div class="reihe"><button class="e-knopf" id="e-mikro-test">🎤 Mikrofon erlauben und testen</button><span class="info" id="e-mikro-erg"></span></div>
-    <p class="info">English ★: Euer Kind spricht jeden Satz nach und hört sich selbst. ABC ★★★ und English ★★ und ★★★: Es spricht zuerst, dann erscheinen Haken und X.</p>
+    <p class="info">English auf Stufe 1: Euer Kind spricht jeden Satz nach und hört sich selbst. ABC auf Stufe 3 und English auf Stufe 2 und 3: Es spricht zuerst, dann erscheinen Haken und X.</p>
     <p class="info">Die Aufnahme bleibt im Arbeitsspeicher, wird nicht bewertet und danach gelöscht. Damit Safari nicht jedes Mal fragt: in der Adresszeile auf das Seitenmenü tippen, dann Website-Einstellungen › Mikrofon › Erlauben. Ausgeschaltet oder ohne Mikrofon wartet das Einhorn einfach vier Sekunden, damit euer Kind sprechen kann.</p>
   </div>
   <div class="abschnitt"><h3>🦄 Einhorn &amp; Kind</h3>
@@ -3835,7 +4094,7 @@ function einstSpiel(box) {
     <div class="reihe"><button class="e-knopf" id="e-kennenlernen">🦄 Einhorn neu kennenlernen</button><span class="info">Die Namensgebung vom ersten Start noch einmal erleben. Spielstand und Einstellungen bleiben.</span></div>
     <div class="reihe"><label class="titel-l" for="e-lob">Lob vorlesen („Super!“, „Toll geübt!“ …)</label>${schalterHTML("e-lob", S.lobVorlesen)}</div>
   </div>
-  <div class="abschnitt"><h3>🗣️ Spracherkennung (ABC ★★★, English ★★ und ★★★)</h3>
+  <div class="abschnitt"><h3>🗣️ Spracherkennung (ABC auf Stufe 3, English auf Stufe 2 und 3)</h3>
     <p class="status ${st.ok ? "ok" : "warn"}">${st.ok ? "✅ Auf diesem Gerät verfügbar." : "⚠️ " + esc(SR_HINWEIS[st.grund])}</p>
     <div class="reihe"><label class="titel-l" for="e-sr">Spracherkennung benutzen</label>${schalterHTML("e-sr", S.spracherkennung && st.ok, !st.ok)}</div>
     ${st.ok ? `<div class="reihe"><button class="e-knopf" id="e-sr-test">🎤 Spracherkennung testen</button><span class="info" id="e-sr-ergebnis">Tippe und sag z. B. „Maus“.</span></div>` : ""}
@@ -3941,7 +4200,7 @@ function einstBibliothek(box) {
     <p class="info">Wörter und Übungen stehen in <b>inhalte-abc.js</b> und <b>inhalte-english.js</b>, Punkte, Berg und die Sätze des Einhorns in <b>einstellungen.js</b>. Du kannst sie direkt auf GitHub bearbeiten (Stift-Symbol). Danach die App einmal ganz schließen und mit Internet neu öffnen.</p>
   </div>
   <div class="abschnitt"><h3>🗂️ Alle Karten</h3>
-    <p class="info">Ausblenden, eigene Fotos statt Emojis und Wörter anhören. Ausgeblendete Karten werden nie gezogen.</p>
+    <p class="info">Ausblenden, eigene Fotos statt der Bilder und Wörter anhören. Ausgeblendete Karten werden nie gezogen.</p>
     <div class="filter" id="f-spiel"></div><div class="filter" id="f-typ"></div><div class="filter" id="f-stufe"></div>
     <div class="kartenliste" id="kartenliste"></div>
   </div>
@@ -3951,6 +4210,7 @@ function einstBibliothek(box) {
 
 /* ---------- Fortschritt ---------- */
 function einstFortschritt(box) {
+  const plaetze = albumSeiten().flatMap((x) => x.karten);
   box.innerHTML = `
   <div class="abschnitt"><h3>⛰️ Einhorn-Berg</h3>
     <div class="reihe"><span class="titel-l">${S.berg.punkte} von ${bergZiel()} Punkten · ${S.trophaeen.kronen} Kronen</span><button class="e-knopf warn" id="e-reset-berg">Berg zurücksetzen</button></div>
@@ -3961,6 +4221,7 @@ function einstFortschritt(box) {
   </div>
   <div class="abschnitt"><h3>🏆 Trophäen</h3>
     <div class="reihe"><span class="titel-l">🥇${S.trophaeen.gold} 🥈${S.trophaeen.silber} 🥉${S.trophaeen.bronze} 🌼${S.trophaeen.blumen} 👑${S.trophaeen.kronen}</span><button class="e-knopf warn" id="e-reset-tro">Trophäen zurücksetzen</button></div>
+    <div class="reihe"><span class="titel-l">Sticker-Album: ${plaetze.filter(hatSticker).length} von ${plaetze.length}</span><span class="info">Ein Bild klebt, wenn es dreimal beim ersten Tipp gefunden wurde.</span></div>
   </div>`;
   $("#e-reset-berg").onclick = async () => { if (await frage("Berg wirklich zurücksetzen? Die Kronen bleiben erhalten.", "⛰️", false)) { S.berg = { punkte: 0, touren: S.berg.touren }; speichere(); einstellungenZeichnen(); hinweis("Berg zurückgesetzt"); } };
   $("#e-reset-abc").onclick = async () => { if (await frage("Einhorntraining-Liste ABC leeren?", "🦄", false)) { S.fehler.abc = []; speichere(); einstellungenZeichnen(); } };
@@ -3982,7 +4243,7 @@ function einstSichern(box) {
   box.innerHTML = `
   <div class="abschnitt"><h3>💾 Sichern &amp; Wiederherstellen</h3>
     <p class="status ${sicherungsStand().faellig ? "warn" : "ok"}">${esc(sicherungsStand().text)}</p>
-    <p class="info">Sichert Spielstand, Lernstand, Trophäen, Einstellungen, eigene Karten mit Fotos und eigene Aufnahmen in einer Datei. Safari löscht den Speicher einer Seite, die sieben Tage nicht geöffnet wurde. Deshalb einmal pro Woche und vor jedem Update sichern.</p>
+    <p class="info">Sichert Spielstand, Lernstand, Trophäen, Sticker, Einstellungen, eigene Karten mit Fotos und eigene Aufnahmen in einer Datei. Safari löscht den Speicher einer Seite, die sieben Tage nicht geöffnet wurde. Deshalb einmal pro Woche und vor jedem Update sichern.</p>
     <div class="reihe"><button class="e-knopf gruen" id="e-export">Sicherung erstellen</button><button class="e-knopf" id="e-import">Sicherung laden</button></div>
   </div>
   <div class="abschnitt"><h3>🦄 Einhorn neu kennenlernen</h3>
@@ -3990,7 +4251,7 @@ function einstSichern(box) {
     <div class="reihe"><button class="e-knopf" id="e-kennenlernen2">Namensgebung starten</button></div>
   </div>
   <div class="abschnitt"><h3>↺ Alles zurücksetzen</h3>
-    <p class="info">Setzt die App auf den ersten Start zurück: Name des Einhorns und des Kindes, alle Einstellungen, Berg, Trophäen, Einhorntraining, Lernstand, ausgeblendete Karten sowie eigene Karten, Fotos und Aufnahmen werden gelöscht. Vorher am besten eine Sicherung erstellen.</p>
+    <p class="info">Setzt die App auf den ersten Start zurück: Name des Einhorns und des Kindes, alle Einstellungen, Berg, Trophäen, Sticker, Einhorntraining, Lernstand, ausgeblendete Karten sowie eigene Karten, Fotos und Aufnahmen werden gelöscht. Vorher am besten eine Sicherung erstellen.</p>
     <div class="reihe"><button class="e-knopf warn" id="e-alles-reset">Alles zurücksetzen</button></div>
   </div>`;
   $("#e-export").onclick = exportieren;
@@ -4003,7 +4264,7 @@ async function einhornNeuKennenlernen() {
   introStart(true);
 }
 async function allesZuruecksetzen() {
-  if (!(await frage("Wirklich alles zurücksetzen? Name, Einstellungen, Berg, Trophäen, Lernstand, Einhorntraining, eigene Karten, Fotos und Aufnahmen werden gelöscht.", "⚠️", false))) return;
+  if (!(await frage("Wirklich alles zurücksetzen? Name, Einstellungen, Berg, Trophäen, Sticker, Lernstand, Einhorntraining, eigene Karten, Fotos und Aufnahmen werden gelöscht.", "⚠️", false))) return;
   if (!(await frage("Ganz sicher? Ohne Sicherung lässt sich das nicht rückgängig machen.", "⚠️", false))) return;
   Sprache.stop(); speichernGesperrt = true;
   try { localStorage.removeItem(SPEICHER_SCHLUESSEL); } catch (e) { }
@@ -4023,7 +4284,7 @@ function filterZeichnen() {
   knoepfe("#f-typ", einstFilter.spiel === "abc"
     ? [["alle", "Alle Typen"], ["buchstabe", "Buchstaben"], ["laut", "Laute & Silben"], ["silbenwort", "Silbenwörter"]]
     : [["alle", "Alle Typen"], ["wort", "Wörter"], ["satz", "Sätze"]], "typ");
-  knoepfe("#f-stufe", [["alle", "Alle Stufen"], ["E", "Einfach"], ["M", "Mittel"], ["S", "Schwer"]], "stufe");
+  knoepfe("#f-stufe", [["alle", "Alle Stufen"], ["E", "Stufe 1"], ["M", "Stufe 2"], ["S", "Stufe 3"]], "stufe");
 }
 function karteTitel(k) {
   if (k.teil === "en") return ersetze(k.text);
@@ -4114,8 +4375,8 @@ function formularZeichnen(karte) {
     <label><span id="n-bildwort-l">Bildwort (z. B. „Eimer“)</span><input class="feld" id="n-bildwort" value="${esc(bildwort || "")}"></label>
     <label>Bild: Emoji eingeben …<input class="feld" id="n-emoji" value="${esc(emoji || "")}" placeholder="z. B. 🪣"></label>
     <div class="reihe" style="border:none"><button class="e-knopf" id="n-foto">📷 … oder Foto wählen</button><span id="n-foto-info" class="info"></span></div>
-    <label>Stufe<select class="feld" id="n-stufe"><option value="M">Mittel</option><option value="S">Schwer</option></select></label>
-    <p class="info">Eigene Karten kommen auf Mittel und Schwer dran. Sprecht sie nach dem Speichern in der Kartenliste mit 🎙️ ein. Auf ABC Mittel spielt euer Kind allein, dort kommen nur eingesprochene Karten vor.</p>
+    <label>Stufe<select class="feld" id="n-stufe"><option value="M">Stufe 2</option><option value="S">Stufe 3</option></select></label>
+    <p class="info">Eigene Karten kommen auf Stufe 2 und 3 dran. Sprecht sie nach dem Speichern in der Kartenliste mit 🎙️ ein. Beim ABC auf Stufe 2 spielt euer Kind allein, dort kommen nur eingesprochene Karten vor.</p>
     <label>Weitere akzeptierte Antworten (kommagetrennt, optional)<input class="feld" id="n-extra" value="${esc(extra.join(", "))}"></label>
     <div class="reihe" style="border:none"><button class="e-knopf gruen" id="n-speichern">💾 Speichern</button>
       ${karte ? `<button class="e-knopf" id="n-abbrechen">Abbrechen</button><button class="e-knopf warn" id="n-loeschen">🗑️ Karte löschen</button>` : ""}</div>`;
@@ -4203,6 +4464,11 @@ function testmodusEinrichten() {
   const t = document.createElement("b"); t.textContent = "Sonstiges:"; p.appendChild(t);
   knopf("+10 Punkte", () => { R.test = true; belohnenUndBerg({ szene: "gold", platz: 1, punkte: 10 }, "abc"); });
   knopf("Suchauftrag ABC", () => { nachHause(); Object.assign(R, { spiel: "abc", gezeigt: einfachKarten("abc") }); tagesAbschluss(); });
+  ["abc", "tiere"].forEach((seite) => knopf("Sticker " + (seite === "abc" ? "ABC" : "English"), async () => {
+    nachHause(); const ids = mische(albumSeiten().find((x) => x.id === seite).karten.filter((x) => !hatSticker(x))).slice(0, 2).map((x) => x.id);
+    ids.forEach((id) => { S.statistik[id] = Object.assign({ n: 3, t: 3, l: [1, 1, 1] }, S.statistik[id], { s: heute() }); S.stickerNeu.push(id); }); speichere();
+    if (await stickerKleben(ids)) nachHause();
+  }));
   knopf("Schlafen", () => { S.tage[heute()] = Math.max(rundenHeute(), rundenFrei()); speichere(); nachHause(); });
   knopf("Nächster Tag", () => { testTage++; nachHause(); hinweis("Testdatum: " + heute()); });
   knopf("Runden heute: 0", () => { delete S.tage[heute()]; S.geweckt = { tag: "", bis: 0 }; speichere(); nachHause(); });
@@ -4243,7 +4509,7 @@ function init() {
       harfeAuslassen = false;
       return;
     }
-    if (e.target.closest("button:not([data-probe]):not(.ef-knopf):not(.ef-mikro):not(.kstern)")) Ton.spiele("tipp");
+    if (e.target.closest("button:not([data-probe]):not(.ef-knopf):not(.ef-mikro):not(.kstufe):not(.ap)")) Ton.spiele("tipp");
   }, true);
   $$("[data-home]").forEach((b) => b.addEventListener("click", nachHause));
   startEinrichten(); rundeEinrichten(); einfachEinrichten(); bergEinrichten();

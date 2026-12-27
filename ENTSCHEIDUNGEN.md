@@ -141,7 +141,23 @@ Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Sta
 | Wochenblick | Steht oben im Elternmenü: was neu sitzt, was wackelt, ein Tipp für unterwegs. Der Tipp wechselt täglich. |
 | Berg | Verlässt das Kind den Berg während der Wanderung, hört sie sofort auf. Vorher ging das Stationsfenster über der nächsten Runde auf. Der Berg springt nicht mehr, wenn die Knöpfe erscheinen, und die Namen der Stationen liegen über dem Einhorn. |
 | Haus-Knopf bei Haken und X | Wurde er direkt nach dem Haken gedrückt, ließ sich die nächste Karte nicht mehr bewerten. Behoben. |
-| Kommt noch | Eigene Zeichnungen statt Emojis, Sticker-Album, danach „T, T, T, Tiger!“ und Buchstaben auf Papier am Abend. |
+| Kommt noch | Erledigt mit Version 6.4: eigene Zeichnungen und Sticker-Album. |
+
+## Bilder, Sticker-Album und neue Stufennamen (Version 6.4)
+
+| Thema | Entscheidung |
+|---|---|
+| Stufen | Unter jeder Kachel im Hauptmenü stehen drei kleine Schalter „Stufe 1“, „Stufe 2“ und „Stufe 3“ statt der Sterne. Einfach, Mittel und Schwer heißen jetzt überall so, auch im Elternmenü. Der Inhalt der Stufen ist gleich geblieben. |
+| Zeichnungen | 44 eigene Bilder im Stil des Einhorns ersetzen die Emojis: alle 26 ABC-Bilder und alle 24 englischen Bilder der Stufe 1. Sechs gelten für beide Spiele. Kommt ein Wort auf anderen Karten vor, steht auch dort die Zeichnung. Alle übrigen Bilder der Stufen 2 und 3 bleiben Emojis. |
+| Nase | Ein blasses Gesicht mit kräftiger Nase. Eine Nase ganz allein war schlecht zu erkennen. |
+| Einhorn und Wiese | Die Bilder gab es nur in kleiner Fassung. Ein KI-Modell für Zeichnungen (Real-ESRGAN) hat das Einhorn dreifach und die Wiese doppelt vergrößert. Der helle Saum vom Ausschneiden und die weißen Löcher am Schweif sind weg. |
+| Sticker-Album | Liegt im Trophäenregal. Eine Seite fürs ABC (26 Plätze) und vier fürs English (je sechs). Leere Plätze zeigen den Umriss, beim ABC mit Buchstabe, dazu Sternchen für die ersten Treffer. |
+| Wann ein Sticker klebt | Drei Treffer beim ersten Tipp, auch aus verschiedenen Runden. Nur Stufe 1 zählt. Sticker gehen nie verloren, auch nicht beim Zurücksetzen der Trophäen. |
+| Nach der Medaille | Bis zu drei neue Sticker erscheinen groß, das Einhorn sagt den Satz dazu, dann fliegen sie auf ihren Platz. Weitere kleben danach schnell auf. Ein Tipp kürzt ab. |
+| Schon gesammelt | Die Treffer zählt die App seit Version 6. Was damals schon verdient war, klebt beim ersten Öffnen des Albums. Ein Punkt am Pokal zeigt, dass etwas Neues wartet. |
+| Eigene Fotos | Werden im Album viereckige Sticker, Emojis runde. |
+| App-Symbol | Kopf des neuen Einhorns mit ABC statt des alten weißen Einhorns. |
+| Kommt noch | „T, T, T, Tiger!“ und Buchstaben auf Papier am Abend. |
 
 ## Für später vorgemerkt
 

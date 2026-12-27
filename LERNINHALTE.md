@@ -1,14 +1,16 @@
 # Einhorn-ABC – Prüfung der Lerninhalte
 
-Stand: 27. Dezember 2026 (Version 6.3) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
+Stand: 27. Dezember 2026 (Version 6.4) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
 
 ## Kurzfazit
 
+Die Stufen heißen seit Version 6.4 **Stufe 1**, **Stufe 2** und **Stufe 3** (vorher Einfach, Mittel, Schwer).
+
 - **Lautieren statt Buchstabennamen, Anlaute hören, Silben**: Das passt zu dem, was Vorschulprogramme in Deutschland trainieren. Die App bleibt dabei.
-- **Einfach** übt seit Version 6.1 auf Wunsch der Familie das ganze ABC. Bei den lang ziehbaren Lauten (A E I U M L S N R F) hört das Kind den Laut, bei allen anderen den Anlaut im Wort („Womit fängt Tiger an?“). So muss niemand Stopp-Laute wie „t“ einzeln vorsprechen.
-- **Mittel** übt erste Laute (Ei, Au, Eu, Sch, St, Sp, Pf, Ch) und schwierige Buchstaben. **Schwer** ist Stoff der 1. Klasse: Silben und Laute selbst sprechen. Beides sind Angebote, kein Muss.
+- **Stufe 1** übt seit Version 6.1 auf Wunsch der Familie das ganze ABC. Bei den lang ziehbaren Lauten (A E I U M L S N R F) hört das Kind den Laut, bei allen anderen den Anlaut im Wort („Womit fängt Tiger an?“). So muss niemand Stopp-Laute wie „t“ einzeln vorsprechen.
+- **Stufe 2** übt erste Laute (Ei, Au, Eu, Sch, St, Sp, Pf, Ch) und schwierige Buchstaben. **Stufe 3** ist Stoff der 1. Klasse: Silben und Laute selbst sprechen. Beides sind Angebote, kein Muss.
 - **Auswahl**: Seit Version 6.3 kommen unsichere Buchstaben deutlich öfter dran als sichere, neue nach und nach. Sind von 26 Buchstaben vier unsicher, geht gut die Hälfte der Aufgaben an diese vier (vorher ein Viertel).
-- **English** setzt jetzt auf Alltagswortschatz (Essen und Trinken, Zuhause, Anziehen, Familie) und kurze Alltagssätze („I am hungry.“, „Water, please!“) ab Mittel. Das Hören steht im Vordergrund.
+- **English** setzt jetzt auf Alltagswortschatz (Essen und Trinken, Zuhause, Anziehen, Familie) und kurze Alltagssätze („I am hungry.“, „Water, please!“) ab Stufe 2. Das Hören steht im Vordergrund.
 - **Spielzeit**: Drei Runden (Vorgabe der Schlafenszeit) dauern zusammen rund sieben Minuten. Das liegt gut unter der Empfehlung von höchstens 30 Minuten Bildschirmzeit für 3- bis 6-Jährige.
 
 ## 1. Was Vorschulkinder lernen sollen
@@ -16,8 +18,8 @@ Stand: 27. Dezember 2026 (Version 6.3) · geprüft für Kinder von 4 bis 6 Jahre
 | Befund | Quelle | Folge für die App |
 |---|---|---|
 | Vor der Schule geht es um „phonologische Bewusstheit im weiteren Sinne“: Silben, Reime, An- und Endlaute. Einzelne Laute im Wort zerlegen lernen Kinder meist erst in der Schule. | Hessisches Fortbildungsportal (Pillong, nach Barth) | Bildwörter mit hervorgehobenem Anlaut, Silbenwörter in Silbenfarben. Zerlegen ganzer Wörter kommt nicht vor. |
-| Vorschul-Training mit Buchstaben und Lauten ist sinnvoll, wenn es spielerisch bleibt. *Hören, lauschen, lernen 2* übt 12 Buchstaben als Laute: A E M I O R U S L B T N. | Deutscher Bildungsserver; Leseprobe HLL 2 | Einfach nutzt fast genau diese Buchstaben. |
-| Für den Anfang eignen sich Wörter mit Dauerlauten (W F L M N R S) und lang gesprochenen Selbstlauten. Stopp-Laute (b d g k p t) und Konsonantenhäufungen kommen später. | Hessisches Fortbildungsportal (Pillong) | T, D, P, K, B, G erst ab Mittel. Bildwörter ohne Häufung am Anfang (z. B. Fee statt Frosch). |
+| Vorschul-Training mit Buchstaben und Lauten ist sinnvoll, wenn es spielerisch bleibt. *Hören, lauschen, lernen 2* übt 12 Buchstaben als Laute: A E M I O R U S L B T N. | Deutscher Bildungsserver; Leseprobe HLL 2 | Stufe 1 nutzt fast genau diese Buchstaben. |
+| Für den Anfang eignen sich Wörter mit Dauerlauten (W F L M N R S) und lang gesprochenen Selbstlauten. Stopp-Laute (b d g k p t) und Konsonantenhäufungen kommen später. | Hessisches Fortbildungsportal (Pillong) | T, D, P, K, B, G erst ab Stufe 2. Bildwörter ohne Häufung am Anfang (z. B. Fee statt Frosch). |
 | Buchstabennamen („em“, „be“) stören beim Zusammenschleifen, Kinder schreiben dann z. B. „Regn“. | LegaKids | Die App sagt nie Buchstabennamen. Sie erkennt sie nur, wenn das Kind sie sagt. |
 | Das hessische Konzept zur sprachlichen Bildung setzt im Elementarbereich auf Bücher, Gespräche und alltagsintegrierte Förderung, nicht auf formalen Leseunterricht. | Hessisches Kultusministerium / HMSI | Die App ist eine spielerische Ergänzung, ohne Zeitdruck, ohne Fehlerton, ohne Sperre. Vorlesen bleibt wichtiger. |
 | „Medien sind für Kinder wichtige Quellen ihres Lernens; zugleich kann hoher Medienkonsum ihr Lernen und ihre Entwicklung beeinträchtigen.“ | Bildungs- und Erziehungsplan Hessen | Kurze Runden (10 Karten), ein Erwachsener bewertet mit Haken und X und ist so dabei. |
@@ -27,17 +29,17 @@ Stand: 27. Dezember 2026 (Version 6.3) · geprüft für Kinder von 4 bis 6 Jahre
 
 | Stufe | Buchstaben | Laute und Silben |
 |---|---|---|
-| **Einfach** | A bis Z (26), 10 Aufgaben pro Runde: etwa sechs unsichere, zwei neue, zwei sichere | keine |
-| **Mittel** | Ä Ö Ü ß C J Q V X Y (10) | EI, AU, EU, SCH, ST, SP, PF, CH (8) |
-| **Schwer** | keine | Silben (ma, lo, te …), Silben im Wort (Te·le·fon, Ra·ke·te), dazu ÄU, IE, NG, NK, CK und die Laute von Mittel, alles zum Sprechen |
+| **Stufe 1** | A bis Z (26), 10 Aufgaben pro Runde: etwa sechs unsichere, zwei neue, zwei sichere | keine |
+| **Stufe 2** | Ä Ö Ü ß C J Q V X Y (10) | EI, AU, EU, SCH, ST, SP, PF, CH (8) |
+| **Stufe 3** | keine | Silben (ma, lo, te …), Silben im Wort (Te·le·fon, Ra·ke·te), dazu ÄU, IE, NG, NK, CK und die Laute von Stufe 2, alles zum Sprechen |
 
 Insgesamt 30 Buchstaben und 89 Laut-Karten.
 
-**Reihenfolge neuer Buchstaben auf Einfach:** zuerst die Buchstaben des eigenen Namens (falls eingetragen), dann die lang ziehbaren Laute A M S I L E U N R F, dann O T K B H D P G W J Z V, zuletzt C Y X Q. Die Liste steht in `einstellungen.js` › `reihenfolge`.
+**Reihenfolge neuer Buchstaben auf Stufe 1:** zuerst die Buchstaben des eigenen Namens (falls eingetragen), dann die lang ziehbaren Laute A M S I L E U N R F, dann O T K B H D P G W J Z V, zuletzt C Y X Q. Die Liste steht in `einstellungen.js` › `reihenfolge`.
 
 **Silbenbilder (Version 6.3):** Das Bildwort muss mit genau dieser Silbe anfangen, auch vom Klang her. „ba“ passt zu Ba-na-ne, aber nicht zu Baby (klingt wie „be“) und nicht zu Ball (kurzer Laut). Deshalb sind 38 Bilder weg, zum Beispiel Sonne bei „so“, Tasse bei „ta“ und Birne bei „bi“. Für lo, ri, ru, fi, ta, tu, du, po, wi und wo gibt es vorerst keine Karte. Es bleiben 53 Silben.
 
-**Frühere Abweichung vom Fibel-Vorschlag (bis Version 6.0):** Ich hatte vorgeschlagen, Einfach genau nach der Fibel zu bauen (A L O M I S T E N D U P). Die Vorschul-Quellen sprechen dagegen, D, P und T schon bei Einfach zu bringen. Stopp-Laute lassen sich nicht dehnen und schwer heraushören, und die Computerstimme kann sie nicht einzeln vorsprechen. Deshalb: Einfach nach Vorschul-Forschung, Mittel und Schwer nach der Fibel-Reihenfolge.
+**Frühere Abweichung vom Fibel-Vorschlag (bis Version 6.0):** Ich hatte vorgeschlagen, Stufe 1 genau nach der Fibel zu bauen (A L O M I S T E N D U P). Die Vorschul-Quellen sprechen dagegen, D, P und T schon auf Stufe 1 zu bringen. Stopp-Laute lassen sich nicht dehnen und schwer heraushören, und die Computerstimme kann sie nicht einzeln vorsprechen. Deshalb: Stufe 1 nach Vorschul-Forschung, Stufe 2 und Stufe 3 nach der Fibel-Reihenfolge.
 
 ## 3. Ausgetauschte Bildwörter
 
@@ -64,9 +66,9 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
 
 ## 4. Vorlesen und Hilfe
 
-- Auf **Einfach** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Jeder Buchstabe hat ein festes Bildwort. Ente, Engel oder Insel kommen dort nicht vor, weil sie anders klingen.
-- Auf **Schwer** sagt der Hilfe-Knopf das ganze Bildwort, nie die Silbe allein.
-- Auf Mittel und Schwer spielt die App bei „falsch“ das Bildwort bzw. im Spiel English das Wort oder den Satz einmal vor. Erst dann fliegt die Karte ins Körbchen. Es gibt keinen Fehlerton.
+- Auf **Stufe 1** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Jeder Buchstabe hat ein festes Bildwort. Ente, Engel oder Insel kommen dort nicht vor, weil sie anders klingen.
+- Auf **Stufe 3** sagt der Hilfe-Knopf das ganze Bildwort, nie die Silbe allein.
+- Auf Stufe 2 und 3 spielt die App bei „falsch“ das Bildwort bzw. im Spiel English das Wort oder den Satz einmal vor. Erst dann fliegt die Karte ins Körbchen. Es gibt keinen Fehlerton.
 - Steht der Laut nicht am Wortanfang (Drache, Maus, Taxi, Käfer), zeigt die Karte das Bildwort groß und gegliedert: „Dra-ch-e“, „M-au-s“. So verwechselt das Kind das Bild nicht mit einem Anlaut.
 - Lob („Super!“, „Toll gemacht!“) und Begrüßungen werden standardmäßig nicht vorgelesen. Einschalten unter **Elternmenü › Spiel**.
 
@@ -75,11 +77,11 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
 - In Hessen beginnt Englisch in Klasse 3. Das Kerncurriculum räumt dem Hörverstehen zunächst Vorrang ein und setzt auf kurze, vorgefertigte Wendungen aus der eigenen Lebenswelt („Familie und Freunde“, Freizeit). Schreiben gibt es nur für Wörter, die das Kind schon sicher sprechen kann.
 - Der British Council empfiehlt für junge Kinder kurze, regelmäßige Einheiten (etwa 15 Minuten), viele Wiederholungen und Englisch in **Alltagssituationen** wie Anziehen, Kochen oder Einkaufen.
 - Deshalb:
-  - **Einfach** (seit Version 6) = ein Thema pro Runde mit sechs Wörtern: Tiere, Essen, Familie, Anziehen. Das Kind hört „Touch the cat!“, tippt das Bild an und spricht „It's a cat!“ nach. Schrift und Übersetzung sind nicht zu sehen.
-  - **Mittel** = 5 Wörter + 5 Sätze, dazu gehören jetzt auch die übrigen Alltagswörter und kurzen Sätze („Hello!“, „Water, please!“) sowie Alltagsroutinen: „Wash your hands!“, „Brush your teeth!“, „Time for bed!“, „It is raining.“, „How are you?“, „My name is …“.
-  - **Schwer** = 10 längere Sätze: „Can I have some water, please?“, „Where are my shoes?“, „Can you help me, please?“ …
+  - **Stufe 1** (seit Version 6) = ein Thema pro Runde mit sechs Wörtern: Tiere, Essen, Familie, Anziehen. Das Kind hört „Touch the cat!“, tippt das Bild an und spricht „It's a cat!“ nach. Schrift und Übersetzung sind nicht zu sehen.
+  - **Stufe 2** = 5 Wörter + 5 Sätze, dazu gehören jetzt auch die übrigen Alltagswörter und kurzen Sätze („Hello!“, „Water, please!“) sowie Alltagsroutinen: „Wash your hands!“, „Brush your teeth!“, „Time for bed!“, „It is raining.“, „How are you?“, „My name is …“.
+  - **Stufe 3** = 10 längere Sätze: „Can I have some water, please?“, „Where are my shoes?“, „Can you help me, please?“ …
 - Insgesamt 92 Wörter und 50 Sätze in britischem Englisch (z. B. „biscuit“, „mum“, „colour“). Gleich klingende Antworten zählen mit („to“ für „two“, „I“ für „eye“), ebenso Varianten wie „cookie“ für „biscuit“.
-- Auf Mittel und Schwer wird jede Karte beim Erscheinen einmal auf Englisch vorgelesen (pro Stufe abschaltbar in CONFIG, `enAutoVorlesen`). Danach spricht das Kind sie nach und hört sich selbst. Erst dann erscheinen Haken und X.
+- Auf Stufe 2 und 3 wird jede Karte beim Erscheinen einmal auf Englisch vorgelesen (pro Stufe abschaltbar in CONFIG, `enAutoVorlesen`). Danach spricht das Kind sie nach und hört sich selbst. Erst dann erscheinen Haken und X.
 
 ## 6. Leseblätter und Urheberrecht
 

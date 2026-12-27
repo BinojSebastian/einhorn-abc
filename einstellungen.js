@@ -1,6 +1,6 @@
 /* =====================================================================
    EINSTELLUNGEN – Einhorn-ABC
-   Stufe Einfach, Schlafenszeit, Punkte, Berg-Stationen, Mischung pro Runde,
+   Stufe 1, Schlafenszeit, Punkte, Berg-Stationen, Mischung pro Runde,
    Lob und alle Sätze, die das Einhorn sagt.
    ---------------------------------------------------------------------
    SO BEARBEITEST DU DIESE DATEI
@@ -21,7 +21,7 @@ var CONFIG = {
   kartenProRunde: 10,
 
   // ---------- Das Kind spielt allein und tippt die Antwort an ----------
-  // (ABC auf Einfach und Mittel, English auf Einfach)
+  // (ABC auf Stufe 1 und 2, English auf Stufe 1)
   einfach: {
     // Medaille nach Treffern beim ERSTEN Tipp (von 10). "ab" = so viele Treffer braucht es.
     medaillen: [
@@ -30,8 +30,8 @@ var CONFIG = {
       { ab: 5, platz: 3, punkte: 2, szene: "bronze" },
       { ab: 0, platz: 4, punkte: 1, szene: "wiese"  }
     ],
-    // So oft muss ein Bild beim ersten Tipp gefunden sein, bis es ein Sticker wird
-    // (gezählt wird schon jetzt, das Album folgt mit den gemalten Bildern).
+    // So oft muss ein Bild beim ersten Tipp gefunden sein, bis es als Sticker im Album klebt.
+    // Das zählt über mehrere Runden hinweg. Einmal verdiente Sticker bleiben.
     stickerTreffer: 3,
     // Laute, die sich lang ziehen lassen. Nur hier heißt es „Mmmm wie Maus!“. Bei allen anderen
     // Buchstaben fragt das Einhorn nach dem Wort: „Womit fängt Tiger an?“
@@ -40,7 +40,7 @@ var CONFIG = {
     // Zusammengehörende Zeichen mit Leerzeichen trennen.
     nieZusammen: ["M N", "M W", "E F", "I L J Y", "O U", "O Q", "O C G", "F S", "S Z", "C K Q", "C Z", "G K",
       "B P R", "B D", "D T", "V W F", "V U Y", "K X"],
-    // Dasselbe für die Laute und schwierigen Buchstaben auf Mittel
+    // Dasselbe für die Laute und schwierigen Buchstaben auf Stufe 2
     nieZusammenMittel: ["Sch St Sp Ch", "Ei Eu", "Ö Ü", "Ä Eu", "J Y", "C Q X", "V Pf", "Au Eu"],
     // Diese Mischung kommt in einer Runde mit 10 Aufgaben dran: etwa so viele unsichere, neue und
     // sichere Buchstaben. Nach einer Goldrunde kommen mehr neue. Die allererste Runde hat
@@ -62,27 +62,27 @@ var CONFIG = {
   // English, je Thema: Das erste Bild ist richtig, die anderen beiden sind falsch.
   suchauftraege: {
     tiere:    { satz: "Can you find a toy animal?",  bilder: [["teddy", "🧸"], ["cup", "☕"], ["book", "📖"]] },
-    essen:    { satz: "Can you find the milk?",      bilder: [["milk", "🥛"], ["ball", "⚽"], ["socks", "🧦"]] },
+    essen:    { satz: "Can you find the milk?",      bilder: [["milk", "assets/images/motiv-milch.svg"], ["ball", "⚽"], ["socks", "assets/images/motiv-socken.svg"]] },
     familie:  { satz: "Can you give someone a hug?", bilder: [["", "🤗"], ["spoon", "🥄"], ["car", "🚗"]] },
-    anziehen: { satz: "Can you find your shoes?",    bilder: [["shoes", "👟"], ["apple", "🍎"], ["bed", "🛏️"]] }
+    anziehen: { satz: "Can you find your shoes?",    bilder: [["shoes", "assets/images/motiv-schuhe.svg"], ["apple", "assets/images/motiv-apfel.svg"], ["bed", "🛏️"]] }
   },
   // ABC: Dinge, die es zu Hause gibt, nach Anfangsbuchstaben. Eins davon ist richtig,
   // die falschen Bilder kommen von anderen Buchstaben.
   zuhause: {
-    A: [["Apfel", "🍎"], ["Ananas", "🍍"]],
-    B: [["Buch", "📖"], ["Ball", "🏀"], ["Bett", "🛏️"], ["Banane", "🍌"]],
+    A: [["Apfel", "assets/images/motiv-apfel.svg"], ["Ananas", "🍍"]],
+    B: [["Buch", "📖"], ["Ball", "🏀"], ["Bett", "🛏️"], ["Banane", "assets/images/motiv-banane.svg"]],
     D: [["Dusche", "🚿"], ["Dose", "🥫"]],
     F: [["Fenster", "🪟"], ["Feder", "🪶"]],
-    G: [["Gabel", "🍴"], ["Gurke", "🥒"]],
-    H: [["Hose", "👖"], ["Hut", "👒"], ["Handschuhe", "🧤"]],
-    J: [["Jacke", "🧥"]],
-    K: [["Käse", "🧀"], ["Kuchen", "🍰"], ["Keks", "🍪"], ["Kleid", "👗"]],
+    G: [["Gabel", "🍴"], ["Gurke", "assets/images/motiv-gurke.svg"]],
+    H: [["Hose", "👖"], ["Hut", "assets/images/motiv-hut.svg"], ["Handschuhe", "🧤"]],
+    J: [["Jacke", "assets/images/motiv-jacke.svg"]],
+    K: [["Käse", "assets/images/motiv-kaese.svg"], ["Kuchen", "🍰"], ["Keks", "🍪"], ["Kleid", "assets/images/motiv-kleid.svg"]],
     L: [["Löffel", "🥄"], ["Lolli", "🍭"], ["Lupe", "🔍"], ["Lineal", "📏"]],
-    M: [["Milch", "🥛"], ["Möhre", "🥕"], ["Melone", "🍉"]],
+    M: [["Milch", "assets/images/motiv-milch.svg"], ["Möhre", "🥕"], ["Melone", "🍉"]],
     N: [["Nudeln", "🍝"], ["Nuss", "🥜"], ["Nadel", "🪡"]],
     P: [["Pizza", "🍕"], ["Paket", "📦"]],
     R: [["Rucksack", "🎒"], ["Ring", "💍"], ["Radio", "📻"]],
-    S: [["Sofa", "🛋️"], ["Socke", "🧦"], ["Salat", "🥗"]],
+    S: [["Sofa", "🛋️"], ["Socke", "assets/images/motiv-socken.svg"], ["Salat", "🥗"]],
     T: [["Tomate", "🍅"], ["Tasse", "☕"], ["Teddy", "🧸"], ["Telefon", "☎️"]],
     U: [["Uhr", "⌚"], ["Unterhose", "🩲"]],
     W: [["Wasser", "💧"], ["Würfel", "🎲"], ["Wolle", "🧶"]],
@@ -107,7 +107,7 @@ var CONFIG = {
   // Das ist nur die Vorgabe – im Elternmenü unter „Spiel“ lässt sie sich ändern.
   rundenBisSchlafenszeit: 3,
 
-  // ---------- Mit Haken und X: ABC auf Schwer, English auf Mittel und Schwer ----------
+  // ---------- Mit Haken und X: ABC auf Stufe 3, English auf Stufe 2 und 3 ----------
   // Haken und X erscheinen erst, wenn das Kind gesprochen und sich selbst gehört hat.
   sprechenMs: 6000,           // so lange hört das Einhorn dabei höchstens zu
   hakenNachMs: 4000,          // ohne Mikrofon erscheinen Haken und X nach dieser Zeit
@@ -140,7 +140,7 @@ var CONFIG = {
   },
   // Feinregeln für die Auswahl
   auswahl: {
-    enSchwerSaetzeAusS: 6,   // bei English Schwer: Sätze aus S …
+    enSchwerSaetzeAusS: 6,   // bei English Stufe 3: Sätze aus S …
     enSchwerSaetzeAusM: 4    // … und aus M
   },
 
@@ -203,7 +203,7 @@ var CONFIG = {
   muedeSatz: "Uaah, ich bin müde. Schlaf gut, bis bald!",
   schlaeftSatz: "Psst, ich schlafe.",
   weckenSatz: "Ein Erwachsener kann das Einhorn wecken.",
-  sprechenSatz: "Wie klingt das?",   // erste Karte auf Schwer
+  sprechenSatz: "Wie klingt das?",   // erste Karte auf Stufe 3
   aufhoerenSatz: "Wirklich aufhören?",
   // Ganz oben am Berg
   kroneSatz: "Hurra! Wir sind über den Wolken! {einhorn} bekommt eine Krone!",
