@@ -159,6 +159,15 @@ Alle Festlegungen aus den Rückfragen, deinen Antworten und deinem Feedback (Sta
 | App-Symbol | Kopf des neuen Einhorns mit ABC statt des alten weißen Einhorns. |
 | Kommt noch | „T, T, T, Tiger!“ und Buchstaben auf Papier am Abend. |
 
+## Kurze Selbstlaute (Version 6.4.1)
+
+| Thema | Entscheidung |
+|---|---|
+| Grund | Die lang gezogenen Selbstlaute klangen unpassend, vor allem in „Wo ist das Eeee?“. Der Ton schwoll langsam an und zog hoch. |
+| Lösung | A, E, I, O und U sind kurz und fallen im Ton: „E wie Esel! Wo ist das E?“. Bei einem Fehler hilft „E wie Esel!“ statt des Lauts allein. Mitlaute bleiben gezogen („Mmmm“). |
+| O | Fragt jetzt wie die anderen Selbstlaute („O wie Oma!“) statt „Womit fängt Oma an?“. |
+| Aufnahmen | Aus vorhandenen Aufnahmen derselben Stimme zusammengesetzt. Neue Aufnahmen können sie später ersetzen. |
+
 ## Für später vorgemerkt
 
 - **Memory:** Bild und Buchstabe bzw. Bild und englisches Wort als Paare finden.

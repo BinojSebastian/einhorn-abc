@@ -30,8 +30,9 @@
    anker   nur bei den Buchstaben der Stufe 1: das feste Bildwort dazu.
            Es muss in woerter stehen und mit dem Buchstaben beginnen. Mehrere
            sind möglich: ["Xylofon", "Taxi"] nimmt das erste, das aufgenommen ist.
-           Bei den lang ziehbaren Lauten (einstellungen.js › dehnbar) heißt die
-           Aufgabe „Mmmm wie Maus! Wo ist das Mmmm?“, bei allen anderen
+           Bei den Lauten unter einstellungen.js › dehnbar heißt die Aufgabe
+           „Mmmm wie Maus! Wo ist das Mmmm?“ oder kurz „E wie Esel! Wo ist
+           das E?“ (einstellungen.js › kurz), bei allen anderen
            „Tiger! Womit fängt Tiger an?“. Fehlt eine Aufnahme, könnt ihr sie im
            Elternmenü unter „Bibliothek“ mit 🎙️ selbst einsprechen.
    extra   weitere akzeptierte Antworten (optional)

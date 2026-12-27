@@ -1217,7 +1217,7 @@ if (window.INHALT_FATAL) throw new Error("Einhorn-ABC: Inhaltsdateien fehlerhaft
    Einhorn-ABC – Programm
    (Inhalte und Einstellungen stehen oben in CONFIG und BIBLIOTHEK)
    ===================================================================== */
-const APP_VERSION = "Version 6.4";
+const APP_VERSION = "Version 6.4.1";
 const DATEN_STAND = 7;
 const SPEICHER_SCHLUESSEL = "einhornABC.v1";
 const TESTMODUS = /[?&]test\b/.test(location.search);
@@ -1225,7 +1225,7 @@ const WENIG_BEWEGUNG = window.matchMedia && matchMedia("(prefers-reduced-motion:
 // Werte der Stufe 1. Fehlt etwas in einstellungen.js (ältere Datei), gelten diese Vorgaben.
 const EINFACH = Object.assign({
   medaillen: [{ ab: 9, platz: 1, punkte: 4, szene: "gold" }, { ab: 7, platz: 2, punkte: 3, szene: "silber" }, { ab: 5, platz: 3, punkte: 2, szene: "bronze" }, { ab: 0, platz: 4, punkte: 1, szene: "wiese" }],
-  stickerTreffer: 3, dehnbar: ["A", "E", "I", "U", "M", "L", "S", "N", "R", "F"], nachsprechenMs: 4000, pauseMs: 700, nachfragenMs: 8000,
+  stickerTreffer: 3, dehnbar: ["A", "E", "I", "O", "U", "M", "L", "S", "N", "R", "F"], kurz: ["A", "E", "I", "O", "U"], nachsprechenMs: 4000, pauseMs: 700, nachfragenMs: 8000,
   nieZusammen: ["M N", "E F", "I L", "O U", "F S"], nieZusammenMittel: ["Sch St Sp Ch", "Ei Eu", "Ö Ü"], reihenfolge: [..."AMSILEUNRFOTKBHDPGWJZVCYXQ"], reihenfolgeMittel: []
 }, (window.CONFIG && CONFIG.einfach) || {});
 EINFACH.runde = Object.assign({ unsicher: 6, neu: 2, sicher: 2, neuNachGold: 4, ersteRunde: 6 }, EINFACH.runde);
@@ -1955,9 +1955,11 @@ async function wavBlob(puffer) {
 }
 
 /* Alle Texte, die die App sprechen kann (für die Liste der fehlenden Aufnahmen) */
-function lautText(k) { const z = grossForm(k.zeichen); return z + z.toLowerCase().repeat(3); }
+// Selbstlaute kurz („E“), Mitlaute gezogen („Mmmm“)
+function istKurz(k) { return EINFACH.kurz.includes(grossForm(k.zeichen)); }
+function lautText(k) { const z = grossForm(k.zeichen); return istKurz(k) ? z : z + z.toLowerCase().repeat(3); }
 const ABC_SATZ = {
-  // Lang ziehbare Laute: „Mmmm wie Maus!“
+  // Laute, die man allein sprechen kann: „Mmmm wie Maus!“, „E wie Esel!“
   wie:   (k) => `${lautText(k)} wie ${ankerWort(k)}!`,
   frage: (k) => `Wo ist das ${lautText(k)}?`,
   laut:  (k) => lautText(k),
@@ -1970,7 +1972,7 @@ const ABC_SATZ = {
 // Festes Bildwort eines Buchstabens (bei mehreren das erste mit Aufnahme)
 function ankerWort(k) { const l = [].concat(k.anker || []); return l.find((w) => Aufnahmen.hat("de", w)) || l[0] || ""; }
 function istDehnbar(k) { return k.typ === "buchstabe" && !!k.anker && EINFACH.dehnbar.includes(grossForm(k.zeichen)); }
-function mitLaut(k) { return istDehnbar(k) && ["laut", "wie", "frage"].every((a) => Aufnahmen.hat("de", ABC_SATZ[a](k))); }
+function mitLaut(k) { return istDehnbar(k) && (istKurz(k) ? ["wie", "frage"] : ["laut", "wie", "frage"]).every((a) => Aufnahmen.hat("de", ABC_SATZ[a](k))); }
 function zeichenAmAnfang(k, wort) { return wort.toLowerCase().startsWith(k.zeichen.toLowerCase()); }
 function wortFrage(k, wort) { return zeichenAmAnfang(k, wort) ? ABC_SATZ.fragtAnfang(wort) : ABC_SATZ.fragtInnen(wort); }
 function suchSatz(k) { return istDehnbar(k) ? ABC_SATZ.suche(k) : ABC_SATZ.sucheWort(ankerWort(k)); }
@@ -1979,7 +1981,7 @@ function texteEinerKarte(k) {
   const l = [], de = (t, frei) => t && l.push(["de", ersetze(t), !!frei]), en = (t) => t && l.push(["en", ersetze(t), false]);
   if (k.brauchtName && !S.kindName) return l;
   if (k.teil === "en") { en(k.text); de(k.de); en(k.aufgabe); en(k.nachsprechen); return l; }
-  if (istDehnbar(k)) { de(ABC_SATZ.laut(k), true); de(ABC_SATZ.wie(k), true); de(ABC_SATZ.frage(k), true); }
+  if (istDehnbar(k)) { if (!istKurz(k)) de(ABC_SATZ.laut(k), true); de(ABC_SATZ.wie(k), true); de(ABC_SATZ.frage(k), true); }
   else if (k.anker) de(wortFrage(k, ankerWort(k)), true);
   if (k.anker && ZUHAUSE[grossForm(k.zeichen)]) de(suchSatz(k), true);
   (k.woerter || []).forEach((w) => de(w[0], [].concat(k.anker || []).length > 1));
@@ -3144,7 +3146,7 @@ function karteAufbauen(klasse, html) {
 
 // Was wird gezeigt und gesagt? Fehlt die Aufnahme der Frage, sagt das Einhorn noch einmal das Wort.
 function abcAufgabe(k, stufe) {
-  if (stufe === "E" && mitLaut(k)) return { wort: ankerWort(k), zeigen: ABC_SATZ.wie(k), frage: ABC_SATZ.frage(k), hilfe: ABC_SATZ.laut(k), luecke: false };
+  if (stufe === "E" && mitLaut(k)) return { wort: ankerWort(k), zeigen: ABC_SATZ.wie(k), frage: ABC_SATZ.frage(k), hilfe: istKurz(k) ? ABC_SATZ.wie(k) : ABC_SATZ.laut(k), luecke: false };
   const wort = stufe === "E" ? ankerWort(k) : zufall(mittelWoerter(k)), frage = wortFrage(k, wort);
   return { wort, zeigen: wort, frage: Aufnahmen.hat("de", frage) ? frage : wort, hilfe: wort, luecke: !zeichenAmAnfang(k, wort) };
 }

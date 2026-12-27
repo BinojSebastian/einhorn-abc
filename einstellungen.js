@@ -33,9 +33,11 @@ var CONFIG = {
     // So oft muss ein Bild beim ersten Tipp gefunden sein, bis es als Sticker im Album klebt.
     // Das zählt über mehrere Runden hinweg. Einmal verdiente Sticker bleiben.
     stickerTreffer: 3,
-    // Laute, die sich lang ziehen lassen. Nur hier heißt es „Mmmm wie Maus!“. Bei allen anderen
+    // Laute, die man allein sprechen kann. Nur hier heißt es „Mmmm wie Maus!“. Bei allen anderen
     // Buchstaben fragt das Einhorn nach dem Wort: „Womit fängt Tiger an?“
-    dehnbar: ["A", "E", "I", "U", "M", "L", "S", "N", "R", "F"],
+    dehnbar: ["A", "E", "I", "O", "U", "M", "L", "S", "N", "R", "F"],
+    // Diese davon spricht das Einhorn kurz („E wie Esel! Wo ist das E?“), die übrigen gezogen („Mmmm“).
+    kurz: ["A", "E", "I", "O", "U"],
     // Diese Buchstaben stehen nie zusammen zur Wahl (sehen ähnlich aus oder klingen ähnlich).
     // Zusammengehörende Zeichen mit Leerzeichen trennen.
     nieZusammen: ["M N", "M W", "E F", "I L J Y", "O U", "O Q", "O C G", "F S", "S Z", "C K Q", "C Z", "G K",

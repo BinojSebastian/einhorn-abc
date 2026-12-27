@@ -2,11 +2,11 @@
 
 Lern-Web-App für Vorschulkinder ab 4 Jahren mit zwei Spielen: **ABC** und **English**. Ein Einhorn begleitet das Kind und steigt mit jeder Runde einen Berg hinauf.
 
-**Stand: Version 6.4**
+**Stand: Version 6.4.1**
 
 | Stufe | ABC | English |
 |---|---|---|
-| Stufe 1 | Das ganze ABC von A bis Z. „Mmmm wie Maus! Wo ist das Mmmm?“ oder „Womit fängt Tiger an?“, dann einen von drei Buchstaben antippen | „Touch the cat!“, Bild antippen, „It's a cat!“ nachsprechen |
+| Stufe 1 | Das ganze ABC von A bis Z. „Mmmm wie Maus! Wo ist das Mmmm?“, „E wie Esel! Wo ist das E?“ oder „Womit fängt Tiger an?“, dann einen von drei Buchstaben antippen | „Touch the cat!“, Bild antippen, „It's a cat!“ nachsprechen |
 | Stufe 2 | Erste Laute (Ei, Au, Eu, Sch, St, Sp, Pf, Ch) und schwierige Buchstaben (Ä, Ö, Ü, ß, C, J, Q, V, X, Y) antippen | Wörter und Sätze nachsprechen, danach Bewertung mit Haken und X |
 | Stufe 3 | Den Laut selbst sagen, zum Beispiel „le“ in Te-le-fon, danach Bewertung mit Haken und X | Längere Sätze nachsprechen, danach Bewertung mit Haken und X |
 

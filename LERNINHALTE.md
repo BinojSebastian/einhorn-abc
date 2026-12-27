@@ -1,6 +1,6 @@
 # Einhorn-ABC – Prüfung der Lerninhalte
 
-Stand: 27. Dezember 2026 (Version 6.4) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
+Stand: 27. Dezember 2026 (Version 6.4.1) · geprüft für Kinder von 4 bis 6 Jahren · Quellen am Ende
 
 ## Kurzfazit
 
@@ -66,7 +66,7 @@ Kriterien: Das Bild muss eindeutig sein (Kinder können das Wort noch nicht lese
 
 ## 4. Vorlesen und Hilfe
 
-- Auf **Stufe 1** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Jeder Buchstabe hat ein festes Bildwort. Ente, Engel oder Insel kommen dort nicht vor, weil sie anders klingen.
+- Auf **Stufe 1** spricht die App seit Version 6 auch einzelne Laute („Mmmm“), nie den Buchstabennamen („Em“). Selbstlaute spricht sie seit Version 6.4.1 kurz („E wie Esel!“). Bei ihnen klingt der lange Laut wie der Name. Jeder Buchstabe hat ein festes Bildwort. Ente, Engel oder Insel kommen dort nicht vor, weil sie anders klingen.
 - Auf **Stufe 3** sagt der Hilfe-Knopf das ganze Bildwort, nie die Silbe allein.
 - Auf Stufe 2 und 3 spielt die App bei „falsch“ das Bildwort bzw. im Spiel English das Wort oder den Satz einmal vor. Erst dann fliegt die Karte ins Körbchen. Es gibt keinen Fehlerton.
 - Steht der Laut nicht am Wortanfang (Drache, Maus, Taxi, Käfer), zeigt die Karte das Bildwort groß und gegliedert: „Dra-ch-e“, „M-au-s“. So verwechselt das Kind das Bild nicht mit einem Anlaut.
